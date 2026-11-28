@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "task_id": "0069-single-card-deletion-skill",
-  "task_file": "tasks/0069-single-card-deletion-skill.md",
+  "task_id": "0070-mixed-receipt-link-cleanup-skill",
+  "task_file": "tasks/0070-mixed-receipt-link-cleanup-skill.md",
   "phase": "complete",
   "updated_at": "2026-11-28",
-  "summary": "项目本机已新增单张知识卡删除技能。格式、引用、两条操作路径的只读演练及既有删除与认证回归已核对。"
+  "summary": "单卡删除技能已将混合历史回执去链接和逐项验证纳入彻底删除流程，格式与链接检查通过。"
 }
