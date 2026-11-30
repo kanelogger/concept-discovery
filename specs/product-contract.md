@@ -48,6 +48,8 @@ SQLite 阅读服务在首次进入列表或详情时，将当前页数据放入�
 
 网页与 Node CLI 共用只读命令，包括 `list`、`search`、`get`、`get-document`、`sources-list`、`source-get`、`wiki-card`、`wiki-proposals`、`wiki-proposal`、`wiki-events`。公开 `get-document` 返回 `editable: false`、`deletable: false`，并在 `question` 提供同一版正文的自测问题，无自测时为空字符串。网页直接从详情读取该字段。`wiki-card` 继续返回 `{id, revision, question}`。知识图谱、场景图鉴和附件各有只读 GET 入口。CLI 从 stdin 接收 JSON，成功时 stdout 输出 `{ok:true,data}`，错误写入 stderr 并非零退出。
 
+站主本轮挑选可使用免登录的独立快照 `/card-picker`。页面按每页五张显示标题、摘要及筛选元数据，勾选留在浏览器，可复制标题、ID 和原稿相对路径。此路由随正式发布就绪门禁开放。归档、删除与撤下流程须处置这份公开快照。[挑选页维护](../docs/agent-environment/content-release.md#免登录待删卡片挑选页)
+
 查询命令对同源浏览器和有效 Agent 令牌使用相同的只读白名单。公开接口拒绝正文编辑、上传、导入资料、生成草稿、模型设置和历史写入命令。只读查询既有资料时，缺少的归档目录按空库处理。
 
 旧思源实例单独启用宿主维护时提供站主归档列表 `/archives`。有站主会话的主卡可预览并归档。归档列表可预览恢复、补记旧归档标记或彻底删除，后一项需要站主复核密码。维护任务绑定确认时的原稿和实例，归档后常规阅读与搜索隐藏目标，恢复时复用已核实的实例文档 ID。彻底删除须先核实原稿和线上归属，向 Git 权威账本追加不可逆决定，再清理并读回目标线上副本。共享附件在原稿迁移后继续供保留卡使用。已有 Git 历史和离线冷备保留。恢复副本经门禁核对权威账本及逐卡在线结果后开放访问。[维护与冷备](../docs/agent-environment/commands.md#站主卡片维护与冷备门禁)
