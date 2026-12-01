@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "task_id": "0080-english-raw-directories",
-  "task_file": "tasks/0080-english-raw-directories.md",
+  "task_id": "0081-remove-local-siyuan-docker",
+  "task_file": "tasks/0081-remove-local-siyuan-docker.md",
   "phase": "complete",
   "updated_at": "2026-12-01",
-  "summary": "15 个原稿目录已英文化，修正 1,955 处编码链接。绑定更新零原生写入，1,950 对图谱关系与迁移前一致。"
+  "summary": "已移除本机两套思源环境的四个容器、两个专用网络及思源镜像。原稿和两套知识库工作空间的文件摘要与移除前一致。"
 }
