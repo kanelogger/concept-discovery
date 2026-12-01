@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "task_id": "0076-import-concept-source-skill",
-  "task_file": "tasks/0076-import-concept-source-skill.md",
+  "task_id": "0077-import-checklist-method-source",
+  "task_file": "tasks/0077-import-checklist-method-source.md",
   "phase": "complete",
   "updated_at": "2026-12-01",
-  "summary": "已新增网页原文收录技能，检查清单方法的隔离实测、快照复用及仓库 431 项测试通过。"
+  "summary": "检查清单方法已收录为一份当前网页原文，原稿、单一入口和旧快照读回均通过离线核验。"
 }

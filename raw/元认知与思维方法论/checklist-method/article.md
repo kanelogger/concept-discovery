@@ -8,7 +8,7 @@ aliases:
   - 清单方法
   - 检查清单
 sources:
-  - assets/source-afd925ec335e5f72436c329d3784d66d.md
+  - assets/source-0071abbfd4e1879b1428f02569903529.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 
 邦比快跑《Munger Models》，第2章《检查清单方法》。
+
+[Munger Models 网页原文](assets/source-0071abbfd4e1879b1428f02569903529.md)
 
 
 ## 相关模型
