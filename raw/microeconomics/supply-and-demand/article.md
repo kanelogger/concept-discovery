@@ -2,7 +2,6 @@
 discipline: 微观经济学
 id: supply-and-demand
 name: 供给与需求
-siyuan_id: 20261123000123-049408f
 description: 供给与需求是理解价格行为的起点，面对任何价格变动首先要问是供给变了还是需求变了——这个简单框架能帮你避免在极端价格面前做出愚蠢决策。
 aliases:
   - Supply and Demand

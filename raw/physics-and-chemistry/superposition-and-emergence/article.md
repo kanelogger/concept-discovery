@@ -2,7 +2,6 @@
 discipline: 物理学与化学
 id: superposition-and-emergence
 name: 叠加原理与涌现
-siyuan_id: 20261123000128-726fbbe
 description: 叠加原理描述独立输入的线性相加，涌现则揭示整体大于部分之和的非线性现象——芒格的lollapalooza效应正是多种心理倾向涌现出极端后果的典型。
 aliases:
   - Superposition and Emergence

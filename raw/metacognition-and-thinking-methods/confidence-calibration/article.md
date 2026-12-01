@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: confidence-calibration
 name: 置信度校准
-siyuan_id: 20261123000110-b32dd7b
 description: 校准良好的人知道自己有多确定——主观信心与客观概率高度吻合。天气预报员通过持续的预测-反馈循环实现了精准校准，而政治评论员越自信准确率越低。
 aliases:
   - Confidence Calibration

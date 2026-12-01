@@ -2,7 +2,6 @@
 discipline: 心理学
 id: reward-and-punishment-superresponse-tendency
 name: 奖励和惩罚超级反应倾向
-siyuan_id: 20261123000111-a5b8c11
 description: 激励机制不仅改变行为，更会在无意识中扭曲认知本身。芒格将其列为25个心理倾向之首，并坦言自己一辈子都低估了激励的力量。
 aliases:
   - Reward and Punishment Superresponse Tendency

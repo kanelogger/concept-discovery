@@ -10,7 +10,7 @@ import { runtime } from './runtime.mjs';
 const run = promisify(execFile);
 const address = '127.0.0.1';
 const fixture = await runtime('auth-container');
-const compose = ['compose', '-p', fixture.name, '--env-file', join(fixture.root, 'compose.env'), '-f', 'deploy/compose.yaml'];
+const compose = ['compose', '-p', fixture.name, '--env-file', join(fixture.root, 'compose.env'), '-f', 'deploy/compose.legacy.yaml'];
 const docker = (...args) => run('docker', [...compose, ...args], { timeout: 120_000 });
 const certFile = join(fixture.dir, 'auth-test.crt');
 const keyFile = join(fixture.dir, 'auth-test.key');

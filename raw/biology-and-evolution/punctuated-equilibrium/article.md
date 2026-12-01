@@ -2,7 +2,6 @@
 discipline: 生物学与进化论
 id: punctuated-equilibrium
 name: 间断均衡
-siyuan_id: 20261123000132-d9c9c8a
 description: 间断均衡颠覆了进化渐进主义的传统图景——化石记录显示物种在长期稳定后突然剧变，进化不是平滑斜坡而是被短暂跃升打断的长长阶梯。
 aliases:
   - Punctuated Equilibrium

@@ -2,7 +2,6 @@
 discipline: 法学与政治学
 id: rent-seeking-legal-view
 name: 寻租行为法学视角
-siyuan_id: 20261123000149-0b4ada7
 description: 寻租行为是利用法律和制度漏洞获取不劳而获的利益，而非通过创造价值获利。芒格尖锐批判这种将聪明才智用在错误地方的社会现象。
 aliases:
   - Rent-Seeking - Legal View

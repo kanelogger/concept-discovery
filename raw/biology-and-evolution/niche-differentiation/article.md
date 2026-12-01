@@ -2,7 +2,6 @@
 discipline: 生物学与进化论
 id: niche-differentiation
 name: 利基分化
-siyuan_id: 20261123000130-dad8dec
 description: 利基分化通过占据独特的生态位来避免直接竞争，达尔文雀的十三种喙型揭示了商业铁律——与其争夺同一张桌子不如找到属于自己的饭碗。
 aliases:
   - Niche Differentiation

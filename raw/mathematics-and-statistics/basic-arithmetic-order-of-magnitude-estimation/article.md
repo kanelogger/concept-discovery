@@ -2,7 +2,6 @@
 discipline: 数学与统计学
 id: basic-arithmetic-order-of-magnitude-estimation
 name: 基本算术与数量级估算
-siyuan_id: 20261123000119-a6f1211
 description: 基本算术与费米估算是芒格视为最被低估的思维工具——不是计算能力而是计算习惯，一支铅笔和餐巾纸就能在三分钟内揭穿大多数商业骗局。
 aliases:
   - Basic Arithmetic & Order-of-Magnitude Estimation

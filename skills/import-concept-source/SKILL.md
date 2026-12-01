@@ -34,6 +34,6 @@ node skills/import-concept-source/scripts/plan-source.mjs --card <卡片标识> 
 
 ## 验证和交付
 
-运行 `npm run raw -- check`、`npm run validate` 与 Git 差异检查。测试时为原稿检查传入同一个 `--raw-root`。对照新旁注的哈希、版本、出处和实际文件。用 [compileContentMaterials](../../lib/content-materials.mjs) 和 [compileRawCard](../../lib/raw-format.mjs) 核对每篇作品只有一个当前卡片链接，旧快照仍解析到同一 ID 和原文。离线编译需要该库已有的历史输入时，沿用项目的[内容编译说明](../../docs/agent-environment/commands.md#离线构建只读内容包)。
+运行 `npm run raw -- check`、`npm run validate` 与 Git 差异检查。测试时为原稿检查传入同一个 `--raw-root`。对照新旁注的哈希、版本、出处和实际文件。用 [compileContentMaterials](../../lib/content-materials.mjs) 和 [compileRawCard](../../lib/raw-format.mjs) 核对每篇作品只有一个当前卡片链接，旧快照仍解析到同一 ID 和原文。已有正式库的历史记录从上一核准内容包继承。新原稿可直接构建并通过资料页核对。[内容编译说明](../../docs/agent-environment/commands.md#离线构建只读内容包)
 
-只要求测试时在隔离原稿副本里执行，从真实 URL 或已提供的 Markdown 走完整流程，复跑并检查是否出现重复来源。交付时给出当前原文、卡片及实际验证范围。同步和发布按用户明确授权执行。
+只要求测试时在隔离原稿副本里执行，从真实 URL 或已提供的 Markdown 走完整流程，复跑并检查是否出现重复来源。交付时给出当前原文、卡片及实际验证范围。正式发布按用户明确授权执行。

@@ -2,7 +2,6 @@
 discipline: 生物学与进化论
 id: extinction-irreversibility
 name: 灭绝与不可逆性
-siyuan_id: 20261123000132-dae1b91
 description: 灭绝与不可逆性警示我们某些错误只需犯一次就足以致命——如同给一串数字乘以零，无论之前多辉煌结果都是零，避免归零是一切策略的前提。
 aliases:
   - Extinction & Irreversibility

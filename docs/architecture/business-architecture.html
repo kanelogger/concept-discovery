@@ -118,7 +118,7 @@
           </div>
         </div>
       </div>
-      <p class="subtitle">从四个入口使用同一知识库，并按实例设置维护、分享及删除卡片。</p>
+      <p class="subtitle">从四个入口阅读知识卡，在本机编辑原稿，核准正式版本并管理分享。</p>
       <p class="export-status" role="status"></p>
     </header>
 
@@ -126,7 +126,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 765" role="img"
           aria-labelledby="diagram-title" aria-describedby="diagram-description" font-family="'JetBrains Mono', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', monospace">
         <title id="diagram-title">业务架构</title>
-        <desc id="diagram-description">一位站主管理私有知识库，日常从知识卡、场景、图谱及资料四个入口使用。Git 优先由原稿同步至思源。数据库优先由站主先写思源，再按四小时批次导出原稿。站主可分享单卡快照。彻底删除时，站主移除待删原稿，批次核实原稿并签入权威决定后清理线上副本。</desc>
+        <desc id="diagram-description">站主从知识卡、场景、图谱与资料四个入口阅读。本机从 Markdown 编译 SQLite，正式更新继承上一核准版本。站主可分享单卡快照，并在正式删除时核对归档身份、删除记录与线上副本。</desc>
         <defs>
           <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
             <path d="M40 0 H0 V40" fill="none" stroke="#20304a" stroke-width="0.7"/>
@@ -150,7 +150,7 @@
           <g>
             <rect x="26" y="199" width="1128" height="246" rx="12" fill="#0d1528" stroke="#34d399" stroke-width="1.5" stroke-dasharray="8 5"/>
             <text x="45" y="226" fill="#34d399" font-size="16" font-weight="700" text-anchor="start">内容维护</text>
-            <text x="1135" y="226" fill="#bbc8db" font-size="13" font-weight="400" text-anchor="end">每个实例按配置选择写入方向</text>
+            <text x="1135" y="226" fill="#bbc8db" font-size="13" font-weight="400" text-anchor="end">本机预览与正式更新</text>
           </g>
           <g>
             <rect x="26" y="473" width="1128" height="238" rx="12" fill="#0d1528" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="8 5"/>
@@ -199,7 +199,7 @@
           </g>
           <g>
             <rect x="46" y="246" width="172" height="68" rx="8" fill="#0f172a"/><rect x="46" y="246" width="172" height="68" rx="8" fill="#1e293b" fill-opacity="0.5" stroke="#94a3b8" stroke-width="1.5"/>
-            <text x="62" y="274" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">Git 优先</text>
+            <text x="62" y="274" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">本机预览</text>
             <text x="62" y="297" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">本机维护原稿</text>
           </g>
           <g>
@@ -209,35 +209,35 @@
           </g>
           <g>
             <rect x="573" y="246" width="228" height="68" rx="8" fill="#0f172a"/><rect x="573" y="246" width="228" height="68" rx="8" fill="#064e3b" fill-opacity="0.4" stroke="#34d399" stroke-width="1.5"/>
-            <text x="589" y="274" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">校验 · 预览 · 同步</text>
-            <text x="589" y="297" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">核对实例与修订</text>
+            <text x="589" y="274" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">校验 · 构建</text>
+            <text x="589" y="297" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">检查引用与附件</text>
           </g>
           <g>
             <rect x="893" y="246" width="240" height="68" rx="8" fill="#0f172a"/><rect x="893" y="246" width="240" height="68" rx="8" fill="#4c1d95" fill-opacity="0.4" stroke="#a78bfa" stroke-width="1.5"/>
-            <text x="909" y="274" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">思源知识库</text>
-            <text x="909" y="297" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">写后读回 · 冲突即停</text>
+            <text x="909" y="274" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">SQLite 内容包</text>
+            <text x="909" y="297" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">网页和 CLI 读回</text>
           </g>
           <g>
             <rect x="46" y="354" width="172" height="68" rx="8" fill="#0f172a"/><rect x="46" y="354" width="172" height="68" rx="8" fill="#881337" fill-opacity="0.4" stroke="#fb7185" stroke-width="1.5"/>
-            <text x="62" y="382" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">数据库优先</text>
-            <text x="62" y="405" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">站主网页维护</text>
+            <text x="62" y="382" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">正式更新</text>
+            <text x="62" y="405" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">站主本机准备</text>
           </g>
           <g>
             <rect x="268" y="354" width="222" height="68" rx="8" fill="#0f172a"/><rect x="268" y="354" width="222" height="68" rx="8" fill="#881337" fill-opacity="0.4" stroke="#fb7185" stroke-width="1.5"/>
-            <text x="284" y="382" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">写入主知识卡</text>
-            <text x="284" y="405" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">新增 · 编辑 · 归档 · 恢复</text>
+            <text x="284" y="382" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">原稿与正式上版</text>
+            <text x="284" y="405" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">独立核实清单摘要</text>
           </g>
           <g>
             <rect x="573" y="354" width="228" height="68" rx="8" fill="#0f172a"/><rect x="573" y="354" width="228" height="68" rx="8" fill="#4c1d95" fill-opacity="0.4" stroke="#a78bfa" stroke-width="1.5"/>
-            <text x="589" y="382" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">思源知识库</text>
-            <text x="589" y="405" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">受管实例先写入并读回</text>
+            <text x="589" y="382" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">SQLite 内容包</text>
+            <text x="589" y="405" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">继承同库书签与历史</text>
           </g>
           <g>
             <rect x="893" y="354" width="240" height="68" rx="8" fill="#0f172a"/><rect x="893" y="354" width="240" height="68" rx="8" fill="#1e293b" fill-opacity="0.5" stroke="#94a3b8" stroke-width="1.5"/>
-            <text x="909" y="382" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">raw/ 与 Git main</text>
-            <text x="909" y="405" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">常规变更以快进提交发布</text>
+            <text x="909" y="382" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">站主核准与交付</text>
+            <text x="909" y="405" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">单容器读取本版内容</text>
           </g>
-          <text x="846" y="376" fill="#fb923c" font-size="13" font-weight="500" text-anchor="middle" paint-order="stroke" stroke="#0b1224" stroke-width="5" stroke-linejoin="round">每 4 小时</text>
+          <text x="846" y="376" fill="#fb923c" font-size="13" font-weight="500" text-anchor="middle" paint-order="stroke" stroke="#0b1224" stroke-width="5" stroke-linejoin="round">核准后</text>
           <g>
             <rect x="46" y="518" width="248" height="62" rx="8" fill="#0f172a"/><rect x="46" y="518" width="248" height="62" rx="8" fill="#881337" fill-opacity="0.4" stroke="#fb7185" stroke-width="1.5"/>
             <text x="62" y="546" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">站主管理分享</text>
@@ -257,18 +257,18 @@
           <text x="790" y="538" fill="#22d3ee" font-size="13" font-weight="500" text-anchor="middle" paint-order="stroke" stroke="#0b1224" stroke-width="5" stroke-linejoin="round">通过链接开启</text>
           <g>
             <rect x="46" y="620" width="248" height="72" rx="8" fill="#0f172a"/><rect x="46" y="620" width="248" height="72" rx="8" fill="#881337" fill-opacity="0.4" stroke="#fb7185" stroke-width="1.5"/>
-            <text x="62" y="648" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">数据库优先 · 确认彻删</text>
-            <text x="62" y="671" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">复核密码 · 隐藏卡片与暂停分享</text>
+            <text x="62" y="648" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">核实归档目标</text>
+            <text x="62" y="671" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">核对主卡身份与旧书签</text>
           </g>
           <g>
             <rect x="322" y="620" width="247" height="72" rx="8" fill="#0f172a"/><rect x="322" y="620" width="247" height="72" rx="8" fill="#1e293b" fill-opacity="0.5" stroke="#94a3b8" stroke-width="1.5"/>
-            <text x="338" y="648" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">有待删原稿时移除</text>
-            <text x="338" y="671" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">站主核对并推送 · 保留共享附件</text>
+            <text x="338" y="648" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">累计删除清单</text>
+            <text x="338" y="671" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">站主登记并保存清单摘要</text>
           </g>
           <g>
             <rect x="606" y="620" width="247" height="72" rx="8" fill="#0f172a"/><rect x="606" y="620" width="247" height="72" rx="8" fill="#881337" fill-opacity="0.4" stroke="#fb7185" stroke-width="1.5"/>
-            <text x="622" y="648" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">批次签入删除决定</text>
-            <text x="622" y="671" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">读回 main · 校验并读回账本</text>
+            <text x="622" y="648" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">关闭正式入口</text>
+            <text x="622" y="671" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">核对控制记录与认证卷</text>
           </g>
           <g>
             <rect x="878" y="620" width="255" height="72" rx="8" fill="#0f172a"/><rect x="878" y="620" width="255" height="72" rx="8" fill="#064e3b" fill-opacity="0.4" stroke="#34d399" stroke-width="1.5"/>
@@ -280,9 +280,9 @@
             <path d="M 150 739 h 30" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#frontend-arrow)"/>
             <text x="192" y="743" fill="#bbc8db" font-size="13" font-weight="400" text-anchor="start">浏览与分享</text>
             <path d="M 381 739 h 30" fill="none" stroke="#34d399" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#backend-arrow)"/>
-            <text x="423" y="743" fill="#bbc8db" font-size="13" font-weight="400" text-anchor="start">Git 优先同步</text>
+            <text x="423" y="743" fill="#bbc8db" font-size="13" font-weight="400" text-anchor="start">本机预览</text>
             <path d="M 633 739 h 30" fill="none" stroke="#fb923c" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#queue-arrow)"/>
-            <text x="675" y="743" fill="#bbc8db" font-size="13" font-weight="400" text-anchor="start">数据库优先写入与导出</text>
+            <text x="675" y="743" fill="#bbc8db" font-size="13" font-weight="400" text-anchor="start">正式内容更新</text>
             <path d="M 937 739 h 30" fill="none" stroke="#fb7185" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 5" marker-end="url(#security-arrow)"/>
             <text x="979" y="743" fill="#bbc8db" font-size="13" font-weight="400" text-anchor="start">彻底删除链路</text>
           </g>
@@ -297,11 +297,11 @@
       </article>
       <article class="card">
         <h2><span class="card-dot" style="background:#a78bfa" aria-hidden="true"></span>归档与恢复</h2>
-        <p>归档后从日常入口隐藏。受管实例在核实原有归档回执后可按原文档 ID 恢复，只有 Git 归档时由新实例重建并解析引用。</p>
+        <p>归档后从日常入口隐藏。正式发布保留归档卡的身份，站主按累计删除记录核对可恢复范围。</p>
       </article>
       <article class="card">
         <h2><span class="card-dot" style="background:#fb7185" aria-hidden="true"></span>分享边界</h2>
-        <p>链接读取创建时的快照。归档或待删暂停访问，撤销使旧链接失效。站内原文与附件继续使用站主会话。</p>
+        <p>链接读取创建时的快照。归档会暂停访问，撤销使旧链接失效。站内原文与附件继续使用站主会话。</p>
       </article>
     </div>
 
@@ -311,7 +311,7 @@
         <a href="../../raw/README.md">原稿结构</a>
         <a href="../agent-environment/commands.md#站主卡片维护与冷备门禁">站主维护流程</a>
       </nav>
-      <p>源码基线 24bd0db · 2026-11-25</p>
+      <p>Markdown 原稿 · SQLite 阅读与发布</p>
     </footer>
   </main>
   <script>

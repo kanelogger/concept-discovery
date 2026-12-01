@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, rmdirSync, writeFileSync } from 'node:fs';
+import { lstatSync, readFileSync, realpathSync } from 'node:fs';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -7,7 +7,7 @@ import { compileContentCards, loadContentTree, nativeProjectionDigest } from '..
 import { compileContentMaterials } from '../lib/content-materials.mjs';
 import { buildContentViews } from '../lib/content-views.mjs';
 import { inventoryDigest, openContentStore } from '../lib/content-store.mjs';
-import { writeContentDatabase } from '../lib/content-database-writer.mjs';
+import { writeContentRelease } from '../lib/content-release-writer.mjs';
 import { canonical } from '../lib/siyuan.mjs';
 import { readFrozenArchives } from './frozen-archives.mjs';
 
@@ -244,46 +244,10 @@ export function buildContent({rawRoot,metadataFile,baselineFile,output,previous,
     reserved.set(ref,target);
   }
   const reservedIdentities=[...reserved.values()].sort(([a],[b])=>a<b?-1:a>b?1:0);
-  const counts={cards:compiled.cards.length,readings:compiled.readings.length,sources:materials.sources.length,
-    proposals:materials.proposals.length,events:materials.events.length,assetPaths:materials.assets.length,
-    graphEdges:views.graph.edges.length};
-  mkdirSync(dirname(destination),{recursive:true});
-  const staged=mkdtempSync(join(dirname(destination),'.content-build-'));
-  try {
-    const dbPath=join(staged,'knowledge.sqlite');
-    writeContentDatabase(dbPath,{...compiled,materials,views,inventoryDigest:inventoryDigest({libraryId:baseline.libraryId,history,reservedIdentities,authoredDocuments})});
-    const files=[{path:'knowledge.sqlite',sha256:sha256(readFileSync(dbPath))}];
-    mkdirSync(join(staged,'assets'));
-    const written=new Map();
-    for (const item of materials.assets) {
-      if (!/^[a-zA-Z0-9._-]+$/.test(item.filename) || !item.filename.startsWith(item.hash) || sha256(item.bytes)!==item.hash) {
-        throw new Error('附件内容与发布名称不符');
-      }
-      if (written.has(item.filename)) {
-        if (written.get(item.filename)!==item.hash) throw new Error('附件发布路径重名');
-        continue;
-      }
-      const path='assets/'+item.filename;
-      writeFileSync(join(staged,path),item.bytes,{flag:'wx'});
-      written.set(item.filename,item.hash);
-      files.push({path,sha256:item.hash});
-    }
-    files.sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0);
-    const manifest={version:1,libraryId:baseline.libraryId,inputs:{raw:rawDigest,metadata:metadataInput.sha256,baseline:baselineInput.sha256,
-      ...(archiveMigration && {frozenArchives:archiveMigration.frozenArchivesSha256}),...(priorInput && {previousManifest:priorInput.sha256})},counts,history,reservedIdentities,
-      ...(archiveMigration && {archiveMigration}),...(authoredDocuments && {authoredDocuments}),files};
-    writeFileSync(join(staged,'manifest.json'),JSON.stringify(manifest,null,2)+'\n',{flag:'wx'});
-    // Reserve exactly this new name. POSIX rename alone replaces an unrelated empty directory.
-    mkdirSync(destination,{mode:0o700});
-    try { renameSync(staged,destination); }
-    catch (error) {
-      rmdirSync(destination);
-      throw error;
-    }
-    return manifest;
-  } finally {
-    rmSync(staged,{recursive:true,force:true});
-  }
+  return writeContentRelease(destination,{compiled,materials,views,manifestData:{
+    version:1,libraryId:baseline.libraryId,inputs:{raw:rawDigest,metadata:metadataInput.sha256,baseline:baselineInput.sha256,
+      ...(archiveMigration && {frozenArchives:archiveMigration.frozenArchivesSha256}),...(priorInput && {previousManifest:priorInput.sha256})},history,reservedIdentities,
+    ...(archiveMigration && {archiveMigration}),...(authoredDocuments && {authoredDocuments})}});
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {

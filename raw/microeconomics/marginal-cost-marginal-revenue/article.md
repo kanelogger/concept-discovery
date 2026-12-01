@@ -2,7 +2,6 @@
 discipline: 微观经济学
 id: marginal-cost-marginal-revenue
 name: 边际成本与边际收益
-siyuan_id: 20261123000125-0f6d757
 description: 只要边际收益大于边际成本就继续生产——这个最强大的经济决策工具同时也是最危险的陷阱，柯达正是死于每一次都正确的边际分析。
 aliases:
   - Marginal Cost & Marginal Revenue

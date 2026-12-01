@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: circle-of-competence-metacognitive-level
 name: 能力圈（元认知层面）
-siyuan_id: 20261123000108-bd47498
 description: 认识自己的判断边界，需要分清“听得懂解释”“能事先预测”“能在不同条件下反复判断”这三个层次。
 aliases:
   - Circle of Competence - Metacognitive Level

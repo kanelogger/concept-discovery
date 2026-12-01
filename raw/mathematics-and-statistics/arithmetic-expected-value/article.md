@@ -2,7 +2,6 @@
 discipline: 数学与统计学
 id: arithmetic-expected-value
 name: 算术期望值
-siyuan_id: 20261123000121-82366e6
 description: 算术期望是各结果数值乘以各自概率再求和。
 aliases:
   - Arithmetic Expected Value

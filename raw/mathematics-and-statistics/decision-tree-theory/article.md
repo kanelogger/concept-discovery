@@ -2,7 +2,6 @@
 discipline: 数学与统计学
 id: decision-tree-theory
 name: 决策树
-siyuan_id: 20261106215945-69679ad
 description: 决策树理论通过将复杂决策拆解为概率节点和选择节点，强迫你思考后果的后果，在不确定性中找到期望值最优的路径。
 aliases:
   - Decision Tree

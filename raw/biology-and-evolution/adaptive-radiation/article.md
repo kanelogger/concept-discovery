@@ -2,7 +2,6 @@
 discipline: 生物学与进化论
 id: adaptive-radiation
 name: 适应性辐射
-siyuan_id: 20261123000132-bfc960b
 description: 适应性辐射是单一祖先物种在新环境中快速分化为多种形态以占据不同生态位的进化过程，商业世界中同样的模式可在几年内上演。
 aliases:
   - Adaptive Radiation

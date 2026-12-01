@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "task_id": "0081-remove-local-siyuan-docker",
-  "task_file": "tasks/0081-remove-local-siyuan-docker.md",
+  "task_id": "0082-standalone-raw-reader",
+  "task_file": "tasks/0082-standalone-raw-reader.md",
   "phase": "complete",
-  "updated_at": "2026-12-01",
-  "summary": "已移除本机两套思源环境的四个容器、两个专用网络及思源镜像。原稿和两套知识库工作空间的文件摘要与移除前一致。"
+  "updated_at": "2026-12-02",
+  "summary": "原稿可直接构建 SQLite 并独立启动本机阅读；已核对 257 张卡、1950 条关系、旧书签、跨库历史与单容器服务。"
 }

@@ -2,7 +2,6 @@
 discipline: 工程学
 id: antifragile-design
 name: 反脆弱设计
-siyuan_id: 20261123000137-10769d4
 description: 2008年金融危机中伯克希尔不仅没受伤反而在挑选猎物——反脆弱不是坚韧地承受冲击保持不变，而是一种从冲击中获益变得更强的结构性设计。
 aliases:
   - Antifragile Design

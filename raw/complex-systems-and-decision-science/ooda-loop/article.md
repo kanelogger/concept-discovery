@@ -2,7 +2,6 @@
 discipline: 复杂系统与决策科学
 id: ooda-loop
 name: OODA 循环
-siyuan_id: 20261106215959-7c2ad24
 description: 在变化环境中反复观察信息、形成判断、选择行动并根据反馈更新判断；行动结果进入下一轮观察。
 aliases:
   - 观察—判断—决策—行动循环

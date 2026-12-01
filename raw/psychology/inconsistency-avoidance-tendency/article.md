@@ -2,7 +2,6 @@
 discipline: 心理学
 id: inconsistency-avoidance-tendency
 name: 避免不一致性倾向
-siyuan_id: 20261123000110-a66486c
 description: 大脑天生抗拒改变已有结论、习惯和承诺，会无意识地过滤与既有认知不一致的信息。芒格将其比喻为卵子锁定精子后关闭通道的机制。
 aliases:
   - Inconsistency-Avoidance Tendency

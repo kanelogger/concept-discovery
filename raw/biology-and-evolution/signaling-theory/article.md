@@ -2,7 +2,6 @@
 discipline: 生物学与进化论
 id: signaling-theory
 name: 信号理论
-siyuan_id: 20261123000131-7842adf
 description: 信号理论揭示了信息不对称环境中可信信号的核心机制——正因为代价巨大才无法伪造，从孔雀尾巴到名校学历，昂贵性本身就是防伪机制。
 aliases:
   - Signaling Theory

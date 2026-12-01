@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: two-track-analysis
 name: 双轨分析
-siyuan_id: 20261123000109-7fc8422
 description: 对任何问题必须同时从理性分析和心理分析两条轨道思考。第一轨看客观因素，第二轨看潜意识心理力量。可口可乐的成功是双轨合力的经典案例。
 aliases:
   - Two-Track Analysis

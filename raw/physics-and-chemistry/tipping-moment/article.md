@@ -2,7 +2,6 @@
 discipline: 物理学与化学
 id: tipping-moment
 name: 倾覆力矩
-siyuan_id: 20261123000129-066cc03
 description: 倾覆力矩描述了系统重心越过支撑点后从可挽救变为不可挽救的精确瞬间，雷曼兄弟的倒塌揭示了企业和组织中同样存在这个不可逆转折点。
 aliases:
   - Tipping Moment

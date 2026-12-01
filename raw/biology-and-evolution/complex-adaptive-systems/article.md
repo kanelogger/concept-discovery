@@ -2,7 +2,6 @@
 discipline: 生物学与进化论
 id: complex-adaptive-systems
 name: 复杂适应系统
-siyuan_id: 20261123000130-c612786
 description: 复杂适应系统由大量个体遵循简单规则、相互影响而产生无法预见的整体行为，从交通系统到经济体，理解涌现和自组织是把握复杂世界的关键。
 aliases:
   - Complex Adaptive Systems

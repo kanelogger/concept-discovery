@@ -2,7 +2,6 @@
 discipline: 数学与统计学
 id: basic-game-theory
 name: 博弈论基础
-siyuan_id: 20261123000120-d049a22
 description: 博弈论研究理性决策者之间的策略互动，从囚徒困境到纳什均衡，揭示了竞争结构如何决定参与者的最优策略和商业生态的长期演化。
 aliases:
   - Basic Game Theory

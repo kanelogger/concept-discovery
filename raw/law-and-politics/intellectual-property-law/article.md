@@ -2,7 +2,6 @@
 discipline: 法学与政治学
 id: intellectual-property-law
 name: 知识产权法
-siyuan_id: 20261123000148-4eeccd4
 description: 知识产权法通过专利、商标和版权制度，在激励创新与促进知识传播之间寻求平衡，是理解企业护城河和竞争优势的关键法律框架。
 aliases:
   - Intellectual Property Law

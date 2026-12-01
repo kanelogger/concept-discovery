@@ -2,7 +2,6 @@
 discipline: 复杂系统与决策科学
 id: decision-matrix
 name: 决策矩阵
-siyuan_id: 20261106215944-1d48bc1
 description: 列出备选方案和决策因素，为因素设置权重并给方案评分，用结构化比较辅助选择。
 aliases:
   - Decision matrix

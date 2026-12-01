@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: feynman-technique
 name: 费曼技巧
-siyuan_id: 20261123000108-4572323
 description: 能否用简单语言解释一件事，是检验是否真正理解它的唯一可靠方法。费曼技巧通过'以教代学'暴露被动识别与主动生成之间的认知鸿沟。
 aliases:
   - Feynman Technique

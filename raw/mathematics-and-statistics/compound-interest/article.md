@@ -2,7 +2,6 @@
 discipline: 数学与统计学
 id: compound-interest
 name: 复利效应
-siyuan_id: 20261123000117-224bedf
 description: 复利是利滚利的指数增长力量，前期平淡后期爆发，芒格视其为地球上最重要的模型之一，它不仅适用于金融，更是知识积累和人生成长的底层规律。
 aliases:
   - Compound Interest

@@ -2,7 +2,6 @@
 discipline: 法学与政治学
 id: burden-of-proof
 name: 举证责任与证据标准
-siyuan_id: 20261123000148-81ada4e
 description: 举证责任决定谁必须提供证据，证据标准决定证据须达到何种程度。同一事实在不同标准下可得出截然不同的结论，深刻影响决策质量。
 aliases:
   - Burden of Proof

@@ -1,5 +1,5 @@
 import { parseFragment } from 'parse5';
-import { hash } from '../lib/siyuan.mjs';
+import { hash } from '../lib/read-contract.mjs';
 import { renderMarkdown } from './render.mjs';
 
 const contextTags = new Set(['p', 'li', 'td', 'th', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']);

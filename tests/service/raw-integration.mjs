@@ -6,7 +6,7 @@ import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 
 const run = promisify(execFile);
-const cli = fileURLToPath(new URL('../../scripts/raw.mjs',import.meta.url));
+const cli = fileURLToPath(new URL('../../scripts/legacy-raw.mjs',import.meta.url));
 
 // Exercise the host CLI, the target/mount checks, private maintenance writes, and the existing reader.
 export async function verifyRawCli(instance) {

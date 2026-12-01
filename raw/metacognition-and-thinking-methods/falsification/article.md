@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: falsification
 name: 否证思维
-siyuan_id: 20261123000107-a699c07
 description: 再多白天鹅也不能证明所有天鹅都是白色的，但一只黑天鹅就够了。否证性证据的信息价值远大于确认性证据，芒格要求对最钟爱的观点最严格地审视。
 aliases:
   - Falsification

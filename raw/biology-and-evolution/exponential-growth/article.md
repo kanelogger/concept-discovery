@@ -2,7 +2,6 @@
 discipline: 生物学与进化论
 id: exponential-growth
 name: 指数增长与种群动力学
-siyuan_id: 20261123000133-1c53780
 description: 指数增长与种群动力学揭示了J曲线和S曲线的本质——培养皿在第59分钟才半满，理解指数增长的反直觉特性是识别机会与危机的关键。
 aliases:
   - Exponential Growth

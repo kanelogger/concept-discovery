@@ -2,7 +2,6 @@
 discipline: 心理学
 id: mental-accounting
 name: 心理账户
-siyuan_id: 20261123000115-66181fa
 description: 人们在心理上将金钱划分为不同'账户'，对不同来源和用途的钱执行不同的决策规则，违反了经济学中金钱可替代性的基本原则。
 aliases:
   - Mental Accounting

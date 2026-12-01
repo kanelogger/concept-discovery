@@ -2,7 +2,6 @@
 discipline: 工程学
 id: tight-coupling-loose-coupling
 name: 紧耦合与松耦合
-siyuan_id: 20261123000134-5221485
 description: 同样的地震海啸下福岛核电站堆芯熔毁而120公里外的女川核电站安然无恙——差别不在运气而在系统的耦合度，紧耦合系统留给人类干预的时间几乎为零。
 aliases:
   - Tight Coupling & Loose Coupling

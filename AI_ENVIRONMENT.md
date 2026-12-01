@@ -1,11 +1,9 @@
 # 当前环境入口
 
-先读根[执行环境声明](project.yml)，命令和服务以其引用的实际配置为准；产品状态仍见[项目清单](project.json)。清单声明能力需求，不授予权限，亦不代表服务当前已启动。
+本机阅读和原稿构建使用 Node.js 24.7 或更新的 24.x 版本和锁文件中的 npm 依赖。在仓库根目录运行 `npm ci`、`npm start`，从 `http://127.0.0.1:6806` 阅读。`npm stop` 关闭后台服务。[执行环境](project.yml) · [项目清单](project.json) · [命令说明](docs/agent-environment/commands.md)
 
-使用 Node 24.7 及以上的 24.x、Docker Compose 和固定思源 3.8.9 内核。独立应用提供只读网页和 Agent 接口，默认绑定回环端口 6806。本地维护命令在选定实例中同步 `raw/`。启动与维护命令见[命令说明](docs/agent-environment/commands.md)。
+`raw/` 保存 Markdown、附件和兼容书签。生成的本机内容包、客户端配置及令牌保存在 `.local/reader/`。项目原有的 `.local/knowledge/`、`.local/concept-discovery.sqlite` 与其他历史数据是保留资料，测试和清理使用独立目录。
 
-正式配置和工作区默认在 `.local/knowledge/`。旧的 `.local/concept-discovery.sqlite` 与 `.local/concept-discovery-self-use/` 也是保留资料，测试和清理不触碰。初始化只创建新的私有根，首次启动会创建库根和关系归档。项目原稿内容在显式同步后进入新实例。
+正式站运行单个 Node.js 应用容器。站主提供经过核准的内容包，为认证数据和核准记录保管独立备份。服务器从磁盘启动和恢复。[正式发布与备份](docs/agent-environment/content-release.md)
 
-卡片与附件在 `workspace/`，操作备份和回执在 `operations/`，原文、历史提案及事件在 `wiki/`，实例的原稿绑定和未完成批次在 `raw-sync/`。保留原实例及其历史时，将这些目录连同必要配置和凭据整体冷备。
-
-[任务状态](workflow-state.json)只保存当前交接，验证按[风险](rules/testing.md)选择，无固定全量验收要求。
+[任务状态](workflow-state.json)只保存当前交接。验证按[风险](rules/testing.md)选择。

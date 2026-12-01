@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: falsifiability-criterion
 name: 可证伪性
-siyuan_id: 20261106215949-e01311c
 description: 波普尔提出的划界标准：理论的价值不在于能解释多少东西，而在于排除了多少东西。一个与任何可能观察结果都兼容的理论实际上什么都没说。
 aliases:
   - 波普尔证伪标准

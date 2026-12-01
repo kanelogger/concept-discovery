@@ -2,7 +2,6 @@
 discipline: 法学与政治学
 id: basics-of-contract-law
 name: 合同法基本原则
-siyuan_id: 20261123000149-a832ffe
 description: 合同法将非正式的承诺转化为可执行的法律义务，其核心原则——合意、对价、善意履行——构成一切商业交易的底层基础设施。
 aliases:
   - Basics of Contract Law

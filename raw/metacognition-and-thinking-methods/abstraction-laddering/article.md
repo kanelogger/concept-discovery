@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: abstraction-laddering
 name: 抽象阶梯法
-siyuan_id: 20261106215937-18917b0
 description: 在抽象与具体之间上下移动，重新界定问题，并从更大的目标或更具体的做法中发现新方向。
 aliases:
   - Abstraction laddering

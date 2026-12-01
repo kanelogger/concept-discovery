@@ -2,7 +2,6 @@
 discipline: 工程学
 id: fault-tolerance
 name: 容错设计与优雅降级
-siyuan_id: 20261123000135-f3e45c7
 description: Netflix每天故意在生产环境中杀死服务器却无用户感知异常——好的系统不追求永不出错，而是确保出错时功能逐步减少但核心仍然运转。
 aliases:
   - Fault Tolerance and Graceful Degradation

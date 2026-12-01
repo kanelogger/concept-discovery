@@ -2,7 +2,6 @@
 discipline: 心理学
 id: overoptimism-tendency
 name: 过度乐观倾向
-siyuan_id: 20261123000112-abb9987
 description: 人类天生倾向于高估积极结果的概率、低估消极结果的概率，这种神经层面的乐观滤镜导致规划谬误和系统性的风险低估。
 aliases:
   - Overoptimism Tendency

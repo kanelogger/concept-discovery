@@ -2,7 +2,6 @@
 discipline: 心理学
 id: survivorship-bias
 name: 幸存者偏差
-siyuan_id: 20261106220007-3436659
 description: 由于只观察到通过筛选存活下来的样本而忽略被淘汰者，人们对整体情况做出系统性的过度乐观判断。芒格说：去墓地看看。
 aliases:
   - Survivorship Bias

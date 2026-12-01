@@ -2,7 +2,6 @@
 discipline: 管理学与商业
 id: eisenhower-matrix
 name: 艾森豪威尔矩阵
-siyuan_id: 20261106215946-05f6368
 description: 按重要性和紧急程度将任务分为四类，并分别采取执行、安排、委派或不做的处理方式。
 aliases:
   - Eisenhower Matrix

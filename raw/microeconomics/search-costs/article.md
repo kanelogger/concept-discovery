@@ -2,7 +2,6 @@
 discipline: 微观经济学
 id: search-costs
 name: 搜寻成本
-siyuan_id: 20261123000125-1bc780f
 description: 获取信息本身需要付出代价，当继续搜寻的边际收益低于搜寻成本时理性选择就是停止——这解释了价格差异、品牌溢价和中介存在的经济逻辑。
 aliases:
   - Search Costs

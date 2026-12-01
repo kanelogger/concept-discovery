@@ -2,7 +2,6 @@
 discipline: 微观经济学
 id: prisoners-dilemma
 name: 囚徒困境
-siyuan_id: 20261123000126-47885e2
 description: 每个参与者做出对自己最有利的选择，最终集体结果却对所有人最差——航空业价格战到军备竞赛都遵循这一令人沮丧的博弈结构。
 aliases:
   - Prisoner's Dilemma

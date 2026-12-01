@@ -2,7 +2,6 @@
 discipline: 投资学与金融学
 id: bet-seldom-bet-big
 name: 少下注下大注
-siyuan_id: 20261123000144-5c41b75
 description: 芒格一生的大部分财富来自不超过十个决策。少下注、下大注的核心是极端的选择性：等待极少数胜率和赔率都极高的机会，然后重仓出击。
 aliases:
   - Bet Seldom, Bet Big

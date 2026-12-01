@@ -2,7 +2,6 @@
 discipline: 微观经济学
 id: externalities
 name: 外部性
-siyuan_id: 20261123000122-5a87d8d
 description: 市场价格只反映买卖双方的成本收益，却遗漏了溢出到第三方的影响——理解外部性是理解政府为什么干预市场以及何时应该干预的钥匙。
 aliases:
   - Externalities

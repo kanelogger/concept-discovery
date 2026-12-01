@@ -2,7 +2,6 @@
 discipline: 心理学
 id: illusion-of-truth
 name: 虚假真相效应
-siyuan_id: 20261106215954-1b624ae
 description: 反复接触某个说法，可能提高它给人的可信程度，即使重复没有增加独立证据。
 aliases:
   - 真相错觉效应

@@ -2,7 +2,6 @@
 discipline: 会计学
 id: sunk-cost-vs-marginal-cost
 name: 沉没成本vs边际成本
-siyuan_id: 20261123000146-0e663bd
 description: 沉没成本是已经花掉且无法收回的钱，边际成本是多做一单位的增量成本。理性决策应只看边际成本而忽略沉没成本，但人性使这极难做到。
 aliases:
   - Sunk Cost vs. Marginal Cost

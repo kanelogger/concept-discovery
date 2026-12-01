@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: physics-envy
 name: 物理学妒忌
-siyuan_id: 20261123000108-e2350bd
 description: 把适用于物理世界的精确方法论不加修正地移植到人类社会系统中，是一种致命的类比错误。LTCM用物理学般的数学模型交易，却遭遇了'不可能'的崩溃。
 aliases:
   - Physics Envy

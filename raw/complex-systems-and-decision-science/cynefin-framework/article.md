@@ -2,7 +2,6 @@
 discipline: 复杂系统与决策科学
 id: cynefin-framework
 name: Cynefin 情境框架
-siyuan_id: 20261106215944-04e3f23
 description: 先判断问题所处的情境领域，再采用与因果关系清晰度和可预测性相匹配的应对方式。
 aliases:
   - Cynefin framework

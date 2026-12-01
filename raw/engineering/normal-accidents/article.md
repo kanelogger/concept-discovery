@@ -2,7 +2,6 @@
 discipline: 工程学
 id: normal-accidents
 name: 正常事故
-siyuan_id: 20261123000136-b2f1d9f
 description: 三里岛核事故不是因为某人犯了愚蠢错误，而是系统太复杂太紧耦合——对于复杂且紧耦合的系统，灾难性事故不是异常而是统计必然。
 aliases:
   - Normal Accidents

@@ -2,7 +2,6 @@
 discipline: 心理学
 id: narrative-fallacy
 name: 叙事谬误
-siyuan_id: 20261123000114-40e3829
 description: 人类大脑天生将随机的、多因素的事件编织成简洁连贯的因果故事并深信不疑。这种叙事本能让人在事后解释中看到虚假的因果关系和可预测性。
 aliases:
   - Narrative Fallacy

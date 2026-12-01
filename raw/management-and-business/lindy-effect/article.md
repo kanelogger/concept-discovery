@@ -2,7 +2,6 @@
 discipline: 管理学与商业
 id: lindy-effect
 name: 林迪效应
-siyuan_id: 20261123000142-3dc7322
 description: 对于不易腐烂的事物，预期剩余寿命与已存在时间成正比——时间是最严苛的筛选器，存活本身就是最有价值的信息。
 aliases:
   - Lindy Effect

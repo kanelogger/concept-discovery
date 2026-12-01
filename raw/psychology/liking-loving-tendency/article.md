@@ -2,7 +2,6 @@
 discipline: 心理学
 id: liking-loving-tendency
 name: 喜欢与热爱倾向
-siyuan_id: 20261123000113-bb5dd95
 description: 当人喜欢或热爱某人、某事物或某想法时，大脑自动启动认知扭曲程序，系统性地过滤负面信息、放大正面信息。爱上一只股票就会失去客观判断力。
 aliases:
   - Liking/Loving Tendency

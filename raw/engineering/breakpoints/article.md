@@ -2,7 +2,6 @@
 discipline: 工程学
 id: breakpoints
 name: 断裂点
-siyuan_id: 20261123000134-5e53bfc
 description: 塔科马海峡大桥在不算猛烈的风中摇晃一小时后瞬间断裂——系统的退化是渐进甚至不可见的，但崩溃是突然的、剧烈的、不可逆的。
 aliases:
   - Breakpoints

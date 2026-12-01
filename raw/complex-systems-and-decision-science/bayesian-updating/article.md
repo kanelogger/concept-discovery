@@ -2,7 +2,6 @@
 discipline: 复杂系统与决策科学
 id: bayesian-updating
 name: 贝叶斯更新
-siyuan_id: 20261123000138-1eeabb9
 description: 不是对错而是校准——面对新证据按比例调整信念概率，既不顽固拒绝改变也不在一条坏消息面前完全崩溃，这是不确定世界中修正判断的操作系统。
 aliases:
   - Bayesian Updating

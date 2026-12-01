@@ -2,7 +2,6 @@
 discipline: 生物学与进化论
 id: convergent-evolution
 name: 趋同进化
-siyuan_id: 20261123000132-78daf6a
 description: 趋同进化表明不同起点在相似环境压力下会演化出相似的解决方案——眼睛独立进化了40多次，因为物理定律约束下的最优解往往趋于一致。
 aliases:
   - Convergent Evolution

@@ -2,7 +2,6 @@
 discipline: 心理学
 id: simple-pain-avoiding-psychological-denial
 name: 避免痛苦的心理否认
-siyuan_id: 20261123000112-f45c402
 description: 当现实造成的心理痛苦超过承受阈值时，大脑会自动扭曲对现实的感知使其变得可忍受。这种否认不是选择，而是无意识的自动保护机制。
 aliases:
   - Simple, Pain-Avoiding Psychological Denial

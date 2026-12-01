@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: repeat-what-works
 name: 重复有效的行为
-siyuan_id: 20261123000110-a7c12d1
 description: 自然界最古老的优化算法：有效的行为被保留和重复，无效的被淘汰。芒格认为其力量和危险都被严重低估——过度重复会导致路径依赖和创新停滞。
 aliases:
   - Repeat What Works

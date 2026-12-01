@@ -2,7 +2,6 @@
 discipline: 微观经济学
 id: monopoly-oligopoly
 name: 垄断与寡头
-siyuan_id: 20261123000123-293a402
 description: 决定企业长期盈利能力的首先不是管理层多聪明，而是它所处的市场结构——芒格投资的核心是寻找接近垄断地位的企业。
 aliases:
   - Monopoly & Oligopoly

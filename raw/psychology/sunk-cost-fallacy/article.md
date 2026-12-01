@@ -2,7 +2,6 @@
 discipline: 心理学
 id: sunk-cost-fallacy
 name: 沉没成本谬误
-siyuan_id: 20261123000112-ed266a5
 description: 已经发生且不可收回的成本影响了对未来行动的决策，导致人们继续投入资源到本应放弃的方向。协和飞机是这一谬误最经典的历史案例。
 aliases:
   - Sunk Cost Fallacy

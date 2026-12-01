@@ -14,7 +14,8 @@
     "test": "test",
     "check": "check",
     "start": "start",
-    "raw": "raw"
+    "raw": "raw",
+    "build_raw": "build:raw"
   },
   "context": {
     "agent_entry": "AGENTS.md",
@@ -28,7 +29,7 @@
       "name": "knowledge-app",
       "command": "npm start",
       "bind": "127.0.0.1:6806",
-      "database": ".local/knowledge/workspace"
+      "database": ".local/reader/releases/<version>/knowledge.sqlite"
     }
   ],
   "capabilities": {
@@ -40,15 +41,15 @@
     },
     "raw_wiki": {
       "overview": "raw/README.md",
-      "command": "npm run raw --",
-      "target": "local-siyuan"
+      "command": "npm run raw -- check",
+      "target": "local-markdown"
     },
     "loopback_content_shadow": {
       "command": "npm run start:shadow",
       "documentation": "docs/agent-environment/commands.md"
     },
     "offline_content_snapshot": {
-      "command": "npm run build:content",
+      "command": "npm run build:raw",
       "target": "private-read-only-sqlite",
       "documentation": "docs/agent-environment/commands.md"
     },

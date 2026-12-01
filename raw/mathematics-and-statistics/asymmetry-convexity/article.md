@@ -2,7 +2,6 @@
 discipline: 数学与统计学
 id: asymmetry-convexity
 name: 不对称性与凸性
-siyuan_id: 20261123000118-5cfe75d
 description: 不对称性与凸性是芒格投资哲学的几何学基础——系统性地构建下行有限、上行开放的收益结构，让波动成为盟友而非敌人。
 aliases:
   - Asymmetry & Convexity

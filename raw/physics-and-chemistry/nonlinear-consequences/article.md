@@ -2,7 +2,6 @@
 discipline: 物理学与化学
 id: nonlinear-consequences
 name: 非线性后果
-siyuan_id: 20261123000127-4a9c76f
 description: 非线性后果揭示了输入与输出之间的非比例关系——泰坦尼克号速度仅增50%但制动距离增125%，人类直觉的线性假设在非线性世界中会导致灾难性误判。
 aliases:
   - Nonlinear Consequences

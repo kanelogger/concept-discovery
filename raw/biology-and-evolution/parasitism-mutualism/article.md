@@ -2,7 +2,6 @@
 discipline: 生物学与进化论
 id: parasitism-mutualism
 name: 寄生与共生
-siyuan_id: 20261123000131-6b366eb
 description: 寄生与共生是两种截然不同的关系模式——互利共生让双方都更强大、关系更持久，而寄生关系终将耗尽宿主，芒格以Costco为典范阐释商业中的共生智慧。
 aliases:
   - Parasitism & Mutualism

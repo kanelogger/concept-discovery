@@ -2,7 +2,6 @@
 discipline: 微观经济学
 id: comparative-advantage
 name: 比较优势
-siyuan_id: 20261123000125-c37b678
 description: 即使一方在所有领域都更强，双方通过各自专注于相对优势最大的领域并交换仍能互利——这是经济学中既真实又最不显而易见的洞见。
 aliases:
   - Comparative Advantage

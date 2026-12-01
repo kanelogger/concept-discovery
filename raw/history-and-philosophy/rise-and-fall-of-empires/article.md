@@ -2,7 +2,6 @@
 discipline: 历史学与哲学
 id: rise-and-fall-of-empires
 name: 帝国兴衰周期
-siyuan_id: 20261123000152-f1064db
 description: 从罗马帝国到通用汽车，帝国的毁灭几乎从不来自外部，而是来自内部腐蚀。当繁荣让人们忘记繁荣是怎么来的，衰败就已经开始。
 aliases:
   - Rise and Fall of Empires

@@ -2,7 +2,6 @@
 discipline: 数学与统计学
 id: limits-of-extrapolation-nonlinearity
 name: 趋势外推的局限
-siyuan_id: 20261123000120-3d76c04
 description: 人类大脑天生用直线思考，但现实世界充满指数增长、S曲线和突变等非线性现象，将过去趋势简单延伸到未来是代价最高昂的认知陷阱。
 aliases:
   - Limits of Extrapolation & Nonlinearity

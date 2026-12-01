@@ -2,7 +2,6 @@
 discipline: 心理学
 id: herding-behavior
 name: 羊群行为
-siyuan_id: 20261123000116-dbb339b
 description: 个体在不确定性中放弃独立判断、模仿群体行为，即使与自身分析矛盾。在金融市场中，这种本能成为泡沫和崩盘的系统性放大器。
 aliases:
   - Herding Behavior

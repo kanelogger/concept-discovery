@@ -2,7 +2,6 @@
 discipline: 投资学与金融学
 id: discounted-cash-flow
 name: 现金流贴现法
-siyuan_id: 20261123000144-4420f9c
 description: 现金流贴现法将未来现金流折算为当前价值，是评估一切资产内在价值的基本框架。芒格强调其核心是思想方式而非精确计算。
 aliases:
   - Discounted Cash Flow

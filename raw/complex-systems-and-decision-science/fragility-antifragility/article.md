@@ -2,7 +2,6 @@
 discipline: 复杂系统与决策科学
 id: fragility-antifragility
 name: 脆弱性与反脆弱性
-siyuan_id: 20261123000137-bba5a77
 description: 脆弱的真正反义词不是不碎而是越摔越硬——伯克希尔在2008年危机中不仅生存还获益超百亿美元，这是精心设计的反脆弱系统属性在发挥作用。
 aliases:
   - Fragility & Antifragility

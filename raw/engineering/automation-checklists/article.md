@@ -2,7 +2,6 @@
 discipline: 工程学
 id: automation-checklists
 name: 自动化与检查清单
-siyuan_id: 20261123000136-76dc433
 description: 一张能夹在手掌中的检查清单挽救了波音B-17轰炸机项目——当任务复杂性超过人类认知可靠处理能力时，用系统化流程替代对记忆的依赖。
 aliases:
   - Automation & Checklists

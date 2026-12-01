@@ -2,7 +2,6 @@
 discipline: 心理学
 id: social-desirability-bias
 name: 社会期许偏差
-siyuan_id: 20261106220006-9f5a7fb
 description: 回答者可能为了符合社会规范或获得认可而给出体面的答案，使自报偏离真实看法或行为。
 aliases:
   - Social Desirability Bias

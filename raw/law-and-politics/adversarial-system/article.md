@@ -2,7 +2,6 @@
 discipline: 法学与政治学
 id: adversarial-system
 name: 对抗制与辩证过程
-siyuan_id: 20261123000147-b17b9c8
 description: 对抗制让双方各自尽力论证己方立场，通过激烈的思想碰撞逼近真相。芒格将这一法律方法转化为投资决策中的双轨分析，主动寻找反面证据。
 aliases:
   - Adversarial System

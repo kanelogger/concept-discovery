@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: pluralistic-ignorance
 name: 多数无知与从众谬误
-siyuan_id: 20261123000109-9a3cf51
 description: 每个人私下都不相信某件事，但以为其他人相信，于是都假装相信——群体的公开行为可以与每个个体的真实想法完全相反。皇帝新衣效应无处不在。
 aliases:
   - Pluralistic Ignorance

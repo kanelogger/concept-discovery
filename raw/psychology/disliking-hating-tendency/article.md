@@ -2,7 +2,6 @@
 discipline: 心理学
 id: disliking-hating-tendency
 name: 讨厌与憎恨倾向
-siyuan_id: 20261123000114-c7d2a03
 description: 当人讨厌某人或某事时，大脑会自动忽略其优点、放大负面信息，并为维持仇恨而扭曲事实。这种认知扭曲能让投资者错过十倍股。
 aliases:
   - Disliking/Hating Tendency

@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { isAbsolute, join, relative, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { canonical, hash } from '../lib/read-contract.mjs';
+import { isStandaloneRawInput } from '../lib/raw-format.mjs';
 import { openContentReader } from '../server/content-reader.mjs';
 import { requireGithubLedgerRemote } from './github-deletion-ledger-gate.mjs';
 import { contentCheckSettings, postContentCandidateCheck, requireSuccessfulContentCheck } from './content-ledger-check.mjs';
@@ -32,6 +33,10 @@ export function captureContentPublication({cwd,sourceCommit,rawRoot,publishedRel
   const git = (...args)=>runGit(cwd,args);
   requireValue(git('cat-file','-t',sourceCommit).trim()==='commit','原稿提交无效');
   const entries = git('ls-tree','-rz',sourceCommit+':raw').split('\0').filter(Boolean);
+  const bytes = readFileSync(join(publishedRelease,'manifest.json'));
+  requireValue(hash(bytes)===manifestSha256,'原稿提交与核准的发布内容不符');
+  const manifest = JSON.parse(bytes);
+  const included = path=>manifest.inputs?.format !== 'raw' || isStandaloneRawInput(path);
   const root = realpathSync(rawRoot);
   const files = new Map();
   for (const entry of readdirSync(root,{recursive:true,withFileTypes:true})) {
@@ -41,21 +46,23 @@ export function captureContentPublication({cwd,sourceCommit,rawRoot,publishedRel
     requireValue(entry.isFile() && !files.has(name),'冻结原稿含特殊文件或规范化后的重名');
     files.set(name,absolute);
   }
-  const digests = new Map();
+  const digests = new Map(), gitPaths = new Set();
   for (const entry of entries) {
     const match = /^(?:100644|100755) blob ([0-9a-f]{40})\t([\s\S]+)$/.exec(entry);
     requireValue(match,'原稿提交含未核实的目录项');
     const path = match[2].normalize('NFC');
-    requireValue(files.has(path) && !digests.has(path),'原稿文件与所选提交不符');
+    requireValue(!gitPaths.has(path),'原稿提交含规范化后的重名');
+    gitPaths.add(path);
+    if (!included(path)) continue;
+    requireValue(files.has(path),'原稿文件与所选提交不符');
     const bytes = readFileSync(files.get(path));
     const blobId=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
     requireValue(blobId===match[1],'原稿文件与所选提交不符');
     digests.set(path,hash(bytes));
   }
-  requireValue(digests.size===files.size,'原稿目录和提交的文件集合不同');
+  requireValue([...files.keys()].filter(included).length===digests.size,'原稿目录和提交的文件集合不同');
   const rawDigest=hash([...digests.keys()].sort().map(path=>[path,digests.get(path)]));
-  const bytes = readFileSync(join(publishedRelease,'manifest.json'));
-  requireValue(hash(bytes)===manifestSha256 && JSON.parse(bytes).inputs?.raw===rawDigest,'原稿提交与核准的发布内容不符');
+  requireValue(manifest.inputs?.raw===rawDigest,'原稿提交与核准的发布内容不符');
   const reader = openContentReader({directory:publishedRelease,libraryId,manifestSha256,origin:'https://local.invalid'});
   try {
     return {version:1,libraryId,sourceCommit,manifestSha256,activeIds:reader.inventory().activeIds.sort()};

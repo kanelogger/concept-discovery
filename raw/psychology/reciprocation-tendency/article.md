@@ -2,7 +2,6 @@
 discipline: 心理学
 id: reciprocation-tendency
 name: 回馈倾向
-siyuan_id: 20261123000113-cb5cb23
 description: 人类有自动以相似方式回报他人行为的强烈倾向——善意回报善意，恶意回报恶意，且回报强度往往超过初始行为。一瓶可乐就能撬动五倍购买。
 aliases:
   - Reciprocation Tendency

@@ -2,7 +2,6 @@
 discipline: 历史学与哲学
 id: survivorship-bias-historical-perspective
 name: 生存者偏差（历史视角）
-siyuan_id: 20261123000152-7b8369f
 description: 我们看到的历史由幸存者书写、关于幸存者、为幸存者服务。那些未能幸存的人、物、制度从记录中消失，系统性扭曲了我们对过去的理解。
 aliases:
   - Survivorship Bias - Historical Perspective

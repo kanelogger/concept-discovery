@@ -2,7 +2,6 @@
 discipline: 工程学
 id: scaling-effects-diseconomies-in-engineering
 name: 规模效应与反效应
-siyuan_id: 20261123000134-27b27d3
 description: 伽利略发现蚂蚁不能等比放大到大象尺寸——平方立方定律决定了放大和缩小从来不是简单的等比例变化，规模改变时系统特性以不同速率变化。
 aliases:
   - Scaling Effects & Diseconomies in Engineering

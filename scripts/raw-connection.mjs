@@ -80,7 +80,7 @@ export function connectRaw(privateRoot, {lifecycleWorker = false, materialsRoot,
   const frozen = frozenReaderOrigin !== undefined;
   if (frozen) requireLocalDocker();
   const declared = /^COMPOSE_PROJECT_NAME=([a-z0-9][a-z0-9_-]*)\s*$/m.exec(readFileSync(envFile, 'utf8'))?.[1];
-  const compose = ['compose', ...(declared ? ['-p',declared] : []), '--env-file',envFile,'-f',join(repo,'deploy/compose.yaml')];
+  const compose = ['compose', ...(declared ? ['-p',declared] : []), '--env-file',envFile,'-f',join(repo,'deploy/compose.legacy.yaml')];
   const ids = ['app','kernel'].map(service => docker([...compose,'ps','-q',service]));
   if (!ids.every(id => /^[a-f0-9]{12,64}$/.test(id))) throw new Error('请先启动所选知识库的应用和内核');
   const [app,kernel] = JSON.parse(docker(['inspect', ...ids]));

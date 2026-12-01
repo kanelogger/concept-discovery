@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: map-is-not-the-territory
 name: 地图不是疆域
-siyuan_id: 20261123000109-d1fc372
 description: 任何对现实的表示——模型、理论、财务报表——都必然是简化，而简化意味着遗漏。2008年金融危机证明，盯着精致的风险模型走路可能一脚踏入深渊。
 aliases:
   - Map is Not the Territory

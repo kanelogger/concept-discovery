@@ -2,7 +2,6 @@
 discipline: 历史学与哲学
 id: evolutionary-epistemology
 name: 进化认识论
-siyuan_id: 20261123000151-271ffd0
 description: 人类知识的进步遵循与生物进化相同的逻辑：新思想如基因突变般出现，经受现实检验的选择压力，在残酷竞争中逐渐逼近真理。
 aliases:
   - Evolutionary Epistemology

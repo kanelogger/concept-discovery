@@ -2,7 +2,6 @@
 discipline: 法学与政治学
 id: fiduciary-duty
 name: 信托责任
-siyuan_id: 20261123000147-c9acc3f
 description: 信托责任要求受托人将他人利益置于自身利益之上，是法律体系中最高等级的义务标准。芒格和巴菲特以身作则，将其视为商业道德的基石。
 aliases:
   - Fiduciary Duty

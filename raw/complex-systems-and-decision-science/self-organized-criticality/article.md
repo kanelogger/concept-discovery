@@ -2,7 +2,6 @@
 discipline: 复杂系统与决策科学
 id: self-organized-criticality
 name: 自组织临界性
-siyuan_id: 20261123000137-ca50853
 description: 沙堆会自发演化到临界状态，每添一粒沙都可能引发任意规模的雪崩——从地震到金融崩盘，灾难性大事件与日常小波动有完全相同的触发机制。
 aliases:
   - Self-Organized Criticality

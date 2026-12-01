@@ -2,7 +2,6 @@
 discipline: 复杂系统与决策科学
 id: adaptation-path-dependence
 name: 适应性与路径依赖
-siyuan_id: 20261123000138-4dc1541
 description: MS-DOS击败技术更优的CP/M源于一系列偶然事件被递增回报放大为四十年垄断——在复杂适应系统中，历史不是背景而是原因。
 aliases:
   - Adaptation & Path Dependence

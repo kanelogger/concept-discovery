@@ -2,7 +2,6 @@
 discipline: 投资原则与品格
 id: independence
 name: 独立思考
-siyuan_id: 20261123000152-b8412a6
 description: 独立思考要求基于自己的分析而非市场共识做决策。当所有人都在恐慌抛售时敢于买入，当所有人都在狂热追捧时敢于旁观，这是投资成功的核心品格。
 aliases:
   - Independence

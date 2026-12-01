@@ -2,7 +2,6 @@
 discipline: 心理学
 id: twaddle-tendency
 name: 废话倾向
-siyuan_id: 20261123000116-94be1d0
 description: 人类在没有有价值信息可传递时仍会产出大量言语，如同蜜蜂在无法描述方位时跳出杂乱无意义的舞蹈。废话会驱逐有价值的信息并制造虚假成就感。
 aliases:
   - Twaddle Tendency

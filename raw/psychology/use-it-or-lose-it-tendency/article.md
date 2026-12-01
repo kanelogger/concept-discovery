@@ -2,7 +2,6 @@
 discipline: 心理学
 id: use-it-or-lose-it-tendency
 name: 不用就忘倾向
-siyuan_id: 20261123000116-b73dcf3
 description: 所有技能若不被定期使用都会退化，这不是心理弱点而是大脑资源管理系统的正常运作。突触修剪机制会主动回收不再使用的神经连接。
 aliases:
   - Use-It-or-Lose-It Tendency

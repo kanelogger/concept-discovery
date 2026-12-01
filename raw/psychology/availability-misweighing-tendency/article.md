@@ -2,7 +2,6 @@
 discipline: 心理学
 id: availability-misweighing-tendency
 name: 易得性偏差
-siyuan_id: 20261106215938-6a54d0f
 description: 大脑在判断概率和重要性时过度依赖容易想到的信息——越生动、越近期、越情绪化的信息权重越高。9·11后弃飞开车的人反而因车祸多死了1595人。
 aliases:
   - Availability Bias

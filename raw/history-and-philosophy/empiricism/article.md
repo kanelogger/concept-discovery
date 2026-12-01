@@ -2,7 +2,6 @@
 discipline: 历史学与哲学
 id: empiricism
 name: 经验主义
-siyuan_id: 20261123000150-68f5032
 description: 经验主义主张知识源于可观察的证据而非纯粹推理，芒格将这一哲学传统转化为投资决策的操作系统：永远从事实出发，警惕精确的错误。
 aliases:
   - Empiricism

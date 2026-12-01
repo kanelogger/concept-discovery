@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: first-principles-thinking
 name: 第一性原理
-siyuan_id: 20261106215949-94cbad3
 description: 把复杂问题简化到最基本的事实层面，然后从那里重新推理，而非依赖类比和惯例。马斯克用此方法将火箭成本降低了98%的行业溢价。
 aliases:
   - First Principles

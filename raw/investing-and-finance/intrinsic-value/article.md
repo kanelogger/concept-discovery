@@ -2,7 +2,6 @@
 discipline: 投资学与金融学
 id: intrinsic-value
 name: 内在价值
-siyuan_id: 20261123000145-2200c7b
 description: 内在价值是企业未来全部现金流的折现总和，与市场报价无关。芒格和巴菲特的投资体系建立在一个核心区分之上：价格不是价值。
 aliases:
   - Intrinsic Value

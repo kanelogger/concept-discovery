@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: fallacy-of-composition
 name: 合成谬误
-siyuan_id: 20261106215947-d97a28d
 description: 仅因某个性质对部分成员成立，就断言它必然对由这些成员组成的整体成立。
 aliases:
   - Fallacy of Composition

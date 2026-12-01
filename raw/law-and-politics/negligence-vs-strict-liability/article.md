@@ -2,7 +2,6 @@
 discipline: 法学与政治学
 id: negligence-vs-strict-liability
 name: 过失与严格责任
-siyuan_id: 20261123000149-5acbb1e
 description: 过失责任要求证明被告未尽合理注意义务，严格责任则不论是否有过错均须担责。两种归责模式深刻影响企业的风险管理和产品安全决策。
 aliases:
   - Negligence vs. Strict Liability

@@ -2,7 +2,6 @@
 discipline: 复杂系统与决策科学
 id: impact-effort-matrix
 name: 影响—投入矩阵
-siyuan_id: 20261106215955-b982bcc
 description: 按预期影响和所需投入评估任务，优先处理高影响、低投入事项，并识别大型项目、填充任务和低回报工作。
 aliases:
   - Impact-Effort Matrix

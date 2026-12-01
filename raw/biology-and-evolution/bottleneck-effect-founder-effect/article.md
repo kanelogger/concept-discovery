@@ -2,7 +2,6 @@
 discipline: 生物学与进化论
 id: bottleneck-effect-founder-effect
 name: 瓶颈效应与创始人效应
-siyuan_id: 20261123000131-ec69593
 description: 瓶颈效应与创始人效应揭示了种群经历急剧缩小后基因多样性被永久刻印的规律，多巴火山事件解释了为何全人类的基因差异远小于一群黑猩猩。
 aliases:
   - Bottleneck Effect & Founder Effect

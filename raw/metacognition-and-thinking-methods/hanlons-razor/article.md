@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: hanlons-razor
 name: 汉隆剃刀
-siyuan_id: 20261106215951-0856806
 description: 永远不要把能用愚蠢充分解释的事归咎于恶意。从概率角度看，犯错是人类默认状态，而蓄意的恶意需要动机、能力和机会的精确配合。
 aliases:
   - Hanlon's Razor

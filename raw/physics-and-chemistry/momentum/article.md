@@ -2,7 +2,6 @@
 discipline: 物理学与化学
 id: momentum
 name: 动量与惯性
-siyuan_id: 20261123000128-b06803b
 description: 动量与惯性解释了运动中的物体倾向于保持运动的物理定律，柯达明知数码技术却无法转身的案例展示了组织惯性如何将优势变成致命枷锁。
 aliases:
   - Momentum and Inertia

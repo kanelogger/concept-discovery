@@ -2,7 +2,6 @@
 discipline: 物理学与化学
 id: resonance
 name: 共振
-siyuan_id: 20261123000128-845a549
 description: 共振揭示了当外力频率与系统固有频率吻合时能量会被极度放大的物理机制——74名士兵齐步走就能摧毁一座铁桥，关键不在力量大小而在频率匹配。
 aliases:
   - Resonance

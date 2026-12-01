@@ -2,7 +2,6 @@
 discipline: 工程学
 id: design-for-maintainability
 name: 可维护性设计
-siyuan_id: 20261123000136-d3df182
 description: F-104战斗机和平时期坠毁比战斗中被击落还多，根源是维护性设计的灾难——系统的长期价值不取决于最佳状态下能做什么，而取决于维护修复的难度。
 aliases:
   - Design for Maintainability

@@ -2,7 +2,6 @@
 discipline: 复杂系统与决策科学
 id: connection-circles
 name: 连接圆圈
-siyuan_id: 20261106215943-5df7129
 description: 把系统中的关键要素及其因果影响画在圆环上，帮助看清关系并识别强化或平衡反馈回路。
 aliases:
   - Connection circles

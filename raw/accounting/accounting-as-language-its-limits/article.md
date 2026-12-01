@@ -2,7 +2,6 @@
 discipline: 会计学
 id: accounting-as-language-its-limits
 name: 会计作为商业语言及其局限
-siyuan_id: 20261123000145-ad283b0
 description: 会计是理解商业的必备语言，但它有系统性局限：财务报表只是现实的近似映射，而非现实本身。芒格强调必须学会会计，更要懂得它的边界。
 aliases:
   - Accounting as Language & Its Limits

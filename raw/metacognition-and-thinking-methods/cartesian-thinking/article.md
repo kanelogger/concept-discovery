@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: cartesian-thinking
 name: 笛卡尔方法
-siyuan_id: 20261106215940-dc70ae3
 description: 对判断保持审慎，把复杂问题拆分，按由简到繁的次序推进，并通过完整复查减少遗漏。
 aliases:
   - 笛卡尔思维模型

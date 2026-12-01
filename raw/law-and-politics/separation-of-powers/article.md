@@ -2,7 +2,6 @@
 discipline: 法学与政治学
 id: separation-of-powers
 name: 权力分立与制衡
-siyuan_id: 20261123000148-7880db6
 description: 权力分立与制衡基于对人性弱点的深刻不信任，通过将权力分散到相互制约的机构中，防止任何个人或集团垄断决策，是制度设计的基石。
 aliases:
   - Separation of Powers

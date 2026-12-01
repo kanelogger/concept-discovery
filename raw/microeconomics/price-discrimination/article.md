@@ -2,7 +2,6 @@
 discipline: 微观经济学
 id: price-discrimination
 name: 价格歧视
-siyuan_id: 20261123000124-92c16bd
 description: 对不同类型消费者收取不同价格，企业同时实现了利润最大化和让更多人买得起——这是现代商业中最普遍也最被误解的定价策略。
 aliases:
   - Price Discrimination

@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: avoiding-ideology
 name: 避免意识形态偏见
-siyuan_id: 20261123000045-6e5de42
 description: 意识形态用一套理论回答所有问题，当现实与理论冲突时选择修正现实而非理论。芒格警告：深受意识形态影响无异于将大脑禁锢在不幸的模式中。
 aliases:
   - Avoiding Ideology

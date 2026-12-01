@@ -210,11 +210,17 @@ function anchorBlocks(tokens, source, blocks, onMissingBlock) {
   return [...tokens.flatMap(token => [...(fallbacks.get(token) ?? []), token]), ...(fallbacks.get(undefined) ?? [])];
 }
 
-export function renderMarkdown(markdown, { legacyFixedFields = false, blocks = [], membershipLines, onMissingBlock } = {}) {
+export function renderMarkdown(markdown, { legacyFixedFields = false, blocks = [], membershipLines, onMissingBlock, sourceLines = false } = {}) {
   const source = String(markdown ?? "");
   const parsed = md.parse(source, {});
   const visible = legacyFixedFields ? omitEmptyFixedFields(parsed) : parsed;
   const tokens = blocks.length ? anchorBlocks(visible, source, blocks, onMissingBlock) : visible;
+  if (sourceLines) {
+    for (const token of tokens) if (token.map && !token.hidden && token.tag && token.type !== 'inline') {
+      token.attrSet('data-raw-lines',token.map.join('-'));
+      token.attrSet('data-raw-level',String(token.level));
+    }
+  }
   if (membershipLines?.size) {
     for (const token of tokens) {
       if (token.type === 'list_item_open' && membershipLines.has(token.map[0]))

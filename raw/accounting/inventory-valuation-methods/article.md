@@ -2,7 +2,6 @@
 discipline: 会计学
 id: inventory-valuation-methods
 name: 存货计价方法
-siyuan_id: 20261123000147-16ae48a
 description: 先进先出与后进先出等存货计价方法的选择，可以让完全相同的企业呈现截然不同的利润，尤其在通胀环境下差异巨大，是财务分析的关键盲区。
 aliases:
   - Inventory Valuation Methods

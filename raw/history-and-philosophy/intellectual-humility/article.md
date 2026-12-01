@@ -2,7 +2,6 @@
 discipline: 历史学与哲学
 id: intellectual-humility
 name: 认知谦逊
-siyuan_id: 20261123000150-136401d
 description: 承认自己的无知是智慧的开端。芒格将苏格拉底式无知转化为投资竞争优势：知道自己不知道什么，比以为自己什么都知道更有力量。
 aliases:
   - Intellectual Humility

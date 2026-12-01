@@ -2,7 +2,6 @@
 discipline: 数学与统计学
 id: power-laws
 name: 幂律分布
-siyuan_id: 20261123000119-8299797
 description: 幂律分布揭示了极少数事件贡献绝大部分影响的不均匀世界——从风投回报到地震能量，理解帕累托法则背后的数学结构是正确配置资源的关键。
 aliases:
   - Power Laws

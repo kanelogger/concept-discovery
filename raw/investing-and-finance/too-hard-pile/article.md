@@ -2,7 +2,6 @@
 discipline: 投资学与金融学
 id: too-hard-pile
 name: 太难堆
-siyuan_id: 20261123000145-bb1b0cb
 description: 芒格的'太难堆'是一种决策纪律：果断将超出理解能力的问题扔进太难堆不予处理，把精力集中在少数真正能看懂的机会上。
 aliases:
   - Too Hard Pile

@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: avoiding-stupidity-over-seeking-brilliance
 name: 避蠢优于求智
-siyuan_id: 20261123000106-2b6a0ea
 description: 大多数人的失败不是因为做了太少正确的事，而是做了太多愚蠢的事。投资中亏损50%需要100%涨幅才能回本，减少错误比增加正确更能提升总体结果。
 aliases:
   - Avoiding Stupidity over Seeking Brilliance

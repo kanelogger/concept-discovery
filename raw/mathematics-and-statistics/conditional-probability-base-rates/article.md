@@ -2,7 +2,6 @@
 discipline: 数学与统计学
 id: conditional-probability-base-rates
 name: 条件概率与基础比率
-siyuan_id: 20261123000119-f30f90d
 description: 条件概率与基础比率揭示了人类判断中最常见的错误——忽视先验概率而被表面证据误导，出租车问题经典地展示了为何直觉与正确答案相差甚远。
 aliases:
   - Conditional Probability & Base Rates

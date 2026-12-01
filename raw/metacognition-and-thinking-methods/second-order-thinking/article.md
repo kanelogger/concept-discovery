@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: second-order-thinking
 name: 二阶思维
-siyuan_id: 20261106220004-daf0b5d
 description: 一阶思维只看直接后果，二阶思维追问后果的后果。美国禁酒令消灭了合法酒业却催生了有组织犯罪帝国——旨在解决问题的政策在二阶层面制造了更大的灾难。
 aliases:
   - Second-order thinking

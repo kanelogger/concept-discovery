@@ -2,7 +2,6 @@
 discipline: 数学与统计学
 id: sampling-bias
 name: 取样偏差
-siyuan_id: 20261106220004-e114a57
 description: 样本选择系统性偏向某些对象，使样本模式不能直接代表目标总体。
 aliases:
   - Sampling Bias

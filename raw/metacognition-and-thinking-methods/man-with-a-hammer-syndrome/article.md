@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: man-with-a-hammer-syndrome
 name: 铁锤人倾向
-siyuan_id: 20261123000104-a80e1f6
 description: 在手里拿着铁锤的人看来，每个问题都像钉子。过度依赖单一工具或思维框架会不自觉地将所有问题重新定义为该工具能解决的形状。
 aliases:
   - Man-with-a-Hammer Syndrome

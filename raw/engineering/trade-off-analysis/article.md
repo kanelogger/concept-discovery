@@ -2,7 +2,6 @@
 discipline: 工程学
 id: trade-off-analysis
 name: 权衡分析
-siyuan_id: 20261123000136-21448ba
 description: SpaceX在可回收与一次性火箭之间的抉择——承认取舍的必然性而不是幻想存在无代价的完美方案，是成熟决策者与天真思考者的根本分界线。
 aliases:
   - Trade-off Analysis

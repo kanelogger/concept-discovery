@@ -2,7 +2,6 @@
 discipline: 心理学
 id: barnum-effect
 name: 巴纳姆效应
-siyuan_id: 20261106215939-2b2e8cb
 description: 人容易把模糊、普遍适用的人格描述当作对自己特别准确的刻画。
 aliases:
   - Barnum effect

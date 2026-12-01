@@ -2,7 +2,6 @@
 discipline: 心理学
 id: social-proof-tendency
 name: 社会认同倾向
-siyuan_id: 20261123000110-7a2db80
 description: 人类天生根据周围人的行为来决定自己的行动，尤其在困惑和压力下更甚。这种从众本能在现代社会中会引发信息级联、泡沫与恐慌。
 aliases:
   - Social-Proof Tendency

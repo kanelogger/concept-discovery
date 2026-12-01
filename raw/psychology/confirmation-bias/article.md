@@ -2,7 +2,6 @@
 discipline: 心理学
 id: confirmation-bias
 name: 确认偏误
-siyuan_id: 20261106215942-d432263
 description: 收集和评价证据时偏向支持已有期待的材料，忽略或弱化相反信息。
 aliases:
   - 确认偏见

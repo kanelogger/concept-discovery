@@ -2,7 +2,6 @@
 discipline: 心理学
 id: authority-misinfluence-tendency
 name: 权威错误影响倾向
-siyuan_id: 20261123000111-bf4c4e7
 description: 人类对权威的服从反应强大到可以压倒道德判断和独立思考。米尔格拉姆实验证明，65%的普通人在权威指令下会施加致命电击。
 aliases:
   - Authority-Misinfluence Tendency

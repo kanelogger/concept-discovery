@@ -2,7 +2,6 @@
 discipline: 心理学
 id: echo-chamber
 name: 回音室效应
-siyuan_id: 20261106215945-3472b57
 description: 一种信息环境：内部声音被强化，外部来源的可信度被系统性削弱，使成员难以重新评价共同信念。
 aliases:
   - Echo Chamber

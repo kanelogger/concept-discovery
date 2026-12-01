@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: checklist-method
 name: 检查清单方法
-siyuan_id: 20261123000045-a463299
 description: B-17轰炸机因飞行员遗漏一个操作步骤而坠毁，一份飞行检查清单拯救了整个机型。芒格主张将思维技能编排成清单，用系统性方法对抗人类遗漏的必然性。
 aliases:
   - Checklist Method

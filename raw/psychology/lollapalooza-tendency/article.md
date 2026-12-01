@@ -2,7 +2,6 @@
 discipline: 心理学
 id: lollapalooza-tendency
 name: Lollapalooza倾向
-siyuan_id: 20261123000111-2bb34d3
 description: 当多种心理倾向同时作用于同一方向时，它们不是简单相加而是相互放大，产生核爆式的极端后果。芒格认为这是学术心理学最大的盲区。
 aliases:
   - Lollapalooza Tendency

@@ -2,7 +2,6 @@
 discipline: 法学与政治学
 id: tragedy-of-the-commons
 name: 公地悲剧
-siyuan_id: 20261123000148-b1139cf
 description: 当资源归集体所有而收益归个人时，每个理性个体的最优选择会导致集体灾难。制度设计的核心挑战是通过规则将个体激励与集体利益对齐。
 aliases:
   - Tragedy of the Commons

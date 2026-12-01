@@ -2,7 +2,6 @@
 discipline: 历史学与哲学
 id: consequentialism-vs-deontology
 name: 后果主义vs义务论
-siyuan_id: 20261123000151-145d472
 description: 后果主义以结果判断行为的道德价值，义务论则坚持有些规则不论结果都须遵守。芒格试图同时对得起边沁和康德，在商业决策中平衡两者。
 aliases:
   - Consequentialism vs Deontology

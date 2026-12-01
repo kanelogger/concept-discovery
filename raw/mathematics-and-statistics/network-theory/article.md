@@ -2,7 +2,6 @@
 discipline: 数学与统计学
 id: network-theory
 name: 网络理论
-siyuan_id: 20261123000120-d1641fa
 description: 网络理论研究节点之间的连接模式如何决定系统行为，从六度分隔到无标度网络，揭示了信息传播、系统韧性和商业竞争格局的隐藏结构。
 aliases:
   - Network Theory

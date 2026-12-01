@@ -2,7 +2,6 @@
 discipline: 心理学
 id: curse-of-knowledge
 name: 知识诅咒
-siyuan_id: 20261106215944-296112c
 description: 知道某项信息后，难以完全排除它的影响，从而误判不知道该信息的人会如何理解或判断。
 aliases:
   - The Curse of Knowledge

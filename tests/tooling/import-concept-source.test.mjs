@@ -105,3 +105,19 @@ test('a complete snapshot pair can be reused when the card update was interrupte
   assert.equal(conflict.status, 1);
   assert.match(conflict.stderr, /与计划不符/);
 });
+
+test('a source plan accepts a published block bookmark and declines a retired snapshot',t=>{
+  const {run,write} = fixture(t), id = '20261201000000-0000001', anchor='20261201000000-0000002';
+  write('field/one/article.md',card('') + `\n旧[段落](/?id=${anchor})。\n`);
+  write('.sync.json',JSON.stringify({version:1,identity:'owner',cards:{one:{remoteId:id}}}));
+  const book = {version:1,libraryId:'owner',documents:{[id]:{anchors:{[anchor]:null}}}};
+  write('.bookmarks.json',JSON.stringify(book));
+  const input=capture('2026-11-02T00:00:00Z','文章正文。');
+  const plan=run(input);
+  assert.equal(plan.status,0,plan.stderr);
+  book.retiredSourceIds=[JSON.parse(plan.stdout).source.metadata.id];
+  write('.bookmarks.json',JSON.stringify(book));
+  const retired=run(input);
+  assert.equal(retired.status,1);
+  assert.match(retired.stderr,/已退役/);
+});

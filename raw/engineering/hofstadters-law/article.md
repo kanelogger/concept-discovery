@@ -2,7 +2,6 @@
 discipline: 工程学
 id: hofstadters-law
 name: 霍夫斯塔特定律
-siyuan_id: 20261106215953-e2bac00
 description: 关于估时的自指格言：任务常比预期更久，即使已经为这种低估留过余量。
 aliases:
   - Hofstadter's Law

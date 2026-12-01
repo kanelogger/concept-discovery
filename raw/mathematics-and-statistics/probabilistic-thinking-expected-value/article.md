@@ -2,7 +2,6 @@
 discipline: 数学与统计学
 id: probabilistic-thinking-expected-value
 name: 概率思维与期望值
-siyuan_id: 20261123000117-cf7e4c0
 description: 概率思维与期望值计算是芒格视为生存必备的决策工具，它将思考从二元的会不会发生升级为概率加权的期望值分析，是理性决策的及格线。
 aliases:
   - Probabilistic Thinking & Expected Value

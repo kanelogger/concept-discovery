@@ -2,7 +2,6 @@
 discipline: 数学与统计学
 id: law-of-large-numbers
 name: 大数定律
-siyuan_id: 20261123000117-7142f6f
 description: 大数定律揭示了样本越大真实规律越清晰的统计本质，解释了为何短期表现无法区分运气与能力，以及赌场和投资中如何利用长期确定性。
 aliases:
   - Law of Large Numbers

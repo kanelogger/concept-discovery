@@ -2,7 +2,6 @@
 discipline: 心理学
 id: zero-risk-bias
 name: 零风险偏差
-siyuan_id: 20261106220008-0c79432
 description: 过度偏好把某一项风险完全消除，即使同样资源用于其他方案能减少更多总体损失。
 aliases:
   - Zero-Risk Bias

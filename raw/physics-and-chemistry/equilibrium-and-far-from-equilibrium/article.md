@@ -2,7 +2,6 @@
 discipline: 物理学与化学
 id: equilibrium-and-far-from-equilibrium
 name: 均衡与远离均衡态
-siyuan_id: 20261123000128-c47d6e3
 description: 均衡是死亡、远离均衡是生命——生命体通过持续摄入低熵能量维持有序结构，普利高津的耗散结构理论揭示了企业和经济体维持活力的深层逻辑。
 aliases:
   - Equilibrium and Far-from-Equilibrium

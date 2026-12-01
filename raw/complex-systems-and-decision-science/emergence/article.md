@@ -2,7 +2,6 @@
 discipline: 复杂系统与决策科学
 id: emergence
 name: 涌现性
-siyuan_id: 20261123000137-a84b310
 description: 一滴水不会湿，一只蚂蚁无智能，但数十亿水分子产生湿润、数十万蚂蚁涌现出超级有机体——整体展现出组成部分所不具有的全新属性。
 aliases:
   - Emergence

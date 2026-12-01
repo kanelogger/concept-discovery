@@ -2,7 +2,6 @@
 discipline: 工程学
 id: systems-thinking
 name: 系统思维
-siyuan_id: 20261123000136-a96b89c
 description: 通用汽车砸数十亿建最先进工厂却质量更差，丰田用旧厂房同批工人生产出最高质量汽车——系统的行为由组件间的交互决定而非组件本身。
 aliases:
   - Systems Thinking

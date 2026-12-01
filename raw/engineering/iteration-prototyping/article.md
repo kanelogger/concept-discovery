@@ -2,7 +2,6 @@
 discipline: 工程学
 id: iteration-prototyping
 name: 迭代与原型
-siyuan_id: 20261123000136-b36b53f
 description: SpaceX四次发射三次失败后改写了航天经济学，而NASA的SLS十一年230亿美元才完成一次发射——迭代开发承认你无法在动手前完全理解问题。
 aliases:
   - Iteration & Prototyping

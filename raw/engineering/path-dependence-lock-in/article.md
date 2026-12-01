@@ -2,7 +2,6 @@
 discipline: 工程学
 id: path-dependence-lock-in
 name: 路径依赖与锁定
-siyuan_id: 20261123000134-3cf0fb4
 description: QWERTY键盘为降低1870年代机械故障而设计却统治至今——早期偶然选择通过正反馈循环和互补资产锁定被放大为不可逆的技术标准。
 aliases:
   - Path Dependence & Lock-in

@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { canonical, hash } from "../../lib/siyuan.mjs";
+import { canonical, hash } from "../../lib/read-contract.mjs";
 
 export function sourceSnapshot(key, { title, markdown, url = "", author = "", version = 1 }) {
   const payload = { sourceId: "src_" + hash(key).slice(0, 32), title, markdown, url, author };

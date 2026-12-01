@@ -2,7 +2,6 @@
 discipline: 物理学与化学
 id: reversibility-irreversibility
 name: 可逆性与不可逆性
-siyuan_id: 20261123000127-d30fcf2
 description: 可逆与不可逆决策的区分是芒格投资哲学的基石——单向门决策必须深思熟虑，双向门决策应快速行动，你一生中真正关键的是没搞砸的不可逆决策。
 aliases:
   - Reversibility & Irreversibility

@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: occams-razor
 name: 奥卡姆剃刀
-siyuan_id: 20261106215958-a4f3f50
 description: 在解释同一现象的多个假说中应优先选择假设最少的那个。如无必要勿增实体——这条七百年前的原则指引彭齐亚斯和威尔逊发现了宇宙微波背景辐射。
 aliases:
   - Occam's Razor

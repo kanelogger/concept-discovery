@@ -2,7 +2,6 @@
 discipline: 生物学与进化论
 id: epigenetics
 name: 表观遗传学
-siyuan_id: 20261123000133-ce148ec
 description: 表观遗传学揭示了不改变DNA序列本身、环境也能改变基因表达方式且这种改变可以遗传的深刻事实，荷兰饥荒的跨代效应是其经典案例。
 aliases:
   - Epigenetics

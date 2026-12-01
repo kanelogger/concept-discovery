@@ -2,7 +2,6 @@
 discipline: 心理学
 id: anchoring-bias
 name: 锚定偏差
-siyuan_id: 20261123000115-f840dbc
 description: 人们在做判断时过度依赖最先获得的信息（锚点），导致后续估计系统性偏离真实值。芒格将其视为最常见的决策陷阱之一。
 aliases:
   - Anchoring Bias

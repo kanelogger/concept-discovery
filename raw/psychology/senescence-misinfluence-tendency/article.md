@@ -2,7 +2,6 @@
 discipline: 心理学
 id: senescence-misinfluence-tendency
 name: 衰老错误影响倾向
-siyuan_id: 20261123000116-0662c2c
 description: 衰老带来的认知衰退虽不可避免，但持续的智力活动可显著延缓。芒格与巴菲特的终身学习实践证明，用进废退是对抗认知衰老的最有效策略。
 aliases:
   - Senescence-Misinfluence Tendency

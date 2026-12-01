@@ -2,7 +2,6 @@
 discipline: 历史学与哲学
 id: stoicism
 name: 斯多葛主义
-siyuan_id: 20261123000150-f370ce4
 description: 斯多葛主义的核心是控制的二分法：区分你能控制的和不能控制的，把全部精力集中在前者上。芒格将此内化为投资和人生的理性操作系统。
 aliases:
   - Stoicism

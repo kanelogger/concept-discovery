@@ -2,7 +2,6 @@
 discipline: 工程学
 id: redundancy
 name: 冗余与备份
-siyuan_id: 20261106220002-70f8ba3
 description: 155条命挂在冗余系统上——在后果不可逆的领域，冗余不是浪费而是你能买到的最便宜的保险，其成本持续可见但价值偶发不可见。
 aliases:
   - Redundancy Model

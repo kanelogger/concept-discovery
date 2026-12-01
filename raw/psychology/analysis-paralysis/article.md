@@ -2,7 +2,6 @@
 discipline: 心理学
 id: analysis-paralysis
 name: 分析瘫痪
-siyuan_id: 20261106215938-a6781ac
 description: 一个日常描述：反复搜集资料和比较选项，却无法推进决策，新增分析的价值已不清楚。
 aliases:
   - Analysis Paralysis

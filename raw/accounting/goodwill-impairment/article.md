@@ -2,7 +2,6 @@
 discipline: 会计学
 id: goodwill-impairment
 name: 商誉及其减值
-siyuan_id: 20261123000147-ef67112
 description: 会计商誉是收购溢价的记录，经济商誉则是企业超额盈利能力的真实来源。理解两者的区别是评估收购交易和企业价值的核心能力。
 aliases:
   - Goodwill & Impairment

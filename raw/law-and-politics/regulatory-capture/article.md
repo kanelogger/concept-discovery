@@ -2,7 +2,6 @@
 discipline: 法学与政治学
 id: regulatory-capture
 name: 监管俘获
-siyuan_id: 20261123000148-fb0fbb0
 description: 监管俘获指本应保护公众利益的监管机构反被被监管行业所控制，波音737 MAX空难等案例揭示了这一制度失灵的致命后果。
 aliases:
   - Regulatory Capture

@@ -2,7 +2,6 @@
 discipline: 会计学
 id: audit-independent-verification
 name: 审计与独立验证
-siyuan_id: 20261123000146-bef363a
 description: 审计通过独立第三方验证财务信息的真实性，是商业信任体系的基石。安达信的覆灭警示：审计师的独立性一旦丧失，整个验证机制便形同虚设。
 aliases:
   - Audit & Independent Verification

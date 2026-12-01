@@ -2,7 +2,6 @@
 discipline: 心理学
 id: deprival-superreaction-tendency
 name: 被剥夺超级反应倾向
-siyuan_id: 20261123000111-c51f449
 description: 人类对失去已有事物的痛苦反应强度远超获得同等事物时的快乐，这种损失厌恶驱动大量非理性行为，是芒格眼中破坏力最大的心理倾向之一。
 aliases:
   - Deprival-Superreaction Tendency

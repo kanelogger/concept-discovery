@@ -3,12 +3,12 @@ import { posix, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { parse } from 'yaml';
-import { loadRawTree } from '../../../lib/raw-format.mjs';
+import { loadStandaloneRawTree } from '../../../scripts/build-raw-content.mjs';
 import { rawDisciplineDirectory } from '../../../lib/raw-disciplines.mjs';
-import { canonical, hash } from '../../../lib/siyuan.mjs';
+import { canonical, hash } from '../../../lib/read-contract.mjs';
 import {
   sourceSnapshotByteLimit, sourceSnapshotId, validateSourceSnapshot,
-} from '../../../lib/wiki-store.mjs';
+} from '../../../lib/source-snapshot.mjs';
 
 const defaultRaw = fileURLToPath(new URL('../../../raw', import.meta.url));
 const captureHeader = /^\uFEFF?---\r?\n([\s\S]+?)\r?\n---[ \t]*\r?\n/u;
@@ -39,7 +39,7 @@ function existingSource(tree, path) {
 
 function plan(variables) {
   const rawRoot = resolve(variables['raw-root'] ?? defaultRaw);
-  const tree = loadRawTree(rawRoot, { references: true });
+  const tree = loadStandaloneRawTree(rawRoot);
   const card = tree.byId.get(variables.card);
   if (!card || card.metadata.kind === 'source' || card.metadata.status === 'archived')
     fail('找不到活动的目标卡片。');
@@ -76,6 +76,7 @@ function plan(variables) {
     const { markdown, ...fields } = input;
     const payload = { ...fields, sourceId, author: input.author ?? old?.author ?? '' };
     const id = sourceSnapshotId({ ...payload, markdown });
+    if (tree.retiredSourceIds.has(id)) fail('该来源快照已退役：' + id);
     metadata = {
       id, ...payload, version: Math.max(0, ...versions.map(record => record.version)) + 1, hash: hash(markdown),
     };

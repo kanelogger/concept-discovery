@@ -121,7 +121,7 @@ export async function runtime(label, { resume, build = true, ready = true, initi
     }
     const token = readFileSync(join(root, "agent-token"), "utf8").trim();
     secrets.push(token, readFileSync(join(root, "kernel-token"), "utf8").trim(), env.KERNEL_ACCESS_CODE);
-    const compose = ["compose", "-p", name, "--env-file", join(root, "compose.env"), "-f", resolve(projectRoot, "deploy/compose.yaml")];
+    const compose = ["compose", "-p", name, "--env-file", join(root, "compose.env"), "-f", resolve(projectRoot, "deploy/compose.legacy.yaml")];
     cleanup = cleanupCoordinator(evidence, {
       stopChildren,
       stopStack: async () => { assertOwnedRun(evidence); if (started) await docker([...compose, "down", "--remove-orphans", "--volumes", "--timeout", "5"]); },
@@ -277,7 +277,7 @@ export async function runtime(label, { resume, build = true, ready = true, initi
     const raw = async (rawRoot, ...args) => {
       assertOwnedRun(evidence);
       return JSON.parse(await runProcess(process.execPath,
-        [resolve(projectRoot, "scripts/raw.mjs"), ...args, "--raw-root", rawRoot, "--private-root", root, "--json"],
+        [resolve(projectRoot, "scripts/legacy-raw.mjs"), ...args, "--raw-root", rawRoot, "--private-root", root, "--json"],
         undefined, { ...env, COMPOSE_PROJECT_NAME: name }));
     };
     return { dir, root, url, token, name, port, call, cli, admin, createDocument, createDocuments, kernel, core, raw, record, evidence, evidencePath, persist, finish, cleanup: async () => { try { await cleanup(); } finally { removeSignals(); } }, detach: removeSignals,

@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: minto-pyramid
 name: 明托金字塔原理
-siyuan_id: 20261106215958-e14a01f
 description: 自上而下组织沟通：先给结论，再给支撑论点，最后提供证据和细节；同层论点应围绕共同问题组织。
 aliases:
   - Minto Pyramid Principle

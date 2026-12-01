@@ -2,7 +2,6 @@
 discipline: 会计学
 id: opportunity-cost-in-accounting
 name: 机会成本会计视角
-siyuan_id: 20261123000146-cd53ebd
 description: 传统会计只记录已发生的交易，却忽略了放弃的最佳替代方案的价值。芒格认为不考虑机会成本的决策注定是糟糕的决策。
 aliases:
   - Opportunity Cost in Accounting

@@ -2,7 +2,6 @@
 discipline: 微观经济学
 id: incentives-economic-view
 name: 激励机制
-siyuan_id: 20261123000121-e827d3c
 description: 当无法改变人性时该如何设计制度来利用人性——芒格将心理学的激励洞见与经济学的机制设计焊接在一起，形成了对激励问题的完整理解。
 aliases:
   - Incentives - Economic View

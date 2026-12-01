@@ -262,8 +262,8 @@ test("a logout broadcast precedes a delayed successful first session response", 
   });
 });
 
-test("a retired native block bookmark retains the parent card and reports the changed position", async ({page,shadowUrl})=>{
-  await page.goto(shadowUrl+'/?id=new#20261126090000-absent0');
+for (const anchor of ["20261126090000-absent0", "part-new--0123456789abcdef01234567"]) test(`a retired bookmark ${anchor} opens its owner and reports the changed position`, async ({page,shadowUrl})=>{
+  await page.goto(shadowUrl+'/?id=new#'+anchor);
   await expect(page.locator('#document-title')).toHaveText(title);
   await expect(page.locator('.reader-notice')).toContainText('原来的引用位置已变化');
   await expect(page.locator('#document-body')).toContainText(keyword);

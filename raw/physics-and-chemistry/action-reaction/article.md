@@ -2,7 +2,6 @@
 discipline: 物理学与化学
 id: action-reaction
 name: 作用力与反作用力
-siyuan_id: 20261123000127-2e20686
 description: 牛顿第三定律在社会系统中的体现——每个政策干预都会引发等大反向的反作用力，美国禁酒令催生有组织犯罪是忽视二阶效应的经典教训。
 aliases:
   - Action & Reaction

@@ -2,7 +2,6 @@
 discipline: 生物学与进化论
 id: co-evolution
 name: 协同进化
-siyuan_id: 20261123000131-069900f
 description: 协同进化揭示了物种间相互施加选择压力、彼此塑造演化轨迹的耦合关系——花的颜色和蜜蜂的口器都是被对方的存在雕刻出来的。
 aliases:
   - Co-evolution

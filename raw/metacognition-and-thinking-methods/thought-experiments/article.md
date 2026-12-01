@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: thought-experiments
 name: 思想实验
-siyuan_id: 20261123000108-7b2368d
 description: 在大脑中创造精确的假想场景并严格追踪其逻辑后果，不需要实际实验就能揭示认知盲区。爱因斯坦追赶光束的思想实验催生了相对论。
 aliases:
   - Thought Experiments

@@ -2,7 +2,6 @@
 discipline: 数学与统计学
 id: multiplicative-systems
 name: 乘法系统思维
-siyuan_id: 20261123000118-65d58ca
 description: 乘法系统思维揭示了串联系统的残酷算术——当成功要求每个环节都成功时，总成功率是各环节概率的乘积，衰减速度远超直觉预期。
 aliases:
   - Multiplicative Systems

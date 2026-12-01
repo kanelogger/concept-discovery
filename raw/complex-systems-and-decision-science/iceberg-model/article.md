@@ -2,7 +2,6 @@
 discipline: 复杂系统与决策科学
 id: iceberg-model
 name: 冰山模型
-siyuan_id: 20261106215954-cb532c0
 description: 从事件、模式、系统结构和心智模式四个层次向下探查，寻找表面事件背后的深层原因。
 aliases:
   - Iceberg Model

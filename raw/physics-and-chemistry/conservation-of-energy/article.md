@@ -2,7 +2,6 @@
 discipline: 物理学与化学
 id: conservation-of-energy
 name: 能量守恒
-siyuan_id: 20261123000128-639456c
 description: 能量守恒定律的商业表达就是没有免费午餐——从庞氏骗局到高收益理财产品，所有声称无中生有创造价值的方案都违反了宇宙最基本的物理定律。
 aliases:
   - Conservation of Energy

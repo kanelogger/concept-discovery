@@ -2,7 +2,6 @@
 discipline: 历史学与哲学
 id: enlightenment-rationalism
 name: 启蒙运动的理性传统
-siyuan_id: 20261123000151-0dceb70
 description: 启蒙运动确立了理性优先于权威、信念须经验证检验、怀疑是美德三大原则，构成芒格整个思维体系的底层操作系统。
 aliases:
   - Enlightenment Rationalism

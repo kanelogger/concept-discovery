@@ -2,7 +2,6 @@
 discipline: 复杂系统与决策科学
 id: critical-mass-phase-transitions-in-systems
 name: 临界质量与相变
-siyuan_id: 20261123000138-268235c
 description: 水在99度时还是水但101度变成了完全不同的蒸汽——世界上最重要的变化总是出人意料，因为迹象是线性的而变化是非线性的质的跃迁。
 aliases:
   - Critical Mass & Phase Transitions in Systems

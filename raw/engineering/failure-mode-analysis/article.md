@@ -2,7 +2,6 @@
 discipline: 工程学
 id: failure-mode-analysis
 name: 故障模式分析
-siyuan_id: 20261123000135-e0aae75
 description: 挑战者号航天飞机因一个已知的O型环故障被忽视而爆炸——系统性地在事前回答什么可能出错以及出错后会怎样，是工程学最重要的预防性思维工具。
 aliases:
   - Failure Mode Analysis

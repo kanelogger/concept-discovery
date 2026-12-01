@@ -2,7 +2,6 @@
 discipline: 微观经济学
 id: sunk-cost-economic-perspective
 name: 沉没成本
-siyuan_id: 20261106220007-504fcb5
 description: 已经发生且不可回收的成本不应影响未来决策——协和飞机耗资120亿美元的惨痛教训证明，这可能是最简单也最难执行的经济学原则。
 aliases:
   - Sunk Cost

@@ -2,7 +2,6 @@
 discipline: 物理学与化学
 id: balancing-feedback-loop
 name: 平衡反馈回路
-siyuan_id: 20261106215939-d57daae
 description: 一种抵消偏离、推动实际状态接近目标水平的反馈机制，常使系统趋于稳定。
 aliases:
   - Balancing feedback loop

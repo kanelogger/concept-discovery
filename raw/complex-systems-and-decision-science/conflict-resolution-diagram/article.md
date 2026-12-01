@@ -2,7 +2,6 @@
 discipline: 复杂系统与决策科学
 id: conflict-resolution-diagram
 name: 冲突解决图
-siyuan_id: 20261106215942-4228d65
 description: 从冲突双方的主张倒推各自需求与共同目标，再寻找同时满足双方需求的双赢方案。
 aliases:
   - Conflict Resolution Diagram

@@ -18,6 +18,11 @@ COPY --exclude=share-materials --exclude=share-materials/** server ./server
 COPY --from=builder /app/web/generated ./web/generated
 EXPOSE 3000
 
+FROM app-base AS runtime
+COPY web ./web
+COPY scripts/service-start.mjs ./scripts/service-start.mjs
+CMD ["node", "scripts/service-start.mjs"]
+
 FROM node:24.15-bookworm-slim@sha256:4e6b70dd6cbfc88c8157ba19aa3d9f9cce6ba4703576d55459e45efcbc9c5f5d AS content-runtime
 WORKDIR /app
 COPY --from=app-base /app /app
@@ -29,8 +34,3 @@ ENV GLIBC_TUNABLES=glibc.malloc.mmap_threshold=1048576
 # Use V8's baseline compiler for the single-reader service. Higher compiler
 # tiers add resident memory once the authenticated list and search paths warm up.
 CMD ["node", "--max-opt=1", "--max-semi-space-size=1", "scripts/start-content-service.mjs"]
-
-FROM app-base AS runtime
-COPY web ./web
-COPY scripts/service-start.mjs ./scripts/service-start.mjs
-CMD ["node", "scripts/service-start.mjs"]

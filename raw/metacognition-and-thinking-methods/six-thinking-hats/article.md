@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: six-thinking-hats
 name: 六顶思考帽
-siyuan_id: 20261106220006-b31126b
 description: 按信息、感受、风险、价值、创意和过程管理六种思考功能组织讨论，让参与者在同一时段聚焦同一类问题。
 aliases:
   - Six Thinking Hats

@@ -2,7 +2,6 @@
 discipline: 心理学
 id: doubt-avoidance-tendency
 name: 避免怀疑倾向
-siyuan_id: 20261123000112-c935d0f
 description: 大脑天生倾向于尽快消除怀疑、锁定结论，而非在不确定中等待。困惑和压力越大，这种倾向越强——恰恰在最需要深思的时刻最不能容忍怀疑。
 aliases:
   - Doubt-Avoidance Tendency

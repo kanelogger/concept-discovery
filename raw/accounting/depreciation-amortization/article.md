@@ -2,7 +2,6 @@
 discipline: 会计学
 id: depreciation-amortization
 name: 折旧与摊销
-siyuan_id: 20261123000146-0491775
 description: 折旧与摊销将资产的消耗分摊到其使用寿命中，不同的折旧方法可以让同一家企业呈现截然不同的利润面貌，是理解真实盈利能力的关键。
 aliases:
   - Depreciation & Amortization

@@ -2,7 +2,6 @@
 discipline: 微观经济学
 id: adverse-selection
 name: 逆向选择
-siyuan_id: 20261123000123-6f892d8
 description: 当交易一方无法区分对方的质量时，高质量参与者退出市场而低质量参与者涌入，导致市场品质螺旋下降——这是保险、二手车和人才市场的共同困境。
 aliases:
   - Adverse Selection

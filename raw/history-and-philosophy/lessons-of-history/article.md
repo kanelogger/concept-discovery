@@ -2,7 +2,6 @@
 discipline: 历史学与哲学
 id: lessons-of-history
 name: 以史为鉴
-siyuan_id: 20261123000150-1d886b9
 description: 历史不会简单重复，但人性的剧本从未改写。通过大量阅读历史，将个人经验的有限样本扩展到几千年，识别穿越时间的不变模式。
 aliases:
   - Lessons of History

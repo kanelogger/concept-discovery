@@ -2,7 +2,6 @@
 discipline: 生物学与进化论
 id: ecosystem-thinking
 name: 生态系统思维
-siyuan_id: 20261123000129-2fb7eb3
 description: 生态系统思维将市场经济视为一个由共生、竞争和协同进化构成的生态系统，帮助你看到企业在竞争格局中的隐藏位置和相互依存关系。
 aliases:
   - Ecosystem Thinking

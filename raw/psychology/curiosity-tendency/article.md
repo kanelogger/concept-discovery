@@ -2,7 +2,6 @@
 discipline: 心理学
 id: curiosity-tendency
 name: 好奇心倾向
-siyuan_id: 20261123000112-46ccd43
 description: 好奇心是芒格25个心理倾向中极少数站在你这边的力量。它驱动信息获取、打破学科边界、抵消确认偏误，是对抗所有认知惰性的燃料。
 aliases:
   - Curiosity Tendency

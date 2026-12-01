@@ -2,7 +2,6 @@
 discipline: 历史学与哲学
 id: pragmatism
 name: 实用主义
-siyuan_id: 20261123000151-82d3a87
 description: 实用主义检验观念的方式不是看理论是否优美，而是看它在实践中造成什么具体差异。芒格是这一美国哲学传统最忠实的践行者之一。
 aliases:
   - Pragmatism

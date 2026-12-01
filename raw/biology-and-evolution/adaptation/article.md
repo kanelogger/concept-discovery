@@ -2,7 +2,6 @@
 discipline: 生物学与进化论
 id: adaptation
 name: 适应性
-siyuan_id: 20261123000130-9f6fa9e
 description: 适应性是生物在环境变化中生存的核心能力，诺基亚与苹果的对比揭示了企业适应性的关键——不是预测变化，而是拥有重新定义自我的能力。
 aliases:
   - Adaptation

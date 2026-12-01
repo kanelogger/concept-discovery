@@ -2,7 +2,6 @@
 discipline: 工程学
 id: single-point-of-failure
 name: 单点故障
-siyuan_id: 20261123000135-d850568
 description: 一条错误命令瘫痪半个互联网——当整个系统的存亡取决于一个不可替代的环节时，那个环节的任何闪失都会转化为系统级灾难。
 aliases:
   - Single Point of Failure

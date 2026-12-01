@@ -2,7 +2,6 @@
 discipline: 微观经济学
 id: asymmetric-information
 name: 信息不对称
-siyuan_id: 20261123000123-554001e
 description: 卖家比买家更了解商品真实状况，这种信息差导致柠檬市场效应和市场失灵——芒格一生的投资策略核心就是永远站在信息优势的一方。
 aliases:
   - Asymmetric Information

@@ -2,7 +2,6 @@
 discipline: 工程学
 id: brooks-law
 name: 布鲁克斯定律
-siyuan_id: 20261106215940-b2b3f17
 description: 向已经延期、需要密切协调的软件项目临时加人，可能因培训、沟通和任务拆分成本而使进度更慢。
 aliases:
   - Brooks's Law

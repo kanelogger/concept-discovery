@@ -2,7 +2,6 @@
 discipline: 心理学
 id: contrast-misreaction-tendency
 name: 对比错误反应倾向
-siyuan_id: 20261123000114-cb630e0
 description: 人类感知系统以对比而非绝对值评估事物，导致参照物被操控时判断系统性偏离。渐进变化时对比机制完全失灵，形成温水煮青蛙效应。
 aliases:
   - Contrast-Misreaction Tendency

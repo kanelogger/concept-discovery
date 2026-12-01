@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: premortems
 name: 极端情景模拟
-siyuan_id: 20261123000108-fbe9647
 description: 在项目启动前预设'已经失败'，然后逆推失败原因，可以释放被共识压力抑制的风险洞察。芒格的逆向思维本质上就是贯穿终生的事前验尸。
 aliases:
   - Premortems

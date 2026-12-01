@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: productive-thinking-model
 name: 高效思维模型
-siyuan_id: 20261106220001-7ef620f
 description: 通过理解问题、定义成功、提出关键问题、生成答案、筛选方案并协调资源，以结构化流程促进创造性解决问题。
 aliases:
   - Productive Thinking Model

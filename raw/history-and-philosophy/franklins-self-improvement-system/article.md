@@ -2,7 +2,6 @@
 discipline: 历史学与哲学
 id: franklins-self-improvement-system
 name: 富兰克林的自我修炼
-siyuan_id: 20261123000150-47f269e
 description: 富兰克林用十三条美德清单和数据追踪系统，将品格发展从模糊的道德愿望变成精确的自我迭代工程，深刻启发了芒格的终身自我修炼哲学。
 aliases:
   - Franklin's Self-Improvement System

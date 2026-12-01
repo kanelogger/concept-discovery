@@ -2,7 +2,6 @@
 discipline: 物理学与化学
 id: viscosity-friction
 name: 粘滞性与摩擦力
-siyuan_id: 20261123000129-964ad6b
 description: 粘滞性与摩擦力是流体和固体中抵抗运动的隐性力量，它们在商业中对应着制度惰性、转换成本和交易摩擦，决定了变革的实际难度远超理论预期。
 aliases:
   - Viscosity & Friction

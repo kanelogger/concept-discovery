@@ -2,7 +2,6 @@
 discipline: 微观经济学
 id: agency-costs
 name: 代理成本
-siyuan_id: 20261123000122-a70201e
 description: 当替你做决策的人与你的利益不完全一致时你总会为这种不一致付出代价——从理发师到基金经理，代理成本无处不在且极其隐蔽。
 aliases:
   - Agency Costs

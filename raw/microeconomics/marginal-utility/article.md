@@ -2,7 +2,6 @@
 discipline: 微观经济学
 id: marginal-utility
 name: 边际效用
-siyuan_id: 20261123000125-70faa53
 description: 每多消费一单位商品带来的额外满足感递减，这条神经科学证实的规律解释了钻石与水的悖论，也揭示了定价和消费行为的深层逻辑。
 aliases:
   - Marginal Utility

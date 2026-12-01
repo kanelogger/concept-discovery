@@ -2,7 +2,6 @@
 discipline: 复杂系统与决策科学
 id: complex-systems
 name: 复杂系统
-siyuan_id: 20261123000138-852b0aa
 description: 复杂系统是整体行为无法从部件推导出来的系统——一只蚂蚁没有智能，一百万只蚂蚁涌现出超级有机体。你的大脑、城市、市场、生态圈都是这种结构，而用简单系统的直觉去处理它们是现代最昂贵的认知错误之一。
 aliases:
   - Complex Systems

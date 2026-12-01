@@ -2,7 +2,6 @@
 discipline: 心理学
 id: endowment-effect
 name: 禀赋效应
-siyuan_id: 20261106215946-30626a7
 description: 拥有某物之后，对放弃它要求的补偿可能高于未拥有时愿意为获得它支付的代价。
 aliases:
   - Endowment Effect

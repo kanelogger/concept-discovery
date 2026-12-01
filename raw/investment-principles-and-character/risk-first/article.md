@@ -2,7 +2,6 @@
 discipline: 投资原则与品格
 id: risk-first
 name: 风险优先
-siyuan_id: 20261123000152-64b3599
 description: 芒格的第一个问题永远不是'能赚多少'，而是'可能亏多少'。风险优先意味着在考虑收益之前，先确保不会遭受不可逆转的损失。
 aliases:
   - Risk First

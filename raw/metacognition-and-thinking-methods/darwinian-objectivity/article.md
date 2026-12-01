@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: darwinian-objectivity
 name: 达尔文式客观态度
-siyuan_id: 20261123000106-19b65c7
 description: 达尔文养成铁律：遇到与理论矛盾的事实必须立即记录，因为大脑会自动遗忘不利证据。芒格从中提取出一种对自身思维过程的深刻不信任和系统性自我纠偏方法。
 aliases:
   - Darwinian Objectivity

@@ -2,7 +2,6 @@
 discipline: 工程学
 id: engineering-margin-of-safety
 name: 安全边际（工程源头）
-siyuan_id: 20261123000135-42b556e
 description: 泰河铁路桥用75条人命教会工程界一个教训：你必须假设自己的计算是错的，然后让结构在你错了的情况下依然安全——这是安全边际的血写起源。
 aliases:
   - Engineering Margin of Safety

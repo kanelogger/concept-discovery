@@ -2,7 +2,6 @@
 discipline: 管理学与商业
 id: goodharts-law
 name: 古德哈特定律
-siyuan_id: 20261106215951-87eab59
 description: 当代理指标承受强烈优化或控制压力时，它与真正目标之间的关系可能变弱，甚至导致行为损害原目标。
 aliases:
   - Goodhart's Law

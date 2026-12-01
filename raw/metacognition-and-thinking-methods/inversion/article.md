@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: inversion
 name: 逆向思考
-siyuan_id: 20261106215955-22eab13
 description: 芒格从数学家雅各比和达尔文身上提炼的核心方法论：在急着弄清楚如何成功之前，先搞清楚什么会导致失败，然后系统性地避免。反过来想，总是反过来想。
 aliases:
   - Inversion

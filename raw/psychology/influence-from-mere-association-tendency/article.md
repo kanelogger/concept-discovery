@@ -2,7 +2,6 @@
 discipline: 心理学
 id: influence-from-mere-association-tendency
 name: 受简单联想影响的倾向
-siyuan_id: 20261123000111-bfa2eab
 description: 大脑会自动在同时出现的事物之间建立因果或评价性联系，即使不存在真实因果关系。波斯信使综合症和品牌联想都源于这一古老的条件反射机制。
 aliases:
   - Influence-from-Mere-Association Tendency

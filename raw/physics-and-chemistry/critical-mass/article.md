@@ -2,7 +2,6 @@
 discipline: 物理学与化学
 id: critical-mass
 name: 临界质量
-siyuan_id: 20261123000126-c2c1516
 description: 临界质量是系统从量变到质变的那道看不见的线——跨过它一切都变了，从核反应堆到社交网络，理解引爆点机制是把握突变性变革的关键。
 aliases:
   - Critical Mass

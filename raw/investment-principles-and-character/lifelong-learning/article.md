@@ -2,7 +2,6 @@
 discipline: 投资原则与品格
 id: lifelong-learning
 name: 终身学习
-siyuan_id: 20261123000152-e102aa3
 description: 芒格是一台'长了两条腿的学习机器'。终身学习不是兴趣爱好，而是在不断变化的世界中保持竞争力的唯一可靠策略，也是复利效应在智识上的体现。
 aliases:
   - Lifelong Learning

@@ -2,7 +2,6 @@
 discipline: 工程学
 id: quality-control
 name: 质量控制
-siyuan_id: 20261123000135-c84b73f
 description: 德明用八个晚上的课程改变了日本制造业的命运——20个环节各95%合格率最终只有36%的产品合格，质量必须在过程中控制而非终端检验。
 aliases:
   - Quality Control

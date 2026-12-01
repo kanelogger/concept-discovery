@@ -2,7 +2,6 @@
 discipline: 工程学
 id: hyrums-law
 name: 海勒姆定律
-siyuan_id: 20261106215953-748b605
 description: 当API使用者足够多时，某些人可能依赖系统各种可观察行为，即使这些行为不在正式契约中。
 aliases:
   - Hyrum定律

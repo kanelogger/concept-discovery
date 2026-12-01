@@ -2,7 +2,6 @@
 discipline: 会计学
 id: double-entry-bookkeeping
 name: 复式记账法
-siyuan_id: 20261123000145-79a45cd
 description: 复式记账法要求每笔交易同时记录借方和贷方，通过内在的自我校验机制确保账目平衡。芒格称其为人类文明最伟大的发明之一。
 aliases:
   - Double-Entry Bookkeeping

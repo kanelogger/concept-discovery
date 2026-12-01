@@ -2,7 +2,6 @@
 discipline: 物理学与化学
 id: feedback-loops
 name: 反馈环
-siyuan_id: 20261123000126-8f6044f
 description: 反馈环分为正反馈（自我放大）和负反馈（自我修正）两种，2008年金融危机揭示了正反馈环如何让可控的局部问题在几个月内演变为系统性灾难。
 aliases:
   - Feedback Loops

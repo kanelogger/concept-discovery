@@ -2,7 +2,6 @@
 discipline: 会计学
 id: deferred-revenue-revenue-recognition
 name: 递延收入与收入确认
-siyuan_id: 20261123000146-10ed4ea
 description: 收入确认决定企业何时将交易记录为收入，激进的确认方式可制造利润幻觉。安然案证明理解收入质量是识破财务造假的第一道防线。
 aliases:
   - Deferred Revenue & Revenue Recognition

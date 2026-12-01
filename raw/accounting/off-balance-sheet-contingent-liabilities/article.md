@@ -2,7 +2,6 @@
 discipline: 会计学
 id: off-balance-sheet-contingent-liabilities
 name: 表外负债与或有负债
-siyuan_id: 20261123000146-2495440
 description: 表外负债是不出现在资产负债表上的真实义务，或有负债是尚未确定的潜在损失。安然案证明忽视它们可以让千亿帝国在一夜之间崩塌。
 aliases:
   - Off-Balance-Sheet & Contingent Liabilities

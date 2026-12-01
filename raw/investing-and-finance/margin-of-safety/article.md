@@ -2,7 +2,6 @@
 discipline: 投资学与金融学
 id: margin-of-safety
 name: 安全边际
-siyuan_id: 20261106215957-cdd20b4
 description: 安全边际是以显著低于内在价值的价格买入，为判断错误和意外事件留出缓冲空间。这一源自工程学的冗余思想，是价值投资最核心的原则。
 aliases:
   - Margin of Safety

@@ -2,7 +2,6 @@
 discipline: 心理学
 id: excessive-self-regard-tendency
 name: 自视过高的倾向
-siyuan_id: 20261123000111-991a697
 description: 人类天生高估自己的能力、品质和所拥有事物的价值，且这种高估是无意识的、持续运行的。禀赋效应和托尔斯泰效应是其延伸。
 aliases:
   - Excessive Self-Regard Tendency

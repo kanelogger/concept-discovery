@@ -2,7 +2,6 @@
 discipline: 物理学与化学
 id: catalysts
 name: 催化剂
-siyuan_id: 20261123000127-f8ffa76
 description: 催化剂不创造新的可能性，而是把理论上可行但实际上不会发生的变化变成现在就发生——哈伯法合成氨养活了四十亿人，展示了加速既有反应的巨大力量。
 aliases:
   - Catalysts

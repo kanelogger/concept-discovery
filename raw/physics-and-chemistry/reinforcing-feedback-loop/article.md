@@ -2,7 +2,6 @@
 discipline: 物理学与化学
 id: reinforcing-feedback-loop
 name: 强化反馈回路
-siyuan_id: 20261106220002-ade1687
 description: 回路中的变化相互强化，使每一轮的输出成为下一轮的输入并进一步放大变化，可能导致指数式增长或下降。
 aliases:
   - Reinforcing feedback loop

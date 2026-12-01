@@ -2,7 +2,6 @@
 discipline: 数学与统计学
 id: marginal-analysis
 name: 边际分析
-siyuan_id: 20261123000120-3fe3ed0
 description: 边际分析的核心是关注下一个单位的增量变化而非总量，这种导数思维解决了水与钻石悖论，也是正确评估商业决策和资源配置的基本功。
 aliases:
   - Marginal Analysis

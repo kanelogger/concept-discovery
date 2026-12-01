@@ -2,7 +2,6 @@
 discipline: 心理学
 id: planning-fallacy
 name: 规划谬误
-siyuan_id: 20261106220001-32b7477
 description: 估计任务完成时间时，过度依赖理想执行计划，低估延误，并未充分利用相似任务的实际经验。
 aliases:
   - Planning Fallacy

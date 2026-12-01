@@ -2,7 +2,6 @@
 discipline: 生物学与进化论
 id: evolutionary-arms-race
 name: 进化军备竞赛
-siyuan_id: 20261123000130-4799a63
 description: 进化军备竞赛描述了竞争双方不断升级各自能力但相对关系不变的螺旋，毒蛇与地松鼠的万年对抗揭示了商业竞争中无休止升级的底层逻辑。
 aliases:
   - Evolutionary Arms Race

@@ -2,7 +2,6 @@
 discipline: 心理学
 id: frequency-illusion
 name: 频率错觉
-siyuan_id: 20261106215950-51b2a4b
 description: 刚开始注意某种现象后，感觉它突然到处出现；这种感觉可能来自注意变化，而不只是实际频率变化。
 aliases:
   - Frequency Illusion

@@ -2,7 +2,6 @@
 discipline: 心理学
 id: false-consensus-effect
 name: 错误共识效应
-siyuan_id: 20261106215948-578f4cc
 description: 高估他人与自己意见、信念或行为一致的程度，误把个人立场当作普遍立场。
 aliases:
   - False Consensus Effect

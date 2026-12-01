@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: hitchens-razor
 name: 希钦斯剃刀
-siyuan_id: 20261106215952-3a88729
 description: 对没有提供支持证据的事实断言，可以暂不接受；反对者不必先为每个无根据断言完成全面反证。
 aliases:
   - Hitchens's Razor

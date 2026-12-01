@@ -2,7 +2,6 @@
 discipline: 微观经济学
 id: surfing-model
 name: 冲浪模型
-siyuan_id: 20261123000125-9c3a833
 description: 在技术变革的大浪形成之初就踏上冲浪板，乘着指数级增长的正反馈循环获得巨大优势——比尔·盖茨和微软就是冲浪模型的经典范本。
 aliases:
   - Surfing Model

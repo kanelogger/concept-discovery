@@ -2,7 +2,6 @@
 discipline: 工程学
 id: conways-law
 name: 康威定律
-siyuan_id: 20261106215943-1a8681c
 description: 设计组织的沟通结构会约束和塑造它所形成的系统结构。
 aliases:
   - Conway's Law

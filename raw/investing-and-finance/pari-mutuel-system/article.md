@@ -2,7 +2,6 @@
 discipline: 投资学与金融学
 id: pari-mutuel-system
 name: 彩池投注系统
-siyuan_id: 20261123000144-b6d7e1e
 description: 芒格用赛马场的彩池投注类比股市：市场价格反映了大多数人的共识预期，真正的超额回报只存在于共识判断出错的地方。
 aliases:
   - Pari-mutuel System

@@ -2,7 +2,6 @@
 discipline: 微观经济学
 id: moral-hazard
 name: 道德风险
-siyuan_id: 20261123000122-84043f0
 description: 当行为者不承担自己行为的全部后果时其行为会系统性偏离最优——2008年金融危机的根源不是人性贪婪，而是收益私有化损失社会化的制度设计。
 aliases:
   - Moral Hazard

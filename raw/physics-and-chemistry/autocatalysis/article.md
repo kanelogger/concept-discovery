@@ -2,7 +2,6 @@
 discipline: 物理学与化学
 id: autocatalysis
 name: 自我催化模型
-siyuan_id: 20261123000126-2f040b2
 description: 自我催化模型描述了产物本身加速反应进程的化学机制，芒格最爱的Costco正是商业自催化的典范——低价吸引会员、规模压低成本、更低价格吸引更多会员。
 aliases:
   - Autocatalysis

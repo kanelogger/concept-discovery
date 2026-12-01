@@ -2,7 +2,6 @@
 discipline: 投资学与金融学
 id: circle-of-competence
 name: 能力圈
-siyuan_id: 20261123000143-dbb790a
 description: 能力圈要求清晰界定自己真正理解的领域，只在圈内行动。知道边界在哪里比扩大边界更重要——大多数灾难源于在能力圈之外做决策。
 aliases:
   - Circle of Competence

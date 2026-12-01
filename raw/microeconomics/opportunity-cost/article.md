@@ -2,7 +2,6 @@
 discipline: 微观经济学
 id: opportunity-cost
 name: 机会成本
-siyuan_id: 20261106215959-653265a
 description: 每个选择的真实代价不是花了多少钱，而是放弃的最佳替代方案的价值——芒格用这个隐形过滤器拒绝了99%的投资机会。
 aliases:
   - Opportunity Cost

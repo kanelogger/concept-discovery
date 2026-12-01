@@ -2,7 +2,6 @@
 discipline: 微观经济学
 id: competitive-destruction
 name: 竞争性毁灭
-siyuan_id: 20261123000121-08e42ae
 description: 新技术不是在现有框架内竞争，而是直接摧毁旧框架——芒格用马鞭工厂的故事警示投资者：你的企业可能被一种你今天还看不到的力量彻底消灭。
 aliases:
   - Competitive Destruction

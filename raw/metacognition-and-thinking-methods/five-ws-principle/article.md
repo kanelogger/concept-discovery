@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: five-ws-principle
 name: 五何原则
-siyuan_id: 20261123000109-3264824
 description: 传达任何信息必须说明何人因何故在何时何地做了何事。这条卡尔·布劳恩的铁律对模糊性零容忍，因为模糊的语言几乎总是模糊思维的症状。
 aliases:
   - Five W's Principle

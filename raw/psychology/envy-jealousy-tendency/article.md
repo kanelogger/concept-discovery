@@ -2,7 +2,6 @@
 discipline: 心理学
 id: envy-jealousy-tendency
 name: 艳羡与妒忌倾向
-siyuan_id: 20261123000113-64ad684
 description: 嫉妒是所有情绪中最不愿被承认、因此最难防御的一种。它以相对比较为触发器，在意识地下室运作，驱动破坏性决策。巴菲特说驱动世界的不是贪婪而是妒忌。
 aliases:
   - Envy/Jealousy Tendency

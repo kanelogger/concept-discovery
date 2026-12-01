@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: issue-trees
 name: 问题树
-siyuan_id: 20261106215956-2fa9151
 description: 把复杂问题拆成层次清楚的子问题或原因，帮助系统分析、确定重点并沟通问题结构。
 aliases:
   - Issue trees

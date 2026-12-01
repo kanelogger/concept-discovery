@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: ladder-of-inference
 name: 推论阶梯
-siyuan_id: 20261106215957-a0419f6
 description: 沿着观察数据、选择信息、解释、假设、结论、信念到行动的路径回溯，检查自己如何从有限信息得出判断。
 aliases:
   - Ladder of inference

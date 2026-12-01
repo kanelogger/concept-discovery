@@ -2,7 +2,6 @@
 discipline: 微观经济学
 id: transaction-costs
 name: 交易成本
-siyuan_id: 20261123000126-a6db808
 description: 科斯发现市场和企业是两种替代的经济组织方式，它们的边界由交易成本决定——理解交易成本就能预判哪些行业会被技术变革颠覆。
 aliases:
   - Transaction Costs

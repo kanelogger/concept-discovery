@@ -2,7 +2,6 @@
 discipline: 投资原则与品格
 id: patience-discipline
 name: 耐心与纪律
-siyuan_id: 20261123000153-71e286b
 description: 像泰德·威廉姆斯只在最佳击球区挥棒一样，芒格的耐心与纪律要求投资者忍受长期等待，只在极少数高确定性机会出现时果断出手。
 aliases:
   - Patience & Discipline

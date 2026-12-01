@@ -8,12 +8,10 @@
 
 ## 维护知识
 
-在本地 `raw/` 编辑知识卡、图鉴目录与材料。自己的理解写进卡片正文，图片、原文或补充阅读放在 `assets/`。在仓库根目录运行 `npm run raw -- check` 校验，目标库启动后用 `npm run raw -- sync --dry-run` 核对差异，再运行 `npm run raw -- sync` 写入并读回。[原稿格式与示例](../raw/README.md) · [同步、归档与回执恢复](agent-environment/commands.md#本地知识原稿)
+在 `raw/` 编辑知识卡、图鉴目录与材料。自己的理解写进卡片正文，图片、原文和补充阅读放在相应的 `assets/`。在仓库根目录运行 `npm run raw -- check`，再用 `npm start` 更新本机阅读服务。新旧卡片可以直接用 Markdown 相对链接互相引用。[原稿格式与示例](../raw/README.md) · [本地命令](agent-environment/commands.md#本地知识原稿)
 
 ## 服务与备份
 
-应用默认仅绑定 `127.0.0.1:6806`。显式本机模式可直接打开网页。远端由 HTTPS 反向代理接入应用内登录，`service.json` 的 `publicUrl` 设为外部源。内核仅在容器网络内可达。Agent 通过独立令牌执行只读命令。应用的 `GET /api/status` 返回 `data.readOnly: true`。[站主开通与恢复](agent-environment/commands.md#开通和恢复站主)
+本机阅读地址默认为 `http://127.0.0.1:6806`。网页可直接阅读，CLI 从 `.local/reader/client.json` 连接同一个服务。备份原稿时保留整个 `raw/`，包括隐藏的身份文件、书签和附件。
 
-暂停写入或停止 Compose 后，整体备份私有根，包括 workspace、operations、wiki、实例首次同步后生成的 raw-sync，以及必要的配置、凭据和认证库。整库恢复使用新目录并核对库身份与挂载，开放访问前[撤销备份中的网页会话和分享链接](agent-environment/commands.md#开通和恢复站主)。Git 中的 raw 原稿可重建知识卡、附件、原文和库内引用；还原原实例的外部书签、操作回执和同步基线需要完整冷备。
-
-检查按改动风险执行，真实测试使用隔离样本。见[命令](agent-environment/commands.md)和[验证规则](../rules/testing.md)。
+正式站通过 HTTPS 登录。服务器从经过核准的 SQLite 内容包读取卡片，站主认证和分享记录在专用卷。更新时从上一版正式内容包继承历史，分别备份认证卷、内容包、最新检查点及累计删除记录。恢复后先在关闭公网入口的状态下核对保留卡、已删卡、会话和分享，再开放访问。[正式发布和恢复](agent-environment/content-release.md)

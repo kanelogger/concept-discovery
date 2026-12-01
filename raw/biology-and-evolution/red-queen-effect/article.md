@@ -2,7 +2,6 @@
 discipline: 生物学与进化论
 id: red-queen-effect
 name: 红皇后效应
-siyuan_id: 20261123000130-0afcbcb
 description: 红皇后效应揭示了竞争环境中必须不断进化才能维持现有地位的残酷现实——物种存在时间越久并不意味着越安全，停止奔跑就是开始落后。
 aliases:
   - Red Queen Effect

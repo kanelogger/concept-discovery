@@ -2,7 +2,6 @@
 discipline: 心理学
 id: kantian-fairness-tendency
 name: 康德式公平倾向
-siyuan_id: 20261123000116-19cb42b
 description: 人类天生期待公平的规则，并愿意为惩罚不公平行为承受远超理性计算的代价。这种刻在神经回路中的公平直觉深刻影响商业交易和组织管理。
 aliases:
   - Kantian Fairness Tendency

@@ -2,7 +2,6 @@
 discipline: 复杂系统与决策科学
 id: hard-choice-model
 name: 艰难选择模型
-siyuan_id: 20261106215952-b96d17d
 description: 按决策影响大小和选项可比性分类，再匹配处理方式：低影响可快速决定；高影响且难比较时承认价值取舍并通过实验降低风险。
 aliases:
   - Hard Choice Model

@@ -2,7 +2,6 @@
 discipline: 微观经济学
 id: economies-of-scale
 name: 规模优势
-siyuan_id: 20261123000121-02b55ff
 description: 从油罐的几何学到广告的分摊效应，规模优势解释了为什么大多数行业最终整合为少数巨头，以及为什么赢家通吃是经济学的内在逻辑。
 aliases:
   - Economies of Scale

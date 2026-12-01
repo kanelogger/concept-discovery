@@ -392,7 +392,7 @@ async function verifyArchiveRecovery(instance,rpc,identity) {
   mkdirSync(card,{recursive:true});
   writeFileSync(join(card,"article.md"),"---\nname: 归档恢复合成卡\n---\n\n## 核心理解\n\n保存原稿。\n");
   const config=join(instance.root,"compose.env"), original=readFileSync(config);
-  const cli=fileURLToPath(new URL("../../scripts/raw.mjs",import.meta.url));
+  const cli=fileURLToPath(new URL("../../scripts/legacy-raw.mjs",import.meta.url));
   const run=promisify(execFile);
   const call=async (...args)=>JSON.parse((await run(process.execPath,[cli,...args,"--private-root",instance.root,
     "--raw-root",rawRoot,"--json"],{encoding:"utf8",timeout:120000})).stdout);

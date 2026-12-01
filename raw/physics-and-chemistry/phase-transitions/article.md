@@ -2,7 +2,6 @@
 discipline: 物理学与化学
 id: phase-transitions
 name: 相变与临界现象
-siyuan_id: 20261123000127-540bae3
 description: 相变揭示了系统在临界点发生突然、不连续跳跃的本质——从99度到100度只多了一度但水变成了蒸汽，商业和社会中的剧变同样遵循这种非渐进逻辑。
 aliases:
   - Phase Transitions

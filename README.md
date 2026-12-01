@@ -6,24 +6,14 @@ Concept Discovery 是一个可自托管的中文个人知识卡网站。用 Mark
 
 ## 快速开始
 
-需要 Node.js 24.7 及以上的 24.x，以及已启动的 Docker 和 Compose。以下命令会克隆仓库并启动本机服务。
+安装 Node.js 24.7 或更新的 24.x 版本，在项目根目录运行以下两条命令。
 
 ```sh
-git clone https://github.com/kanelogger/concept-discovery.git
-cd concept-discovery
 npm ci
-npm run deploy:init
 npm start
 ```
 
-应用就绪后，先预览仓库原稿的导入计划，再同步到本机知识库。首次导入完整知识库需要一些时间。如果同步中断，在同一个目录重跑 `npm run raw -- sync`，继续已保存的计划。
-
-```sh
-npm run raw -- sync --dry-run
-npm run raw -- sync
-```
-
-打开[本机知识库](http://127.0.0.1:6806)。用 `npm stop` 停止服务，下一次用 `npm start` 继续。初始化只需执行一次，配置和数据存放在 `.local/knowledge/`。
+打开[本机知识库](http://127.0.0.1:6806)。首次启动会将仓库的 Markdown 和附件编译为 SQLite 内容包，并在后台启动阅读服务。改稿后再运行 `npm start` 即可更新。用 `npm stop` 停止服务。
 
 ## 阅读与维护
 
@@ -31,7 +21,7 @@ npm run raw -- sync
 - **场景**按问题和学科组织卡片。**图谱**展示卡片之间的实际引用，可直接打开引用原句。
 - **资料**可查阅原文快照和历史整理提案。
 
-网页和 CLI 提供只读查询。在 [`raw/`](raw/README.md) 编辑 Markdown 和附件，新卡可从[知识卡模板](templates/wiki/article.md)开始。编辑后运行 `npm run raw -- check`，再预览并同步。同步会报告目标库中的独立修改。[同步、归档与恢复](docs/agent-environment/commands.md#本地知识原稿) · [Agent 技能](skills/concept-discovery/SKILL.md)
+在 `raw/` 编辑 Markdown 和附件，新卡可从模板开始。运行 `npm run raw -- check` 检查相互引用和材料，再运行 `npm start`，即可用网页或 CLI 读回。需要单独导出内容包时，运行 `npm run build:raw -- --raw-root raw --out .local/export-1`，每次指定新目录。[原稿格式](raw/README.md) · [知识卡模板](templates/wiki/article.md) · [Agent 技能](skills/concept-discovery/SKILL.md)
 
 ## 开发与托管
 

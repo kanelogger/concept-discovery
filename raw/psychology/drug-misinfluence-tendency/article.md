@@ -2,7 +2,6 @@
 discipline: 心理学
 id: drug-misinfluence-tendency
 name: 化学物质错误影响倾向
-siyuan_id: 20261123000116-d6897bb
 description: 酒精、毒品等化学物质能直接劫持大脑奖赏系统，摧毁理性判断力，制造出压倒一切的依赖。芒格视其为最能摧毁人生的心理倾向之一。
 aliases:
   - Drug-Misinfluence Tendency

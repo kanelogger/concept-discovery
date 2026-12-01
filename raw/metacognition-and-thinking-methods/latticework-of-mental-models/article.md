@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: latticework-of-mental-models
 name: 多元思维模型框架
-siyuan_id: 20261123000106-c8d5345
 description: 芒格思维体系的第一原则：在头脑中建立由多学科核心模型编织而成的格栅结构，用这个格栅过滤现实。只用一个模型看问题注定只能看到一个切面。
 aliases:
   - Latticework of Mental Models

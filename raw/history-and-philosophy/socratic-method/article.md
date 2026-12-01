@@ -2,7 +2,6 @@
 discipline: 历史学与哲学
 id: socratic-method
 name: 苏格拉底式追问
-siyuan_id: 20261123000151-fb25579
 description: 苏格拉底式追问通过层层深入的连续提问，暴露思维中隐含的假设与矛盾，迫使思考从表层滑行切换到深层开掘，是发现根因的核心工具。
 aliases:
   - Socratic Method

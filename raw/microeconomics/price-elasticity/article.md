@@ -2,7 +2,6 @@
 discipline: 微观经济学
 id: price-elasticity
 name: 价格弹性与定价权
-siyuan_id: 20261123000123-726a69f
 description: 需求对价格变化的敏感程度决定了企业能否涨价而不失去客户——芒格认为定价权是评估企业质量最重要的单一指标。
 aliases:
   - Price Elasticity and Pricing Power

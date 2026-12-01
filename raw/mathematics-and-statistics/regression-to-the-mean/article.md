@@ -2,7 +2,6 @@
 discipline: 数学与统计学
 id: regression-to-the-mean
 name: 回归均值
-siyuan_id: 20261123000117-61503df
 description: 回归均值是一个纯粹的统计事实：任何包含随机成分的极端结果都倾向于向长期平均值靠拢，理解这一点能避免对短期异常表现的过度反应。
 aliases:
   - Regression to the Mean

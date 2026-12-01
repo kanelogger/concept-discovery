@@ -2,7 +2,6 @@
 discipline: 投资学与金融学
 id: sit-on-your-ass-investing
 name: 坐等投资法
-siyuan_id: 20261123000144-5360188
 description: 坐等投资法的核心是买入优秀企业后长期持有、什么都不做。逻辑最简单、回报最惊人、执行却最困难，因为它要求对抗人类活动的本能。
 aliases:
   - Sit-on-Your-Ass Investing

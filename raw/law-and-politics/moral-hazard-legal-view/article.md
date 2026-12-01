@@ -2,7 +2,6 @@
 discipline: 法学与政治学
 id: moral-hazard-legal-view
 name: 道德风险法学视角
-siyuan_id: 20261123000149-93741d4
 description: 当法律制度（如有限责任、保险、政府救助）将风险后果从决策者身上转移走时，决策者会倾向于承担更大风险，这就是道德风险的制度根源。
 aliases:
   - Moral Hazard - Legal View

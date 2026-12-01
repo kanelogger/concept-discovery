@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: evidence-based-practice
 name: 循证实践
-siyuan_id: 20261106215947-0e4e8c5
 description: 结合当前可靠研究证据、实践经验和相关者的需求与价值作出决定，并在实施后检查效果。
 aliases:
   - Evidence-Based Practice

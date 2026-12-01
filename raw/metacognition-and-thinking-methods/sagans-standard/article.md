@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: sagans-standard
 name: 萨根标准
-siyuan_id: 20261106220003-5dcc992
 description: 当一个事实主张与已有可靠知识或通常预期差距很大时，需要更有力、可检查的证据支持。
 aliases:
   - Sagan's Standard

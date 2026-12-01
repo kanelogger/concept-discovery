@@ -2,7 +2,6 @@
 discipline: 心理学
 id: stress-influence-tendency
 name: 压力影响倾向
-siyuan_id: 20261123000114-53a0fb1
 description: 轻度压力可改善表现，但极端压力会摧毁后天建立的认知结构，让大脑回退到原始反应模式。巴甫洛夫的洪水实验揭示了压力对条件反射的毁灭性重置。
 aliases:
   - Stress-Influence Tendency

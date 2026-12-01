@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: zwicky-box
 name: 茨维基盒
-siyuan_id: 20261106220008-e4de303
 description: 把复杂问题拆成相对独立的属性，为每个属性列出多个取值，再组合探索完整方案。
 aliases:
   - Zwicky box

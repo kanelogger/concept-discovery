@@ -2,7 +2,6 @@
 discipline: 数学与统计学
 id: normal-non-normal-distributions
 name: 正态与非正态分布
-siyuan_id: 20261123000119-50504eb
 description: 正态分布与肥尾分布的本质区别决定了极端事件的发生概率，LTCM的崩溃警示我们不能用钟形曲线的假设来建模真实世界的风险。
 aliases:
   - Normal & Non-Normal Distributions

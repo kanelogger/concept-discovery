@@ -2,7 +2,6 @@
 discipline: 会计学
 id: cash-flow-vs-earnings
 name: 现金流量vs利润
-siyuan_id: 20261123000145-e26f237
 description: 利润是会计概念，可被操纵；现金流是真金白银，难以造假。芒格和巴菲特始终关注自由现金流而非账面利润，因为现金才是企业的氧气。
 aliases:
   - Cash Flow vs. Earnings

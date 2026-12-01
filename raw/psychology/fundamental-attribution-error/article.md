@@ -2,7 +2,6 @@
 discipline: 心理学
 id: fundamental-attribution-error
 name: 基本归因错误
-siyuan_id: 20261106215950-4691a55
 description: 解释他人行为时，过度强调其稳定性格或态度，而低估当时的情境压力与约束。
 aliases:
   - Fundamental Attribution Error

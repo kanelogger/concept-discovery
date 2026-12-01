@@ -2,7 +2,6 @@
 discipline: 心理学
 id: reason-respecting-tendency
 name: 重视理由倾向
-siyuan_id: 20261123000115-7aae750
 description: 人类天生倾向于接受附带理由的请求，即使理由毫无意义。兰格的复印机实验证明，'因为'二字本身就能触发服从，这既是文明基础也是可被利用的漏洞。
 aliases:
   - Reason-Respecting Tendency

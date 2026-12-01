@@ -2,7 +2,6 @@
 discipline: 物理学与化学
 id: principle-of-least-energy
 name: 最小能量原理
-siyuan_id: 20261123000129-df7e663
 description: 最小能量原理揭示了自然界从光的路径到河流走向都倾向于选择消耗最少能量的路径，理解这一宇宙基本倾向有助于预测系统行为和设计高效策略。
 aliases:
   - Principle of Least Energy

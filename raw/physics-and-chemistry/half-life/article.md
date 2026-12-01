@@ -2,7 +2,6 @@
 discipline: 物理学与化学
 id: half-life
 name: 半衰期
-siyuan_id: 20261123000128-bca2936
 description: 半衰期揭示了事物按固定比例指数衰减的规律——从药物浓度到知识过时，不同事物的持久性差异巨大，聪明人应把资源投入半衰期最长的事物。
 aliases:
   - Half-Life

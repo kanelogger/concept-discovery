@@ -2,7 +2,6 @@
 discipline: 历史学与哲学
 id: historical-contingency-path-dependence
 name: 历史偶然性与路径依赖
-siyuan_id: 20261123000151-ede466e
 description: 历史的走向不由内在必然性决定，而在关键节点受偶然事件深刻影响；一旦发生便锁定此后的发展路径，对投资和决策有重大启示。
 aliases:
   - Historical Contingency & Path Dependence

@@ -2,7 +2,6 @@
 discipline: 管理学与商业
 id: parkinsons-law
 name: 帕金森定律
-siyuan_id: 20261106220000-aec3a6f
 description: 帕金森对行政工作的经验性观察：当工作边界可伸缩时，它可能扩张到填满可用时间。
 aliases:
   - Parkinson's Law

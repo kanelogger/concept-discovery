@@ -2,7 +2,6 @@
 discipline: 数学与统计学
 id: permutations-and-combinations
 name: 排列组合原理
-siyuan_id: 20261123000119-d285c56
 description: 排列组合原理揭示了多环节串联系统的概率衰减效应——当一个计划需要多个独立环节全部成功时，整体成功率远低于任何单一环节的成功率。
 aliases:
   - Permutations and Combinations

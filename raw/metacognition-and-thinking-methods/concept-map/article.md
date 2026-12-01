@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: concept-map
 name: 概念图
-siyuan_id: 20261106215941-0b46bf9
 description: 把概念或系统中的实体及其关系可视化，用来呈现已有理解、组织知识并发现认知缺口。
 aliases:
   - Concept map

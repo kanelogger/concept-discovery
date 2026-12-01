@@ -2,7 +2,6 @@
 discipline: 数学与统计学
 id: bayes-theorem
 name: 贝叶斯定理
-siyuan_id: 20261123000117-c9e896c
 description: 贝叶斯定理揭示了新证据必须在先验概率背景下解读的核心逻辑，它从根本上改变你处理信息、更新判断和避免基础比率忽视的方式。
 aliases:
   - Bayes' Theorem

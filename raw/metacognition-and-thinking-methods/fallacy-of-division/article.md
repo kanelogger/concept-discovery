@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: fallacy-of-division
 name: 分解谬误
-siyuan_id: 20261106215948-97d1cda
 description: 仅因整体具有某种性质，就断言每个组成部分或成员也必然具有该性质。
 aliases:
   - Fallacy of Division

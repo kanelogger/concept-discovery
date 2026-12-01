@@ -2,7 +2,6 @@
 discipline: 元认知与思维方法论
 id: multidisciplinary-approach
 name: 跨学科思维
-siyuan_id: 20261123000104-76f1f7d
 description: 现实世界不分学科，解决重要问题所需的工具几乎从不在你最熟悉的抽屉里。芒格主张从各学科提取约一百个核心模型，编织成多元思维格栅。
 aliases:
   - Multidisciplinary Approach

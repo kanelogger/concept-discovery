@@ -36,7 +36,7 @@ try {
   `);
   const identity = await original.core("console.log(JSON.stringify(await api.identity()));");
   const repository = resolve(new URL("../../", import.meta.url).pathname);
-  await promisify(execFile)("docker", ["compose", "-p", original.name, "--env-file", join(original.root, "compose.env"), "-f", join(repository, "deploy/compose.yaml"), "stop", "app", "kernel"], { timeout: 120000 });
+  await promisify(execFile)("docker", ["compose", "-p", original.name, "--env-file", join(original.root, "compose.env"), "-f", join(repository, "deploy/compose.legacy.yaml"), "stop", "app", "kernel"], { timeout: 120000 });
   const backup = join(original.dir, "cold-backup");
   cpSync(original.root, backup, { recursive: true, force: false, errorOnExist: true });
   const before = metadataManifest(original.root);

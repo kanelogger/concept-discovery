@@ -2,7 +2,6 @@
 discipline: 微观经济学
 id: patents-trademarks-franchises
 name: 专利权、商标权与特许经营权
-siyuan_id: 20261123000123-8c04d5b
 description: 专利提供有限期垄断，商标可无限期自我强化，经济特许经营权赋予持久定价权——理解这三种无形资产是芒格从捡烟蒂转向买伟大企业的关键转折。
 aliases:
   - Patents, Trademarks & Franchises

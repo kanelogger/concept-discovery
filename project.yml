@@ -13,12 +13,9 @@ environment:
     - name: Node.js 与 npm
       version_source: package.json 的 engines.node、package-lock.json、deploy/Dockerfile
       check: node --version；npm --version；npm run doctor
-    - name: Docker 与 Compose
-      version_source: deploy/compose.yaml 与 deploy/Dockerfile；未固定宿主 Docker/Compose 版本
-      check: docker version；docker compose version
-    - name: 思源内核
-      version_source: deploy/compose.yaml 的 kernel.image，固定 v3.8.9 及镜像摘要
-      check: 核对 Compose 镜像声明，真实集成检查就绪及读写；不读取正式库确认版本
+    - name: Docker 与 Compose（正式发布与容器验收）
+      version_source: deploy/compose.content.yaml 和 deploy/Dockerfile
+      check: docker version 和 docker compose version
   commands:
     doctor:
       run: npm run doctor
@@ -45,11 +42,21 @@ environment:
       working_directory: .
       definition_source: package.json
       script: raw
-      implementation_sources: [scripts/raw.mjs, scripts/raw-sync.mjs, scripts/raw-connection.mjs, lib/raw-format.mjs, lib/raw-write.mjs]
-      prerequisites: [Node.js 24, 锁文件依赖已安装；实例操作另需 Docker 和已启动的目标 Compose 栈]
-      side_effects: [check 只读本地原稿；sync、archive 和 recover 写入选定目标库并核对实例绑定；rebase 和结算可更新实例基线；export 写入新目录]
-      verification_scope: 原稿解析、预览、受保护同步与读回，以及本地单次回执查询和恢复；具体参数及冲突处理见命令说明
-      failure_handling: 核对报告中的原稿路径、目标实例和操作状态，续跑同一冻结计划
+      implementation_sources: [scripts/raw.mjs, lib/raw-format.mjs]
+      prerequisites: [Node.js 24, 锁文件依赖已安装]
+      side_effects: []
+      verification_scope: 本地原稿的 YAML、卡间引用、来源、补读和附件
+      failure_handling: 按报告的文件与位置修正原稿后重试
+    build_raw:
+      run: npm run build:raw
+      working_directory: .
+      definition_source: package.json
+      script: build:raw
+      implementation_sources: [scripts/build-raw-content.mjs]
+      prerequisites: [锁定的 Node 24 环境与 npm 依赖, 原稿目录, 新的版本目录]
+      side_effects: [生成知识库 SQLite、哈希附件及清单]
+      verification_scope: 从原稿构建阅读版本，正式更新须核对同库上版与独立清单摘要
+      failure_handling: 核对原稿、书签归属及已批准的上一版，保留当前服务和已发布的包
     build_web:
       run: npm run build:web
       working_directory: .
@@ -58,7 +65,7 @@ environment:
       implementation_sources: [scripts/build-web.mjs]
       prerequisites: [Node.js 24, 锁文件依赖已安装]
       side_effects: [覆盖被忽略的 web/generated 构建产物]
-      verification_scope: 前端资产可构建，不证明浏览器交互或真实内核链路
+      verification_scope: 核对前端资产与构建清单，浏览器交互另验
       failure_handling: 修复构建错误后重跑；不手改生成文件
     build_content:
       run: npm run build:content
@@ -70,16 +77,6 @@ environment:
       side_effects: [在新目录生成内容 SQLite、哈希附件和清单]
       verification_scope: 离线身份、历史完整性、编译与本地读回；公网切换另验
       failure_handling: 保留已有发布包，按报告核对冻结的原稿、版本化元数据及历史输入
-    freeze_content:
-      run: npm run freeze:content
-      working_directory: .
-      definition_source: package.json
-      script: freeze:content
-      implementation_sources: [scripts/freeze-content-inputs.mjs, scripts/frozen-reader.mjs, scripts/raw-connection.mjs, lib/raw-inventory.mjs]
-      prerequisites: [指定的隔离思源副本和回环客户端、原稿及同库绑定、显式库身份和新输出路径]
-      side_effects: [只读核实选定副本并写入私有冻结输入目录]
-      verification_scope: 活动文档、块、补读与历史记录；归档及待删除状态需另外核对
-      failure_handling: 拒绝不一致输入，保留既有冻结副本
     start_shadow:
       run: npm run start:shadow
       working_directory: .
@@ -160,77 +157,26 @@ environment:
       side_effects: [合成内容包和认证卷、独立容器、代理与证据目录]
       verification_scope: 单容器权限与代理门禁、浏览器登录阅读、服务计时与进程内存、合成恢复及所选兼容程序回退
       failure_handling: 核对该次资源与证据，保留其他容器和正式数据
-    content_integration:
-      run: npm run test:content-integration
-      working_directory: .
-      definition_source: package.json
-      script: test:content-integration
-      implementation_sources: [tests/service/content-compiler-integration.mjs, tests/service/content-shadow-comparison.mjs, tests/service/runtime.mjs]
-      prerequisites: [Node.js 24.7+, 锁定依赖, Docker 与 Compose, 独立回环端口]
-      side_effects: [隔离思源、临时编译输出、脱敏验收记录]
-      verification_scope: 真实旧库 HTTP 与 SQLite 读回的合成样本差分
-      failure_handling: 按运行证据定位差异并清理该次隔离栈
     integration:
       run: npm run test:integration
       working_directory: .
       definition_source: package.json
       script: test:integration
-      implementation_sources: [tests/service/integration.mjs, tests/service/auth-container.mjs, tests/service/runtime.mjs]
-      prerequisites: [Node.js 24.7+, 锁文件依赖已安装, Docker与Compose可用, OpenSSL 命令, 测试回环端口, 固定镜像可用或可下载]
-      side_effects: [前端构建, 独立Compose栈及专属应用镜像, 临时私有根, .local/service-acceptance 下的合成证据]
-      verification_scope: 隔离思源内核的原稿同步与回读、冲突及恢复；验证回环模式和 HTTPS 密码登录下的只读 HTTP/CLI，及容器管理命令撤销会话
-      failure_handling: 子命令限时300秒，就绪最多180轮，每轮请求最多1秒并间隔500ms；正常或信号退出回收本轮资源，失败按 run.json 和 rules/testing.md 精确清理
-    lifecycle_integration:
-      run: npm run test:lifecycle
-      working_directory: .
-      definition_source: package.json
-      script: test:lifecycle
-      implementation_sources: [tests/service/card-lifecycle-integration.mjs, tests/service/runtime.mjs, tests/service/lifecycle-native-runtime.mjs]
-      prerequisites: [Git, Node.js 24.7+, Docker 与 Compose 或经核验的 macOS 思源 3.8.9 内核]
-      side_effects: [隔离思源实例, 临时 Git 远端与账本, 合成卡归档与原生清理证据]
-      verification_scope: 合成卡 Git 快进、队列重启、原 ID 恢复、入链冲突与按权威决定清理原生文件及历史。原生 macOS 模式不验证 Compose 和 Linux 进程锁
-      failure_handling: 使用独立运行目录及现有测试资源清理流程，保留去敏验收结果
-    database_first_integration:
-      run: npm run test:database-first
-      working_directory: .
-      definition_source: package.json
-      script: test:database-first
-      implementation_sources: [tests/service/database-first-integration.mjs, tests/service/runtime.mjs, scripts/card-database-workflow.mjs]
-      prerequisites: [Git, Node.js 24.7+, Docker 与 Compose]
-      side_effects: [隔离思源, 临时 Git 远端和删除账本, 合成卡生命周期验收证据]
-      verification_scope: 数据库先写入与同 ID 恢复、四小时批次导出、待删暂停分享及账本和线上清理读回
-      failure_handling: 清理独立 Compose 与临时目录，在 .local/service-acceptance 保留验收结果
-    lifecycle_proxy:
-      run: npm run test:lifecycle-proxy
-      working_directory: .
-      definition_source: package.json
-      script: test:lifecycle-proxy
-      implementation_sources: [tests/service/card-lifecycle-proxy.mjs, tests/service/card-lifecycle-proxy-recovery.mjs, tests/service/lifecycle-nginx-fixture.mjs, deploy/nginx-lifecycle-gate.conf]
-      prerequisites: [Node.js 24.7+, 支持 http_auth_request 的 Nginx, Git, OpenSSL 命令, 临时回环端口]
-      side_effects: [独立临时代理和 HTTPS 应用, 临时 Git 账本, 合成内核夹具]
-      verification_scope: 旧镜像、旧账本或未核实的恢复环境不转发直链、分享读写或恢复请求，核实后读回保留卡
-      failure_handling: 检查临时代理进程、测试请求及配置，保留正式代理配置
+      implementation_sources: [tests/integration/local-reader.test.mjs, scripts/local-reader.mjs]
+      prerequisites: [Node.js 24, 锁文件依赖已安装, 可用回环端口]
+      side_effects: [临时原稿、SQLite 和本机后台服务]
+      verification_scope: 从本机启动入口、经 HTTP 与 CLI 检查读取和更新，再验证停止
+      failure_handling: 核对归属本轮的临时目录、进程和端口
     browser:
       run: npm run test:browser
       working_directory: .
       definition_source: package.json
       script: test:browser
-      implementation_sources: [tests/browser/playwright.config.mjs, tests/service/runtime.mjs]
-      prerequisites: [integration 的运行条件, Playwright Chromium]
-      side_effects: [隔离测试栈, 浏览器子进程, .local/browser-results/report.json 报告, .local/browser-results/artifacts 测试产物目录, .local/service-acceptance 下的合成证据]
-      verification_scope: 桌面卡片阅读与回想、图谱与图鉴导航、资料与历史提案、旧写入链接跳转和迟到响应保护
-      failure_handling: 单项限时90秒，信号和结束时回收归属本轮的资源；按 rules/testing.md 处理残留
-    init:
-      run: npm run deploy:init
-      directory_selection: 默认.local/knowledge；独立目录按scripts/deploy-init.mjs以参数数组显式传入
-      working_directory: .
-      definition_source: package.json
-      script: deploy:init
-      implementation_sources: [scripts/deploy-init.mjs]
-      prerequisites: [Node.js 24, 明确且尚不存在的私有目录]
-      side_effects: [创建 workspace/operations 和独立私有配置及随机凭据；未指定目录时默认 .local/knowledge]
-      verification_scope: 初始化拒绝已有目录，不启动服务；写入显式回环模式并生成 Agent 与内核认证材料
-      failure_handling: 已有路径立即拒绝，不覆盖、不清理正式库；部分初始化先核对归属和内容
+      implementation_sources: [tests/browser/playwright.config.mjs, tests/browser/auth.spec.mjs, tests/browser/content-shadow.spec.mjs]
+      prerequisites: [Node.js 24, 锁文件依赖已安装, Playwright Chromium, OpenSSL, 可用回环端口]
+      side_effects: [合成服务、浏览器子进程和测试报告]
+      verification_scope: 认证、SQLite 的浏览器阅读与导航
+      failure_handling: 核对本次服务和浏览器报告，按验证规则回收资源
     start:
       run: npm start
       developer_entry: ./start-dev.sh
@@ -238,32 +184,27 @@ environment:
       working_directory: .
       definition_source: package.json
       script: start
-      implementation_sources: [start-dev.sh, deploy/compose.yaml, scripts/service-start.mjs]
-      prerequisites: [Docker与Compose可用, 已初始化的 .local/knowledge/compose.env, 端口6806空闲或已正确配置]
-      side_effects: [镜像构建或下载, 启动应用与内部内核, 回环应用端口, 读写所选私有根, 开发脚本可启动已选用的 OrbStack]
-      verification_scope: 通过应用 /api/status 检查只读服务是否已响应；实际读卡和原稿同步需另验
-      failure_handling: 检查本次栈日志及私有配置；./start-dev.sh stop 停服务并保留数据，不能删除正式库恢复
+      implementation_sources: [start-dev.sh, scripts/local-reader.mjs, scripts/build-raw-content.mjs, scripts/build-web.mjs]
+      prerequisites: [Node.js 24, 锁文件依赖已安装, 可访问原稿目录, 可用回环端口]
+      side_effects: [在 .local/reader 生成私有配置和阅读版本, 构建前端资产, 后台运行回环阅读服务]
+      verification_scope: 核对本机启动、读卡与重新构建
+      failure_handling: 检查输入、端口与服务输出，修正后重试
     stop:
       run: npm stop
       developer_entry: ./start-dev.sh stop
       working_directory: .
       definition_source: package.json
       script: stop
-      implementation_sources: [start-dev.sh, deploy/compose.yaml]
-      prerequisites: [Docker与Compose可用, 对应 .local/knowledge/compose.env]
-      side_effects: [停止该Compose栈及网络，保留宿主私有数据]
-      verification_scope: 核对本次目标栈资源；不是测试清理入口
-      failure_handling: 按配置和项目身份定位，不批量清理其他栈
+      implementation_sources: [start-dev.sh, scripts/local-reader.mjs]
+      prerequisites: [Node.js 24]
+      side_effects: [停止本项目的本机阅读服务]
+      verification_scope: 停止后对应端口释放，原稿继续保存在仓库中
+      failure_handling: 核对目标服务归属与状态
   services:
     - name: knowledge-app
-      connection_source: deploy/compose.yaml；私有 compose.env 的 CONCEPT_PORT，默认127.0.0.1:6806
+      connection_source: scripts/local-reader.mjs 默认 127.0.0.1:6806
       start: start
-      readiness: 应用 /api/status 返回200；内部启动程序先等待内核就绪并初始化知识库
-      stop: stop
-    - name: siyuan-kernel
-      connection_source: deploy/compose.yaml；私有 kernel.json，仅Compose内部kernel:6806
-      start: start
-      readiness: scripts/service-start.mjs 使用已配置凭据核对内核，不向宿主发布内核端口
+      readiness: /api/status 返回只读状态
       stop: stop
   tools:
     - name: Concept Discovery 项目 Skill
@@ -281,11 +222,11 @@ environment:
       purpose: CLI 的应用地址及独立Agent Token文件配置入口
       source: 私有 client.json，详见 docs/agent-environment/commands.md
     - name: CONCEPT_SERVICE_CONFIG
-      purpose: 服务端配置入口
-      source: deploy/compose.yaml；私有 service.json
-    - name: CONCEPT_PRIVATE_ROOT
-      purpose: Compose专属私有根挂载
-      source: scripts/deploy-init.mjs 生成的私有 compose.env
+      purpose: 正式内容服务的私有设置
+      source: deploy/compose.content.yaml
+    - name: CONCEPT_LOCAL_PORT
+      purpose: 本机阅读服务回环端口
+      source: scripts/local-reader.mjs
     - name: CONCEPT_PREVIOUS_UI_ROOT
       purpose: 启用升级重叠期时，将上一版程序产物目录只读挂载给应用
       source: deploy/compose.ui-overlap.yaml
@@ -293,21 +234,21 @@ environment:
       purpose: 站点读取上一版程序分包的可选目录
       source: deploy/compose.ui-overlap.yaml；server/app.mjs
     - name: CONCEPT_PORT
-      purpose: 宿主回环应用端口
-      source: 私有 compose.env；deploy/compose.yaml
+      purpose: 容器的宿主回环端口
+      source: deploy/compose.content.yaml
     - name: CONCEPT_UID
-      purpose: 容器用户ID映射
-      source: scripts/deploy-init.mjs 生成的私有 compose.env
+      purpose: 容器用户 ID 映射
+      source: deploy/compose.content.yaml
     - name: CONCEPT_GID
-      purpose: 容器组ID映射
-      source: scripts/deploy-init.mjs 生成的私有 compose.env
-    - name: KERNEL_ACCESS_CODE
-      purpose: 独立内核访问认证值，仅内部使用，与Agent Token分离
-      source: 私有 compose.env，仅保存名称不记录值
+      purpose: 容器组 ID 映射
+      source: deploy/compose.content.yaml
   local_paths:
+    reader:
+      path: .local/reader
+      retention: 本机生成的版本、服务状态与私有客户端设置。原稿和书签在 raw 中维护。
     knowledge:
       path: .local/knowledge
-      retention: 持久私有数据；workspace为卡片/理解/附件，operations为回执/备份，wiki为原文及历史归档，旧导入回执随库保留，raw-sync为本实例原稿绑定与未完成计划，连同必要配置、凭据与认证库整体备份；不由测试或清理访问
+      retention: 历史私有资料及配置，完整保管。本机阅读服务使用单独的 reader 目录。
     legacy_sqlite:
       path: .local/concept-discovery.sqlite
       retention: 历史保留数据，不自动读取、迁移或删除
@@ -322,14 +263,14 @@ environment:
       retention: 被忽略的本机收据与脱敏验证证据，不提交
 
 requirements:
-  credentials: [] # 无第三方 API 密钥要求。回环模式的 Agent 与内核凭据由初始化生成；HTTPS 模式另需站主开通。
+  credentials: [] # 无第三方 API 密钥要求。本机阅读自动生成客户端凭据。正式 HTTPS 服务另需站主开通。
   filesystem:
     - path: .
       access: [read, write]
       purpose: 授权的仓库编辑和构建；受当前会话权限约束
-    - path: .local/knowledge
+    - path: .local/reader
       access: [read, write]
-      purpose: 仅明确要求的正式应用使用和维护；不属于隔离测试数据
+      purpose: 本机后台服务及内容版本。集成测试使用专属临时目录。
     - path: .agents/context
       access: [read, write]
       purpose: 按来源增量维护被 Git 忽略的本机上下文索引
@@ -341,11 +282,11 @@ requirements:
       targets: api.weixin.qq.com、res.wx.qq.com
       source: server/wechat-share.mjs
     - purpose: 按锁文件安装依赖或构建镜像
-      targets: npm registry和固定Node/思源镜像仓库，沿现有锁文件与Docker配置
-      source: package-lock.json；deploy/Dockerfile；deploy/compose.yaml
+      targets: npm registry 及正式发布用的固定 Node 镜像仓库
+      source: package-lock.json、deploy/Dockerfile 和 deploy/compose.content.yaml
     - purpose: 本机使用及隔离测试
-      targets: 回环应用端口、临时测试端口与Compose内部内核
-      source: deploy/compose.yaml；tests/service/runtime.mjs
+      targets: 回环阅读服务和临时测试端口
+      source: scripts/local-reader.mjs 和 tests/integration/local-reader.test.mjs
 
 guides:
   environment: AI_ENVIRONMENT.md

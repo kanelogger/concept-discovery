@@ -2,7 +2,6 @@
 discipline: 复杂系统与决策科学
 id: delay-effects
 name: 延迟效应
-siyuan_id: 20261123000137-381262c
 description: 美联储加息的全面影响需要12到18个月才能显现——因与果之间的时间滞后让人类大脑系统性地误判因果关系，这是长期思维的物理学基础。
 aliases:
   - Delay Effects

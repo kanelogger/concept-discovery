@@ -2,7 +2,6 @@
 discipline: 微观经济学
 id: rent-seeking
 name: 寻租行为
-siyuan_id: 20261123000125-93f59c8
 description: 当社会中最聪明的大脑被引导去影响规则而非改善产品时，资源从创造价值转向争夺现有价值，整个文明的根基正在被侵蚀。
 aliases:
   - Rent-Seeking

@@ -2,7 +2,6 @@
 discipline: 法学与政治学
 id: precedent
 name: 先例原则
-siyuan_id: 20261123000149-d748ca3
 description: 先例原则要求法官遵循此前已确立的判决，以确保法律的可预测性和一致性。这一原则在商业和投资决策中同样提供了稳定性与路径依赖的双刃剑效应。
 aliases:
   - Precedent

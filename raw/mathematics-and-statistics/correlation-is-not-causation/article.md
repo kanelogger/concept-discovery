@@ -2,7 +2,6 @@
 discipline: 数学与统计学
 id: correlation-is-not-causation
 name: 相关不等于因果
-siyuan_id: 20261123000120-1692186
 description: 两个变量的统计相关性不能证明因果关系，可能是反向因果、共同原因或纯巧合，理解这四种可能性是正确解读数据和避免决策错误的起点。
 aliases:
   - Correlation is not Causation

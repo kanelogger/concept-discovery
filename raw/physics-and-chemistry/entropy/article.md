@@ -2,7 +2,6 @@
 discipline: 物理学与化学
 id: entropy
 name: 熵
-siyuan_id: 20261123000127-da7abc1
 description: 熵即热力学第二定律揭示了宇宙从有序走向无序的基本趋势——花园无人照料必然荒废，维持秩序需要持续投入能量，这是理解组织衰败的底层物理定律。
 aliases:
   - Entropy

@@ -118,7 +118,7 @@
           </div>
         </div>
       </div>
-      <p class="subtitle">从浏览器与 CLI 到 Node.js、思源内核和宿主维护进程。</p>
+      <p class="subtitle">Node.js 读取 SQLite 内容包，为浏览器、CLI 和分享访客提供服务。</p>
       <p class="export-status" role="status"></p>
     </header>
 
@@ -126,7 +126,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 653" role="img"
           aria-labelledby="diagram-title" aria-describedby="diagram-description" font-family="'JetBrains Mono', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', monospace">
         <title id="diagram-title">技术架构</title>
-        <desc id="diagram-description">浏览器、命令行和分享访客经 Nginx 到 Node 应用。应用通过 Compose 网络查询思源。站主维护调用宿主维护进程，进程经临时维护容器写入思源，更新分享状态，并对接 GitHub 原稿与删除账本。</desc>
+        <desc id="diagram-description">正式站的浏览器和 CLI 经 Nginx 访问单个 Node 应用。服务从只读内容包查询卡片和附件，从独立认证卷处理会话与分享。站主在本机编译原稿，交付内容、程序与独立核准记录。</desc>
         <defs>
           <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
             <path d="M40 0 H0 V40" fill="none" stroke="#20304a" stroke-width="0.7"/>
@@ -150,7 +150,7 @@
           <g>
             <rect x="548" y="103" width="576" height="180" rx="12" fill="#0d1528" stroke="#34d399" stroke-width="1.5" stroke-dasharray="8 5"/>
             <text x="567" y="130" fill="#34d399" font-size="16" font-weight="700" text-anchor="start">Docker Compose</text>
-            <text x="1105" y="130" fill="#bbc8db" font-size="13" font-weight="400" text-anchor="end">回环 127.0.0.1:6806 映射到 app:3000</text>
+            <text x="1105" y="130" fill="#bbc8db" font-size="13" font-weight="400" text-anchor="end">回环 127.0.0.1:16806 映射到 app:3000</text>
           </g>
           <text x="565" y="321" fill="#a78bfa" font-size="14" font-weight="700" text-anchor="start">持久存储</text>
           <path d="M249 123 H271 V206 H317" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#frontend-arrow)"/>
@@ -167,7 +167,7 @@
           <g>
             <rect x="32" y="85" width="217" height="76" rx="8" fill="#0f172a"/><rect x="32" y="85" width="217" height="76" rx="8" fill="#083344" fill-opacity="0.4" stroke="#22d3ee" stroke-width="1.5"/>
             <text x="48" y="113" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">站主浏览器</text>
-            <text x="48" y="136" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">React · Ant Design · D3</text>
+            <text x="48" y="136" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">React · D3</text>
           </g>
           <g>
             <rect x="32" y="207" width="217" height="76" rx="8" fill="#0f172a"/><rect x="32" y="207" width="217" height="76" rx="8" fill="#1e293b" fill-opacity="0.5" stroke="#94a3b8" stroke-width="1.5"/>
@@ -181,8 +181,8 @@
           </g>
           <g>
             <rect x="32" y="511" width="217" height="76" rx="8" fill="#0f172a"/><rect x="32" y="511" width="217" height="76" rx="8" fill="#1e293b" fill-opacity="0.5" stroke="#94a3b8" stroke-width="1.5"/>
-            <text x="48" y="539" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">GitHub</text>
-            <text x="48" y="562" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">main 原稿 · 签名删除账本</text>
+            <text x="48" y="539" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">站主本机</text>
+            <text x="48" y="562" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">raw/ · 上版内容 · 删除记录</text>
           </g>
           <g>
             <rect x="317" y="190" width="178" height="93" rx="8" fill="#0f172a"/><rect x="317" y="190" width="178" height="93" rx="8" fill="#881337" fill-opacity="0.4" stroke="#fb7185" stroke-width="1.5"/>
@@ -198,42 +198,42 @@
           </g>
           <g>
             <rect x="877" y="154" width="227" height="97" rx="8" fill="#0f172a"/><rect x="877" y="154" width="227" height="97" rx="8" fill="#064e3b" fill-opacity="0.4" stroke="#34d399" stroke-width="1.5"/>
-            <text x="893" y="186" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">思源内核 3.8.9</text>
-            <text x="893" y="209" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">kernel:6806 · 仅 Compose 内</text>
+            <text x="893" y="186" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">SQLite 读取器</text>
+            <text x="893" y="209" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">与 Node 应用使用同一进程</text>
             <text x="893" y="228" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">文档 · 块 · 附件</text>
           </g>
           <g>
             <rect x="564" y="340" width="232" height="90" rx="8" fill="#0f172a"/><rect x="564" y="340" width="232" height="90" rx="8" fill="#4c1d95" fill-opacity="0.4" stroke="#a78bfa" stroke-width="1.5"/>
-            <text x="580" y="372" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">应用私有状态</text>
-            <text x="580" y="395" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">wiki/ 原文及历史</text>
+            <text x="580" y="372" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">站主认证卷</text>
+            <text x="580" y="395" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">账户 · 登录凭据</text>
             <text x="580" y="414" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">SQLite 会话与分享</text>
           </g>
           <g>
             <rect x="876" y="340" width="228" height="90" rx="8" fill="#0f172a"/><rect x="876" y="340" width="228" height="90" rx="8" fill="#4c1d95" fill-opacity="0.4" stroke="#a78bfa" stroke-width="1.5"/>
-            <text x="892" y="372" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">思源工作区</text>
-            <text x="892" y="395" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">workspace/ 卡片与附件</text>
+            <text x="892" y="372" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">只读内容包</text>
+            <text x="892" y="395" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">knowledge.sqlite · 附件</text>
           </g>
           <g>
             <rect x="564" y="470" width="232" height="104" rx="8" fill="#0f172a"/><rect x="564" y="470" width="232" height="104" rx="8" fill="#fb923c" fill-opacity="0.15" stroke="#fb923c" stroke-width="1.5"/>
-            <text x="580" y="502" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">宿主维护进程</text>
-            <text x="580" y="525" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">SQLite 任务与导出队列</text>
-            <text x="580" y="544" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">独立控制库 · 宿主互斥锁</text>
+            <text x="580" y="502" fill="#f4f7fb" font-size="18" font-weight="700" text-anchor="start">宿主发布与核准</text>
+            <text x="580" y="525" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">独立核准目录与最新检查点</text>
+            <text x="580" y="544" fill="#bbc8db" font-size="13.5" font-weight="400" text-anchor="start">核对清单 · 切换版本</text>
           </g>
           <text x="273" y="111" fill="#22d3ee" font-size="13" font-weight="500" text-anchor="middle" paint-order="stroke" stroke="#0b1224" stroke-width="5" stroke-linejoin="round">HTTPS</text>
           <text x="531" y="218" fill="#22d3ee" font-size="13" font-weight="500" text-anchor="middle" paint-order="stroke" stroke="#0b1224" stroke-width="5" stroke-linejoin="round">回环</text>
-          <text x="836" y="193" fill="#34d399" font-size="13" font-weight="500" text-anchor="middle" paint-order="stroke" stroke="#0b1224" stroke-width="5" stroke-linejoin="round">内核 API</text>
-          <text x="521" y="421" fill="#fb7185" font-size="13" font-weight="500" text-anchor="end" paint-order="stroke" stroke="#0b1224" stroke-width="5" stroke-linejoin="round">Unix 套接字</text>
-          <text x="866" y="462" fill="#34d399" font-size="13" font-weight="500" text-anchor="start" paint-order="stroke" stroke="#0b1224" stroke-width="5" stroke-linejoin="round">临时维护容器</text>
-          <text x="722" y="454" fill="#a78bfa" font-size="13" font-weight="500" text-anchor="start" paint-order="stroke" stroke="#0b1224" stroke-width="5" stroke-linejoin="round">分享状态</text>
-          <text x="400" y="537" fill="#bbc8db" font-size="13" font-weight="500" text-anchor="middle" paint-order="stroke" stroke="#0b1224" stroke-width="5" stroke-linejoin="round">同步原稿 · 核对账本</text>
+          <text x="836" y="193" fill="#34d399" font-size="13" font-weight="500" text-anchor="middle" paint-order="stroke" stroke="#0b1224" stroke-width="5" stroke-linejoin="round">查询</text>
+          <text x="521" y="421" fill="#fb7185" font-size="13" font-weight="500" text-anchor="end" paint-order="stroke" stroke="#0b1224" stroke-width="5" stroke-linejoin="round">检查核准</text>
+          <text x="866" y="462" fill="#34d399" font-size="13" font-weight="500" text-anchor="start" paint-order="stroke" stroke="#0b1224" stroke-width="5" stroke-linejoin="round">切换内容版本</text>
+          <text x="722" y="454" fill="#a78bfa" font-size="13" font-weight="500" text-anchor="start" paint-order="stroke" stroke="#0b1224" stroke-width="5" stroke-linejoin="round">认证卷交割</text>
+          <text x="400" y="537" fill="#bbc8db" font-size="13" font-weight="500" text-anchor="middle" paint-order="stroke" stroke="#0b1224" stroke-width="5" stroke-linejoin="round">传送并核对已核准产物</text>
           <g>
             <text x="33" y="631" fill="#f4f7fb" font-size="13" font-weight="700" text-anchor="start">图例</text>
             <path d="M 136 627 h 30" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#frontend-arrow)"/>
             <text x="178" y="631" fill="#bbc8db" font-size="13" font-weight="400" text-anchor="start">HTTPS / HTTP 访问</text>
             <path d="M 399 627 h 30" fill="none" stroke="#34d399" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#backend-arrow)"/>
-            <text x="441" y="631" fill="#bbc8db" font-size="13" font-weight="400" text-anchor="start">内核请求 / 受保护写入</text>
+            <text x="441" y="631" fill="#bbc8db" font-size="13" font-weight="400" text-anchor="start">查询与内容交付</text>
             <path d="M 699 627 h 30" fill="none" stroke="#fb7185" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 5" marker-end="url(#security-arrow)"/>
-            <text x="741" y="631" fill="#bbc8db" font-size="13" font-weight="400" text-anchor="start">就绪与站主维护</text>
+            <text x="741" y="631" fill="#bbc8db" font-size="13" font-weight="400" text-anchor="start">就绪与站主核准</text>
             <path d="M 942 627 h 30" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#data-arrow)"/>
             <text x="984" y="631" fill="#bbc8db" font-size="13" font-weight="400" text-anchor="start">私有存储</text>
           </g>
@@ -248,21 +248,21 @@
       </article>
       <article class="card">
         <h2><span class="card-dot" style="background:#a78bfa" aria-hidden="true"></span>数据持久化</h2>
-        <p>私有根还保存 operations/ 操作回执与备份，以及 raw-sync/ 实例绑定与修订基线。受管任务队列和账本检查点保存在冷备之外。</p>
+        <p>服务器分别挂载只读内容与素材、可写认证卷和独立控制目录。站主单独保管最新控制记录、累计删除清单与冷备。</p>
       </article>
       <article class="card">
-        <h2><span class="card-dot" style="background:#fb923c" aria-hidden="true"></span>两条维护入口</h2>
-        <p>普通本机用 raw CLI 校验原稿、经临时容器写入并读回。受管实例由宿主维护进程串行写入。删除候选由独立 GitHub 工作流验证后才能发布到权威账本。</p>
+        <h2><span class="card-dot" style="background:#fb923c" aria-hidden="true"></span>本机编写与发布</h2>
+        <p>用 npm start 从当前原稿打开本机阅读服务。正式更新在本机依据上版核实身份、历史与删除清单，再交付核准包。</p>
       </article>
     </div>
 
     <footer class="footer">
       <nav aria-label="图中依据">
         <a href="../../specs/product-contract.md">产品契约</a>
-        <a href="../../deploy/compose.yaml">Compose 配置</a>
-        <a href="../agent-environment/commands.md#站主卡片维护与冷备门禁">受管部署与门禁</a>
+        <a href="../../deploy/compose.content.yaml">Compose 配置</a>
+        <a href="../agent-environment/content-release.md">受管部署与门禁</a>
       </nav>
-      <p>源码基线 24bd0db · 2026-11-25</p>
+      <p>Node.js 24 · SQLite 单容器架构</p>
     </footer>
   </main>
   <script>

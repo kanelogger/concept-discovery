@@ -2,7 +2,6 @@
 discipline: 法学与政治学
 id: incentive-structure-agency-problem
 name: 激励结构与代理问题
-siyuan_id: 20261123000147-040be60
 description: 当代理人的利益与委托人不一致时，激励错位会驱使聪明人做出损害他人利益的事。芒格认为理解激励结构是理解人类行为的第一把钥匙。
 aliases:
   - Incentive Structure & Agency Problem

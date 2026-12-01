@@ -2,7 +2,6 @@
 discipline: 生物学与进化论
 id: biological-redundancy
 name: 生物冗余设计
-siyuan_id: 20261123000132-8bc8916
 description: 生物冗余设计是三十亿年进化对不确定性的终极回应——你有两个肾不是浪费而是生存智慧，安全边际的本质就是为未知风险留出余量。
 aliases:
   - Biological Redundancy

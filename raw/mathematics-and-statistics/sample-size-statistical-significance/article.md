@@ -2,7 +2,6 @@
 discipline: 数学与统计学
 id: sample-size-statistical-significance
 name: 样本量与统计显著性
-siyuan_id: 20261123000120-c0e8a1c
 description: 样本量是区分信号与噪声的分辨率，人类天生倾向于从小样本中过度推断规律，理解统计显著性能避免将运气误认为能力。
 aliases:
   - Sample Size & Statistical Significance

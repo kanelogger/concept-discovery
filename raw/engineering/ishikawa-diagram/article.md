@@ -2,7 +2,6 @@
 discipline: 工程学
 id: ishikawa-diagram
 name: 石川图
-siyuan_id: 20261106215956-c7face3
 description: 围绕明确的问题，分组梳理可能的影响因素和原因，为后续调查根因提供结构。
 aliases:
   - Ishikawa diagram

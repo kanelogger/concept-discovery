@@ -2,7 +2,6 @@
 discipline: 生物学与进化论
 id: immune-system-antifragility
 name: 免疫系统与抗脆弱性
-siyuan_id: 20261123000131-5deb252
 description: 免疫系统是抗脆弱性的生物学原型——有些系统不只能承受伤害，而是需要伤害才能变强，疫苗的原理正是通过可控的小伤害换取对大威胁的免疫。
 aliases:
   - Immune System & Antifragility

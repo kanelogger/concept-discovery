@@ -2,7 +2,6 @@
 discipline: 投资学与金融学
 id: mr-market
 name: 市场先生
-siyuan_id: 20261123000144-5999df5
 description: 格雷厄姆将市场比喻为一个情绪不稳定的合伙人：每天给你报价，但报价反映的是他的情绪而非企业的价值。投资者应利用市场先生，而非被他左右。
 aliases:
   - Mr. Market
