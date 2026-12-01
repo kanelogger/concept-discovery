@@ -60,7 +60,7 @@ test('标签按线上语义拆分，已绑定卡片的学科需要明确核对�
   ]) assert.throws(()=>exportDatabaseCard({path,original,rawId:'sample',document:change}),{code:'content_conflict'});
 });
 function card(id, title, markdown, extra = {}) {
-  return { id, title, markdown, revision: hash(id + markdown), tags: ['学科：数学'], blocks: [], readings: [], ...extra };
+  return { id, title, markdown, revision: hash(id + markdown), tags: ['学科：数学与统计学'], blocks: [], readings: [], ...extra };
 }
 async function fixture(t) {
   const root = await mkdtemp(join(tmpdir(), 'raw-export-'));
@@ -82,7 +82,7 @@ async function fixture(t) {
     }),
   ];
   const catalog = { cards: [{ id: first, key: 'first' }], sources: [{ key: 'first', sourceId: snapshot, hash: source.hash }],
-    models: [{ id: 'first', discipline: '历史', number: 1 }], disciplines: [{ title: '历史', description: '阅读目录。' }] };
+    models: [{ id: 'first', discipline: '历史学与哲学', number: 1 }], disciplines: [{ title: '历史学与哲学', description: '阅读目录。' }] };
   const inventory = { identity: 'test-library', cards, sources: [source], relations: [{ id: 'edge' }],
     assets: [{ path: 'assets/shared.png', sha256: hash(sharedImage) }, { path: 'assets/loose.png', sha256: hash(archivedImage) }] };
   return { inventory, assetsDir, outputDir, catalog };
@@ -96,7 +96,8 @@ test('export preserves original sources and reading identity, deduplicates asset
   const tree = loadRawTree(options.outputDir);
   const bindings = JSON.parse(await readFile(join(options.outputDir, '.sync.json')));
   const a = tree.byId.get('first'), b = tree.byId.get('second');
-  assert.deepEqual(a.metadata.also_in, ['历史']);
+  assert.equal(a.discipline,'数学与统计学');
+  assert.deepEqual(a.metadata.also_in, ['历史学与哲学']);
   assert.ok(a.markdown.includes('../second/article.md#' + block));
   assert.ok(a.readings[0].markdown.includes('../../second/article.md'));
   assert.equal(a.sources.length, 1);
@@ -105,9 +106,9 @@ test('export preserves original sources and reading identity, deduplicates asset
   assert.equal(tree.sourceFiles.size, 1);
   assert.equal(tree.assets.size, 2);
   assert.equal(tree.cards.length, 2);
-  assert.equal(bindings.assets['数学/first/assets/shared.png'].remotePath, 'assets/shared.png');
-  assert.deepEqual(tree.files.get('数学/first/assets/shared.png'), sharedImage);
-  assert.deepEqual(tree.files.get('未归档/library-attachments/assets/loose.png'), archivedImage);
+  assert.equal(bindings.assets['mathematics-and-statistics/first/assets/shared.png'].remotePath, 'assets/shared.png');
+  assert.deepEqual(tree.files.get('mathematics-and-statistics/first/assets/shared.png'), sharedImage);
+  assert.deepEqual(tree.files.get('unfiled/library-attachments/assets/loose.png'), archivedImage);
   assert.ok(b.markdown.includes('../first/assets/shared.png'));
   assert.equal(bindings.readings[a.readings[0].path].remoteId, child);
   assert.equal(bindings.readings[a.readings[0].path].parent, first);
@@ -115,8 +116,35 @@ test('export preserves original sources and reading identity, deduplicates asset
   assert.equal(bindings.cards.first.rawHash, a.hash);
   assert.equal(bindings.cards.first.legacyId, 'first');
   assert.deepEqual(bindings.relations, [{ id: 'edge' }]);
-  assert.match(await readFile(join(options.outputDir, '历史/README.md'), 'utf8'), /数学\/first\/article\.md/);
+  assert.match(await readFile(join(options.outputDir, 'history-and-philosophy/README.md'), 'utf8'), /mathematics-and-statistics\/first\/article\.md/);
   await assert.rejects(exportInventory(options), { code: 'EEXIST' });
+});
+
+test('export and incremental save keep an unregistered Chinese discipline behind an ASCII directory', async t => {
+  const options = await fixture(t);
+  const label = '认知科学';
+  const card = options.inventory.cards[0];
+  card.tags = ['学科：' + label];
+  await exportInventory(options);
+  const tree = loadRawTree(options.outputDir);
+  const exported = tree.byId.get('first');
+  assert.match(exported.path, /^discipline-[a-f0-9]{16}\/first\/article\.md$/);
+  assert.equal(exported.discipline, label);
+  assert.equal(exported.metadata.discipline, label);
+  assert.match(exported.markdown, /\.\.\/\.\.\/mathematics-and-statistics\/second\/article\.md/);
+  const document = { id: first, title: card.title, markdown: '## 核心理解\n\n新正文。\n\n## 标签\n\n- 学科：' + label };
+  const newCard = exportDatabaseCard({ path:exported.path, rawId:'first', document }).toString('utf8');
+  assert.match(newCard, /discipline: 认知科学/);
+  assert.throws(() => exportDatabaseCard({ path:'psychology/first/article.md', rawId:'first', document }), /学科与已绑定原稿目录不符/);
+});
+
+test('only explicit metadata changes the display label of a legacy English directory', () => {
+  const path='psychology/sample/article.md';
+  const original=Buffer.from('---\nname: 样例\n---\n\n## 核心理解\n\n旧正文。');
+  const document={id:first,title:'样例',disciplines:['psychology'],markdown:'## 核心理解\n\n新正文。'};
+  assert.doesNotMatch(exportDatabaseCard({path,original,rawId:'sample',document}).toString(),/discipline:/);
+  const created=exportDatabaseCard({path,rawId:'sample',document:{...document,disciplines:['心理学']}}).toString();
+  assert.match(created,/discipline: 心理学/);
 });
 
 test('missing links, wrong block owners and changed frozen files never publish a partial tree', async t => {

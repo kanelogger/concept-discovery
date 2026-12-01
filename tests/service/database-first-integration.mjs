@@ -114,7 +114,7 @@ try {
   const created=await write({action:'create',title:'合成数据库首版',markdown:'## 核心理解\n\n未到四小时不会发布。'});
   const {documentId}=created.result.progress;
   const {rawId}=created.preview;
-  const path='raw/未分类/'+rawId+'/article.md';
+  const path='raw/uncategorized/'+rawId+'/article.md';
   assert.equal(git.snapshot(),originalHead);
   assert.equal((await instance.call('get-document',{id:documentId})).title,'合成数据库首版');
   const draft=await worker.draft(owner,documentId);

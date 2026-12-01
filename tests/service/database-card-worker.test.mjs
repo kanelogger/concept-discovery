@@ -153,7 +153,7 @@ test('四小时批次将数据库内容快进到真实 Git，原稿外部改动�
     return {preview,task:await f.worker.confirm('owner',preview.id)};
   };
   const a=await write({action:'create',title:'数据库第一张合成卡',markdown:body});
-  const path='raw/未分类/'+a.preview.rawId+'/article.md';
+  const path='raw/uncategorized/'+a.preview.rawId+'/article.md';
   assert.equal(await runCardExportBatch(exportOptions),null);
   assert.throws(()=>gitExec(origin,'show','main:'+path));
   f.advance();
@@ -171,7 +171,7 @@ test('四小时批次将数据库内容快进到真实 Git，原稿外部改动�
   f.advance();
   assert.equal((await runCardExportBatch(exportOptions)).state,'complete');
   assert.match(gitExec(origin,'show','main:'+path),/Git 作者的版本/);
-  assert.match(gitExec(origin,'show','main:raw/未分类/'+b.preview.rawId+'/article.md'),/同期无冲突的合成卡/);
+  assert.match(gitExec(origin,'show','main:raw/uncategorized/'+b.preview.rawId+'/article.md'),/同期无冲突的合成卡/);
   assert.equal(f.cards.get(a.task.progress.documentId).title,'数据库的第二版');
   assert.deepEqual(f.worker.syncStatus().issues,[{rawId:a.preview.rawId,code:'git_content_conflict',retryable:true}]);
   f.queue.requeueReviewed(library,a.preview.rawId);
@@ -213,7 +213,7 @@ test('已发布批次有一张原稿再被编辑时保留该改动并结算其�
   const create=async title=>{
     const preview=await f.worker.preview(owner,{action:'create',title,markdown:body});
     const task=await f.worker.confirm(owner,preview.id);
-    return {id:task.id,rawId:preview.rawId,path:'raw/未分类/'+preview.rawId+'/article.md'};
+    return {id:task.id,rawId:preview.rawId,path:'raw/uncategorized/'+preview.rawId+'/article.md'};
   };
   const conflicted=await create('合成原稿待并发改写');
   const unaffected=await create('合成原稿保持已发布');
@@ -244,7 +244,7 @@ test('候选对原稿没有差异也核对主分支的独立修改',async t=>{
   const options=createDatabaseCardExport({queue:f.queue,git,library,stateDir:f.root,rpc:f.rpc});
   const created=await f.worker.preview(owner,{action:'create',title:'字节不变的合成卡',markdown:body});
   const card=await f.worker.confirm(owner,created.id);
-  const path='raw/未分类/'+created.rawId+'/article.md';
+  const path='raw/uncategorized/'+created.rawId+'/article.md';
   f.advance();
   assert.equal((await runCardExportBatch(options)).state,'complete');
   const draft=await f.worker.draft(owner,card.progress.documentId);
@@ -319,7 +319,7 @@ test('逐卡删除记录只能授权批次里的精确候选',async t=>{
       const preview=await workflow.worker.preview(owner,{action:'create',title:'同批正常原稿',markdown:body});
       const task=await workflow.worker.confirm(owner,preview.id);
       ordinary={rawId:preview.rawId,...task.progress};
-      ordinaryPath='raw/未分类/'+preview.rawId+'/article.md';
+      ordinaryPath='raw/uncategorized/'+preview.rawId+'/article.md';
     }
     f.advance();
     assert.equal((await workflow.runScheduledExport()).state,'complete');
@@ -343,7 +343,7 @@ test('逐卡删除记录只能授权批次里的精确候选',async t=>{
     assert.equal(evidence.initial.state,'active');
     assert.equal(evidence.initial.archiveOp,null);
     assert.equal(evidence.initial.revision,card.progress.revision);
-    assert.deepEqual(evidence.files.map(({path,after})=>[path,after]),[['raw/未分类/'+created.rawId+'/article.md',null]]);
+    assert.deepEqual(evidence.files.map(({path,after})=>[path,after]),[['raw/uncategorized/'+created.rawId+'/article.md',null]]);
     assert.match(evidence.files[0].before.sha256,/^[a-f0-9]{64}$/);
     if (ordinary) {
       assert.equal(f.queue.published(library,ordinary.rawId).revision,ordinary.revision);
@@ -398,8 +398,8 @@ test('同一个批次执行器可提前验收指定新合成卡，常规批次�
   const emitted=await runCardExportBatch(options,{acceptanceRawIds:[selected.draft.rawId]});
   assert.equal(emitted.state,'complete');
   assert.deepEqual(emitted.scope,[selected.draft.rawId]);
-  assert.match(exec(origin,'show','main:raw/未分类/'+selected.draft.rawId+'/article.md'),/指定验收合成卡/);
-  assert.throws(()=>exec(origin,'show','main:raw/未分类/'+other.draft.rawId+'/article.md'));
+  assert.match(exec(origin,'show','main:raw/uncategorized/'+selected.draft.rawId+'/article.md'),/指定验收合成卡/);
+  assert.throws(()=>exec(origin,'show','main:raw/uncategorized/'+other.draft.rawId+'/article.md'));
   assert.equal(f.queue.get(other.result.id).state,'pending');
   assert.equal(f.queue.summary(library).nextBatchAt,before);
 });
@@ -525,7 +525,7 @@ test('删除候选推送后目录有并发修改，可重新预览并保留其�
 
   const requested=await workflow.worker.preview(owner,{action:'purge',id:create.rawId});
   await workflow.worker.confirm(owner,requested.id);
-  const source='raw/未分类/'+create.rawId+'/article.md';
+  const source='raw/uncategorized/'+create.rawId+'/article.md';
   const original=exec(origin,'show','main:'+source);
   f.advance();
   simulateConflict=true;
@@ -545,7 +545,7 @@ test('删除候选推送后目录有并发修改，可重新预览并保留其�
   assert.equal((await workflow.worker.confirm(owner,reviewedAgain.id)).state,'complete');
   const reintroduceOriginal=()=>{
     exec(writer,'pull','--ff-only','origin','main');
-    mkdirSync(join(writer,'raw/未分类',create.rawId),{recursive:true});
+    mkdirSync(join(writer,'raw/uncategorized',create.rawId),{recursive:true});
     writeFileSync(join(writer,source),original+'\n');
     exec(writer,'add','--',source);
     exec(writer,'commit','-m','合成反例，权威决定提交后原稿重新出现');
@@ -633,7 +633,7 @@ test('已发布后只撤销指定待删卡，保留目录并发修改及同批�
   };
   const target=await write({action:'create',title:'待撤销合成卡',markdown:body});
   const documentId=target.result.progress.documentId;
-  const path='raw/未分类/'+target.preview.rawId+'/article.md';
+  const path='raw/uncategorized/'+target.preview.rawId+'/article.md';
   f.advance();
   assert.equal((await workflow.runScheduledExport()).state,'complete');
   exec(writer,'pull','--ff-only','origin','main');
@@ -776,8 +776,8 @@ test('同一窗口新增后待删不会发布正文，旧冷备重放后仍等�
   assert.equal(interrupted.candidate,originalMain);
   assert.equal(removed,false);
   assert.equal(ledger.snapshot().decisions.size,1);
-  const path='raw/未分类/'+created.rawId+'/article.md';
-  mkdirSync(join(writer,'raw/未分类',created.rawId),{recursive:true});
+  const path='raw/uncategorized/'+created.rawId+'/article.md';
+  mkdirSync(join(writer,'raw/uncategorized',created.rawId),{recursive:true});
   writeFileSync(join(writer,path),'---\nname: 外部推送的合成正文\n---\n\n'+body+'\n');
   gitExec(writer,'add','--',path);
   gitExec(writer,'commit','-m','合成恢复期间重新引入原稿');
@@ -995,7 +995,7 @@ test('站主在 main 手删原稿，未发布卡不生成命令，单卡核对�
   const first=await create('手删的合成原稿');
   f.advance();
   assert.equal((await workflow.runScheduledExport()).state,'complete');
-  const path='raw/未分类/'+first.rawId+'/article.md';
+  const path='raw/uncategorized/'+first.rawId+'/article.md';
   const originalText=exec(origin,'show','main:'+path)+'\n';
   const share=shares.create(first.documentId,0,{body:'合成分享'});
   exec(writer,'pull','--ff-only','origin','main');
@@ -1171,7 +1171,7 @@ test('限定批次签决后中断，常驻重启在四小时到期前仅继续�
   run.close();
 
   run=start();
-  exec(writer,'restore','--source=HEAD^','--staged','--worktree','--','raw/未分类/'+a.rawId+'/article.md');
+  exec(writer,'restore','--source=HEAD^','--staged','--worktree','--','raw/uncategorized/'+a.rawId+'/article.md');
   exec(writer,'commit','-m','停机期间重新出现原稿');
   exec(writer,'push','origin','main');
   await run.workflow.pollManualOriginals({force:true});

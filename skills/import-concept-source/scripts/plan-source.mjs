@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { parse } from 'yaml';
 import { loadRawTree } from '../../../lib/raw-format.mjs';
+import { rawDisciplineDirectory } from '../../../lib/raw-disciplines.mjs';
 import { canonical, hash } from '../../../lib/siyuan.mjs';
 import {
   sourceSnapshotByteLimit, sourceSnapshotId, validateSourceSnapshot,
@@ -98,7 +99,7 @@ function plan(variables) {
   const owned = oldPath.startsWith(folder + '/assets/');
   const previous = { path: oldPath, relativePath: posix.relative(folder, oldPath), id: old.id };
   if (owned && !shared) {
-    const historyFolder = posix.join('未归档', 'source-' + old.id.slice(4));
+    const historyFolder = posix.join(rawDisciplineDirectory('未归档'), 'source-' + old.id.slice(4));
     const article = posix.join(historyFolder, 'article.md');
     const relativePath = posix.join('assets', posix.basename(oldPath));
     const path = posix.join(historyFolder, relativePath);

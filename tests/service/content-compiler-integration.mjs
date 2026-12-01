@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname,join } from 'node:path';
 import { openContentStore } from '../../lib/content-store.mjs';
 import { documentMarkdown } from '../../lib/documents.mjs';
 import { buildContent } from '../../scripts/build-content.mjs';
@@ -35,10 +35,12 @@ async function verify(instance) {
   const readingPath = Object.keys(bindings.readings)[0];
   assert.equal(bindings.readings[readingPath].remoteId, legacy.readingId);
 
-  const dir = join(rawRoot, '验证', 'evidence');
+  const disciplineFolder=dirname(dirname(bindings.cards['verified-model'].path));
+  assert.match(disciplineFolder,/^discipline-[a-f0-9]{16}$/);
+  const dir = join(rawRoot, disciplineFolder, 'evidence');
   mkdirSync(dir);
   const file = join(dir, 'article.md');
-  const rawArticle = '---\nname: 合成核查\n---\n\n## 核心理解\n\n' + body +
+  const rawArticle = '---\nname: 合成核查\ndiscipline: 验证\n---\n\n## 核心理解\n\n' + body +
     '\n\n可以参考[[verified-model|旧模型]]。\n\n## 自测\n\n' + question + '\n';
   writeFileSync(file, rawArticle);
   const sync = await instance.raw(rawRoot, 'sync');

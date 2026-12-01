@@ -4,7 +4,7 @@ Status: ready-for-human
 
 ## 目标与范围
 
-将已保存的 Munger Models 网页（`7e37bcd:docs/assets/inversion.md`）补到[逆向思考卡片](../raw/元认知与思维方法论/inversion/article.md)的原稿目录。
+将已保存的 Munger Models 网页（`7e37bcd:docs/assets/inversion.md`）补到[逆向思考卡片](../raw/metacognition-and-thinking-methods/inversion/article.md)的原稿目录。
 
 ## 决策
 

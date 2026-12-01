@@ -1,6 +1,7 @@
 import { fail, id as newDocumentId } from '../lib/siyuan.mjs';
 import { markdownChunks } from '../lib/documents.mjs';
 import { documentTags } from '../lib/card-list.mjs';
+import { rawDisciplineDirectory } from '../lib/raw-disciplines.mjs';
 import { applyDatabaseCardWrite } from './card-database-write.mjs';
 import { listBoundRawCards } from './raw-sync.mjs';
 import { normalizeRawCard } from './raw-export.mjs';
@@ -76,7 +77,7 @@ export function createDatabaseCardWorker({ tasks,queue,stateDir,library,rpc,shar
       if (!discipline || discipline.startsWith('.') || /[\\/\x00-\x1f]/.test(discipline))
         fail('invalid_input','新增卡片的学科不能作为原稿目录。');
       const initial=sections.length ? markdown : `${markdown.trimEnd()}\n\n## 标签\n\n- 学科：${discipline}\n`;
-      plan={library,action,rawId,documentId,path:`${discipline}/${rawId}/article.md`,title,markdown:initial};
+      plan={library,action,rawId,documentId,path:`${rawDisciplineDirectory(discipline)}/${rawId}/article.md`,title,markdown:initial};
     } else {
       const boundByRawId=['restore','purge','mark-archive'].includes(action);
       const binding=boundByRawId ? bindings().get(id) : byDocument(id);

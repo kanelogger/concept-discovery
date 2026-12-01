@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "task_id": "0079-consolidate-munger-model-cards",
-  "task_file": "tasks/0079-consolidate-munger-model-cards.md",
+  "task_id": "0080-english-raw-directories",
+  "task_file": "tasks/0080-english-raw-directories.md",
   "phase": "complete",
   "updated_at": "2026-12-01",
-  "summary": "211 张知识卡已整合为单文件，默认本机库已升级。核对 257 张卡、1,950 对关系及 222 份本机资料退役，离线包和冷备恢复均已验证。"
+  "summary": "15 个原稿目录已英文化，修正 1,955 处编码链接。绑定更新零原生写入，1,950 对图谱关系与迁移前一致。"
 }

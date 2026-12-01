@@ -73,6 +73,19 @@ test('replacing a shared source keeps the old file for other cards', t => {
   assert.deepEqual(JSON.parse(retried.stdout).source, { ...plan.source, reuse:true });
 });
 
+test('replacing an independent source archives it under an ASCII directory', t => {
+  const { run, write } = fixture(t);
+  const { markdown, ...metadata } = sourceSnapshot('one', {title:'原文',markdown:'# 原文\n\n旧正文。\n'});
+  write('psychology/one/article.md',card('assets/source.md'));
+  write('psychology/one/assets/source.md',markdown);
+  write('psychology/one/assets/source.json',JSON.stringify(metadata));
+  const result=run(capture('2026-11-02T00:00:00Z','# 原文\n\n网页正文。'),'--replaces',metadata.id);
+  assert.equal(result.status,0,result.stderr);
+  const archive=JSON.parse(result.stdout).previous.archive;
+  const folder='unfiled/source-'+metadata.id.slice(4);
+  assert.deepEqual(archive,{article:folder+'/article.md',path:folder+'/assets/source.md',relativePath:'assets/source.md'});
+});
+
 test('a complete snapshot pair can be reused when the card update was interrupted', t => {
   const { run, write } = fixture(t);
   write('元认知/one/article.md', card(''));

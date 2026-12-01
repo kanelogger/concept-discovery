@@ -4,6 +4,7 @@ name: "" # 必填。引号内写这张卡的中文名称。
 # description: 用一句话概括这张卡讨论的问题。
 # aliases: [可证伪原则]
 # tags: [科学方法]
+discipline: "" # 学科显示名，例如「心理学」
 # also_in: [逻辑学]
 # sources:
 #   - assets/original.md

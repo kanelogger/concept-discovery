@@ -4,7 +4,7 @@ Status: ready-for-human
 
 ## 范围与决定
 
-按 [import-concept-source](../skills/import-concept-source/SKILL.md) 将 [Munger Models 网页](https://mungermodels.com/models/checklist-method)正式收录到[检查清单方法卡片](../raw/元认知与思维方法论/checklist-method/article.md)。网页版补齐出处、导语和 17 个链接。正文及六条问答与旧稿一致，沿用网页版作为唯一的当前原文（`7e37bcd:raw/元认知与思维方法论/checklist-method/assets/source-0071abbfd4e1879b1428f02569903529.md`）。
+按 [import-concept-source](../skills/import-concept-source/SKILL.md) 将 [Munger Models 网页](https://mungermodels.com/models/checklist-method)正式收录到[检查清单方法卡片](../raw/metacognition-and-thinking-methods/checklist-method/article.md)。网页版补齐出处、导语和 17 个链接。正文及六条问答与旧稿一致，沿用网页版作为唯一的当前原文（`7e37bcd:raw/元认知与思维方法论/checklist-method/assets/source-0071abbfd4e1879b1428f02569903529.md`）。
 
 新快照沿用旧来源标识，版本为 2。旧稿及旁注原样迁入历史资料目录（`7e37bcd:raw/未归档/source-afd925ec335e5f72436c329d3784d66d/article.md`），保留旧快照 ID 和初始导出记录。
 

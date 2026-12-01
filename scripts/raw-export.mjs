@@ -11,6 +11,7 @@ import { exportRawMarkdown, loadRawTree, writeRawCardBody } from '../lib/raw-for
 import { rawLegacyMeta } from '../lib/raw-write.mjs';
 import { sealRawBindings, verifiedUpdated } from './raw-sync.mjs';
 import { documentTags } from '../lib/card-list.mjs';
+import { rawDisciplineDirectory } from '../lib/raw-disciplines.mjs';
 
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const documentId = /^\d{14}-[a-z0-9]{7}$/;
@@ -139,7 +140,7 @@ function cardIndex(inventory, catalog) {
     const disciplines = unique([...doc.tags.flatMap(t => /^学科\s*[:：]\s*(.+)$/.exec(t)?.slice(1) ?? []),
       ...rows.map(row => row.discipline)]).map(safeDiscipline);
     const discipline = disciplines[0] ?? '未分类';
-    const path = posix.join(discipline, key, 'article.md');
+    const path = posix.join(rawDisciplineDirectory(discipline), key, 'article.md');
     return { doc, key, rows, disciplines, discipline, path, folder: posix.dirname(path), sources: new Set(), readings: [] };
   });
   return cards.sort((a, b) => byText(a.path, b.path));
@@ -213,7 +214,7 @@ async function writeSources({ inventory, catalog, cards, root, bindings, origin 
     const ownersForSource = owners.get(source.id) ?? [];
     // IDs distinguish separate immutable imports even when their text is identical.
     const key = 'source-' + source.id.slice(4);
-    const folder = ownersForSource[0]?.folder ?? posix.join('未归档', key);
+    const folder = ownersForSource[0]?.folder ?? posix.join(rawDisciplineDirectory('未归档'), key);
     const file = posix.join(folder, 'assets', key + '.md');
     demand(!paths.has(source.id), '重复原文快照 ' + source.id);
     paths.set(source.id, file);
@@ -245,7 +246,7 @@ function assetRegistry(assets) {
 }
 
 async function copyAssets({ assets, assetsDir, bindings, root, unfiled }) {
-  const folder = '未归档/library-attachments', unattached = [];
+  const folder = posix.join(rawDisciplineDirectory('未归档'), 'library-attachments'), unattached = [];
   const base = await realpath(assetsDir);
   for (const [remotePath, record] of assets) {
     if (!record.file) {
@@ -284,12 +285,13 @@ async function writeGuides(root, cards, catalog, unfiled) {
     const entries = directories.get(discipline).sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || byText(a.path, b.path));
     const intro = topics.get(discipline);
     const lines = ['# ' + discipline, ...(intro ? ['', intro] : []), '', discipline === '未归档' ? '## 材料' : '## 阅读顺序', ''];
-    for (const [i, entry] of entries.entries()) lines.push((i + 1) + '. ' + link(entry.title, posix.relative(discipline, entry.path)));
-    await writeRelative(root, posix.join(discipline, 'README.md'), lines.join('\n') + '\n');
-    table.push('| ' + link(discipline, discipline + '/README.md') + ' | ' + entries.length + ' |');
+    const folder = rawDisciplineDirectory(discipline);
+    for (const [i, entry] of entries.entries()) lines.push((i + 1) + '. ' + link(entry.title, posix.relative(folder, entry.path)));
+    await writeRelative(root, posix.join(folder, 'README.md'), lines.join('\n') + '\n');
+    table.push('| ' + link(discipline, folder + '/README.md') + ' | ' + entries.length + ' |');
   }
   const intro = '# 本地知识卡 Wiki\n\n从学科导读进入知识卡。兼属多个学科的卡可以从各学科导读打开。卡片目录中的 `assets/` 保存附件、原文和补充阅读。\n\n';
-  const how = '\n\n## 编写原稿\n\n在学科目录下按英文标识建目录，编辑其中的 `article.md`。在 YAML 填写名称，在「核心理解」中写正文，本卡材料放在 `assets/`。\n';
+  const how = '\n\n## 编写原稿\n\n在学科目录下按英文标识建目录，编辑其中的 `article.md`。在 YAML 填写 `name` 和学科显示名 `discipline`，在「核心理解」中写正文。本卡材料放在 `assets/`。\n';
   await writeRelative(root, 'README.md', intro + table.join('\n') + how);
 }
 
@@ -350,6 +352,7 @@ export async function exportInventory({ inventory, catalog = { cards: [], source
         description: card.rows.find(row => typeof row.description === 'string' && /\p{Script=Han}/u.test(row.description))?.description,
       });
       const meta = { id: key, name: doc.title, siyuan_id: doc.id, ...fields };
+      if (posix.dirname(folder) !== card.discipline) meta.discipline = card.discipline;
       if (card.disciplines.length > 1) meta.also_in = card.disciplines.slice(1);
       for (const reading of card.readings) {
         await writeRelative(root, reading.path, convert(reading.doc, reading.path, card));

@@ -5,84 +5,84 @@
     "accounting-as-language-its-limits": {
       "remoteId": "20261123000145-ad283b0",
       "revision": "5ccf4e674af16946a7df888532fe6b9745753678ccc177d1a60e6f30b35b63e2",
-      "path": "会计学/accounting-as-language-its-limits/article.md",
+      "path": "accounting/accounting-as-language-its-limits/article.md",
       "rawHash": "16a5a5ee9571bbdec1ee8484682b4cc128ef74ebac500d70907502de688287fa",
       "portableHash": "07a4e13d487e5f41e581c460d0168b829e4d351efef8cf2655a6d587a17fc5f9"
     },
     "audit-independent-verification": {
       "remoteId": "20261123000146-bef363a",
       "revision": "e306da156f2dd6fc1e2c523e62fc7971c90ad4db7e66106eff4c8cd237323786",
-      "path": "会计学/audit-independent-verification/article.md",
+      "path": "accounting/audit-independent-verification/article.md",
       "rawHash": "2fc57ba2ad30788f20668f555ad0efa59f51d870e0bde641b2073cd7a0aec2bb",
       "portableHash": "75d3f65494abfa55dc9a7e9642d3bbf361c1e39b6efeb82de24f3bb81bc52326"
     },
     "cash-flow-vs-earnings": {
       "remoteId": "20261123000145-e26f237",
       "revision": "1ca6ebdd821d061ea314a56cd0dc60034f8a5dcd3232148e8f4da4934911c335",
-      "path": "会计学/cash-flow-vs-earnings/article.md",
+      "path": "accounting/cash-flow-vs-earnings/article.md",
       "rawHash": "4a8d885368fac0e339eccc7ffb4a58e215d7a17bf85cab731bf5a0778594fc93",
       "portableHash": "3d2cb7641dd290ea42b04687428addcd54d07172d4784f73f8c548a0e9275eae"
     },
     "deferred-revenue-revenue-recognition": {
       "remoteId": "20261123000146-10ed4ea",
       "revision": "15924d5f1fa608a6ad521a2a5eec0aaea65f88df25de2cfadba09abd804fac71",
-      "path": "会计学/deferred-revenue-revenue-recognition/article.md",
+      "path": "accounting/deferred-revenue-revenue-recognition/article.md",
       "rawHash": "4728855c7d3bfc24b5ec9246ea320b63aeb9923e5a177eab18d959ab2ee9350a",
       "portableHash": "e4daa0523006e95679e3944253c52de4eee89e9c70ccd37270caaf9d49cff04b"
     },
     "depreciation-amortization": {
       "remoteId": "20261123000146-0491775",
       "revision": "884e3530e9fdb7bd0d056e2a23e2685a28b68156a42fef7c25772e9a7252922b",
-      "path": "会计学/depreciation-amortization/article.md",
+      "path": "accounting/depreciation-amortization/article.md",
       "rawHash": "dd5b35fda11b4a659ab5391914e2e37d7871497135d2e743137f9e8ad35e937b",
       "portableHash": "476c9f48246b1b13b545e1a57939285ca598a7604cebdcee5fc045a2aa495ad1"
     },
     "double-entry-bookkeeping": {
       "remoteId": "20261123000145-79a45cd",
       "revision": "1d14dd2143d5aae75f0a75aeb79807e7ed53f1ac9a5189c6035ba159667d9a7f",
-      "path": "会计学/double-entry-bookkeeping/article.md",
+      "path": "accounting/double-entry-bookkeeping/article.md",
       "rawHash": "3bf3d3842e78b0ac6a70705270c629d363164f3377cba749ff254e32a66fe32c",
       "portableHash": "494492e534ebba1a2ec7ddfd9e1e1d7f32821cdc9afdc5456973b5b09f633244"
     },
     "goodwill-impairment": {
       "remoteId": "20261123000147-ef67112",
       "revision": "ba60f9e273ef0715b27d4ca7fbb693cef72249429ec3711775c3fd7cd44dd232",
-      "path": "会计学/goodwill-impairment/article.md",
+      "path": "accounting/goodwill-impairment/article.md",
       "rawHash": "4036a7c3a19b583116551d727f701ecf63b45a031c9147b8611c7af8370d67da",
       "portableHash": "5ae2cef592fd4b9ead7f794071c27d2a25168ac34afa46ca7e8fb5fb756c7dae"
     },
     "inventory-valuation-methods": {
       "remoteId": "20261123000147-16ae48a",
       "revision": "623d2ff4a8ba87b973c4ac9bb7a75d3ff5f89063749ab520ea7908c7393cf566",
-      "path": "会计学/inventory-valuation-methods/article.md",
+      "path": "accounting/inventory-valuation-methods/article.md",
       "rawHash": "00a92b31b3072dd5a5b7ad9399b7fc1e7305f5fec56c33bd97d1ea317f7f285c",
       "portableHash": "0764a92dbef1f4f80478c561120850577641afa29dfdcf3a361fd345834bc089"
     },
     "off-balance-sheet-contingent-liabilities": {
       "remoteId": "20261123000146-2495440",
       "revision": "5247b1691ca2c98831260aa52c624a90ef06a334ab01e5537958f1582d95cdfe",
-      "path": "会计学/off-balance-sheet-contingent-liabilities/article.md",
+      "path": "accounting/off-balance-sheet-contingent-liabilities/article.md",
       "rawHash": "605468599d9a1fe35616bb4b5175acc70b96925d024126ef396ccb661e6bdc07",
       "portableHash": "de31f08d54c7f48dbafa448b2ed0ce5e95ff2d4b579c74a5b296d3396a10bcf1"
     },
     "opportunity-cost-in-accounting": {
       "remoteId": "20261123000146-cd53ebd",
       "revision": "9f1beaf121b5123b1bf626a041085537786bc41c917b0e6e97ca565bf23edc62",
-      "path": "会计学/opportunity-cost-in-accounting/article.md",
+      "path": "accounting/opportunity-cost-in-accounting/article.md",
       "rawHash": "9263a29c880fa22f242c4b75cb8e5047e803220aa43e160d178b1fef190f5a23",
       "portableHash": "865603ee42d1bddca32d035ee3b736ce45ce212ac3c847ab4149cd6a73253b69"
     },
     "sunk-cost-vs-marginal-cost": {
       "remoteId": "20261123000146-0e663bd",
       "revision": "e60b6ecd367a6702424d57c02da23650cbc71e6f19f88655dc546f3c2b079394",
-      "path": "会计学/sunk-cost-vs-marginal-cost/article.md",
+      "path": "accounting/sunk-cost-vs-marginal-cost/article.md",
       "rawHash": "aa9555c50b332269fda370e7c7e10525a8d30c59e30de08100545182101cadd5",
       "portableHash": "34daac75d28bbb3393fe35f0fdcfe110d21c6d4c1fc54e50f55d47cf59ff76a6"
     },
     "abstraction-laddering": {
       "remoteId": "20261106215937-18917b0",
       "revision": "75129a72f6f81ffd69560bad9c65ae868789208b8f3066cebabee29c7ff0523b",
-      "path": "元认知与思维方法论/abstraction-laddering/article.md",
+      "path": "metacognition-and-thinking-methods/abstraction-laddering/article.md",
       "legacyId": "abstraction-laddering",
       "legacyMeta": {
         "id": "abstraction-laddering",
@@ -95,27 +95,27 @@
         "created_at": "2026-09-29T03:14:41.509Z",
         "updated_at": "2026-09-29T03:36:01.161Z"
       },
-      "rawHash": "2d3e72f3769a1c9a63a6be3060cdf1f14c080522782ecf49f1e7a27583e69371",
-      "portableHash": "5ef1ac5c275010639216a31394fd794c4f72df5ee42683a55e87da9591140c68"
+      "rawHash": "cedcc564ef6b7876ef24cb96b17e061e141d42200787415126985bb5db9f34cd",
+      "portableHash": "ee6b4455f2257a57a28c640789da3a85943b0d0b91be44dc01724e25114a879b"
     },
     "avoiding-ideology": {
       "remoteId": "20261123000045-6e5de42",
       "revision": "da1c43480224c32bdbea7a82e1d27ab1ade164c51c1fd22e36015606f1e13e1d",
-      "path": "元认知与思维方法论/avoiding-ideology/article.md",
+      "path": "metacognition-and-thinking-methods/avoiding-ideology/article.md",
       "rawHash": "c6bdcd638f3327d0382190e29e54c17a05b34ce27847c2b2fc6785f9c02ed0d3",
       "portableHash": "8efa05732bdd27757cb7c6beb0d976ed09521cc0b40576dd7b138f58f475e24a"
     },
     "avoiding-stupidity-over-seeking-brilliance": {
       "remoteId": "20261123000106-2b6a0ea",
       "revision": "3ea4fa747b34a570140f4187b4e9e9615fa303b013dc8464022ab57e541530ac",
-      "path": "元认知与思维方法论/avoiding-stupidity-over-seeking-brilliance/article.md",
+      "path": "metacognition-and-thinking-methods/avoiding-stupidity-over-seeking-brilliance/article.md",
       "rawHash": "58acb80dcadca517d249d0e73e5dbb93b4774af5058701719aaa20f135606f1c",
       "portableHash": "ccc5408c79631ff5feaf696ac2d6587fc270c0991e4527c06ddb2151d97dcdbd"
     },
     "cartesian-thinking": {
       "remoteId": "20261106215940-dc70ae3",
       "revision": "3d6c511df24089eb2723aa97b254ed30e52f9ae20a3d0e3d909ce814371a5b5b",
-      "path": "元认知与思维方法论/cartesian-thinking/article.md",
+      "path": "metacognition-and-thinking-methods/cartesian-thinking/article.md",
       "legacyId": "cartesian-thinking",
       "legacyMeta": {
         "id": "cartesian-thinking",
@@ -140,21 +140,21 @@
     "checklist-method": {
       "remoteId": "20261123000045-a463299",
       "revision": "a2b46fb2398f44abc1b65ba18b5765fdd0b5c4f87b82aa81a1843b03b182c4f8",
-      "path": "元认知与思维方法论/checklist-method/article.md",
+      "path": "metacognition-and-thinking-methods/checklist-method/article.md",
       "rawHash": "058faa11054ff5b66d3cff1cb897fb1aaa2e276fa7805b9719c6971e51dde87b",
       "portableHash": "a261da12fab31fdb3b1cde18742e65742a45882d7a19f8e9d0548c477d20e016"
     },
     "circle-of-competence-metacognitive-level": {
       "remoteId": "20261123000108-bd47498",
       "revision": "72c6e1b930ffd11ba75e9746b0b406c59b0673f158f9b651815c4e5bb8384b3a",
-      "path": "元认知与思维方法论/circle-of-competence-metacognitive-level/article.md",
+      "path": "metacognition-and-thinking-methods/circle-of-competence-metacognitive-level/article.md",
       "rawHash": "6a3827478dc33bcead536043df9fcfd2a8b77f6692547cf48332900b8523d527",
       "portableHash": "57584fae54ef1b423aceeb85218288f4329a42e72832c85d1e6a16d8527be9da"
     },
     "concept-map": {
       "remoteId": "20261106215941-0b46bf9",
       "revision": "3580c4214d867cf35c1f2df528ff4b9468a593b62f4adbbe78604a70ba57386d",
-      "path": "元认知与思维方法论/concept-map/article.md",
+      "path": "metacognition-and-thinking-methods/concept-map/article.md",
       "legacyId": "concept-map",
       "legacyMeta": {
         "id": "concept-map",
@@ -174,27 +174,27 @@
           "to": "assets/475f247f1f2eaefce6476e1861239463b9697f799e0da17ecd6928bc71831122-20261106215937-mig3bhv.png"
         }
       ],
-      "rawHash": "4afbcdd575fadbef09ad947e47d9c9b57142eee0ee31a463f3b05a6f7991876e",
-      "portableHash": "12a042edbab78c17f191217324c239701390c9a4369dd6501d4ec2d8b73ec864"
+      "rawHash": "a2a047f88619d403c5a2da12b8f3452d21819c37e05b76f1b4b147738dd5962f",
+      "portableHash": "b825d3d157fc8216950ac1723abfb4d1e19bc22318848550ac4527f2e9cf78b8"
     },
     "confidence-calibration": {
       "remoteId": "20261123000110-b32dd7b",
       "revision": "ffd55252c8e253893cb7f4cc7162eceba7d6c31c0dd740e0f1659db0be08a857",
-      "path": "元认知与思维方法论/confidence-calibration/article.md",
+      "path": "metacognition-and-thinking-methods/confidence-calibration/article.md",
       "rawHash": "7be34a71e63a3cbe5817f1841349a01d6d207ed7066af6422a8825ba86d52693",
       "portableHash": "9ba9cae9952f937cba446576fa740099a97ce9189c6045db8863773f030faf23"
     },
     "darwinian-objectivity": {
       "remoteId": "20261123000106-19b65c7",
       "revision": "87f2ea50d85ceff552f41d5609946323708cc76633fcacfb174ed574cc3da64c",
-      "path": "元认知与思维方法论/darwinian-objectivity/article.md",
+      "path": "metacognition-and-thinking-methods/darwinian-objectivity/article.md",
       "rawHash": "58bc6dcee7da4a63454835dd568ca1b08db06bbbf9602527e9005d71b945c2d8",
       "portableHash": "b2303fbc5384aa761dfe53a331204c9b8fe6e8e4fc8d5460534be0f0cb058738"
     },
     "evidence-based-practice": {
       "remoteId": "20261106215947-0e4e8c5",
       "revision": "d7b02f451f250722f940bd6ec4528197a19f5029f640bb6357e2d4546d3cfb08",
-      "path": "元认知与思维方法论/evidence-based-practice/article.md",
+      "path": "metacognition-and-thinking-methods/evidence-based-practice/article.md",
       "legacyId": "evidence-based-practice",
       "legacyMeta": {
         "id": "evidence-based-practice",
@@ -213,13 +213,13 @@
         "created_at": "2026-09-30T11:41:05.776Z",
         "updated_at": "2026-09-30T11:41:05.776Z"
       },
-      "rawHash": "4c761df0baa41fe48838d6918cfe50ca9cf55d27267036921a4221edd2a2aee2",
+      "rawHash": "738134bd21ba15248f8a2e740f2e883fe234aff7829bc37b423934176589f5dc",
       "portableHash": "65bc514bfefb7ade7428c478ab207b911838abc8a6b9467166752cd034824c9a"
     },
     "fallacy-of-composition": {
       "remoteId": "20261106215947-d97a28d",
       "revision": "416d53f9a988a29df6946d555a4140801463c70670ae46e249f5d59b29023d82",
-      "path": "元认知与思维方法论/fallacy-of-composition/article.md",
+      "path": "metacognition-and-thinking-methods/fallacy-of-composition/article.md",
       "legacyId": "fallacy-of-composition",
       "legacyMeta": {
         "id": "fallacy-of-composition",
@@ -238,13 +238,13 @@
         "created_at": "2026-09-30T11:41:05.771Z",
         "updated_at": "2026-09-30T11:41:05.771Z"
       },
-      "rawHash": "354abe858b5ffe965a8da126326783bce095d069227416970ad528c076c41f72",
+      "rawHash": "f788331dcd83e5ae5df8f0740b005e7d18e32754daf74f1ce86f0ad641cff430",
       "portableHash": "2103c5607812ce8020e511f12417156efcd313a4b443e7df4d056adc0c1cda0e"
     },
     "fallacy-of-division": {
       "remoteId": "20261106215948-97d1cda",
       "revision": "7b0cc36c2a985d82d00895642aa9989da6edaa952c7a11e408ed044c092d5a41",
-      "path": "元认知与思维方法论/fallacy-of-division/article.md",
+      "path": "metacognition-and-thinking-methods/fallacy-of-division/article.md",
       "legacyId": "fallacy-of-division",
       "legacyMeta": {
         "id": "fallacy-of-division",
@@ -263,13 +263,13 @@
         "created_at": "2026-09-30T11:41:05.772Z",
         "updated_at": "2026-09-30T11:41:05.772Z"
       },
-      "rawHash": "8b4a2073416fc94a1738fbd28df75bbc6b8ccf27f61148935f312c45a1ff1005",
+      "rawHash": "662329c53d94507de5a55f682c5b19c53834ba4bb6850289fc92de230b14da2b",
       "portableHash": "4b001da6425736e3073024f5f795b14737a2f8ba036afa32b206b966b2c41f0f"
     },
     "falsifiability-criterion": {
       "remoteId": "20261106215949-e01311c",
       "revision": "c539fa1aafb92181c332ad75abac7f2e956b0b4785b051066d65d2ad28da2d7f",
-      "path": "元认知与思维方法论/falsifiability-criterion/article.md",
+      "path": "metacognition-and-thinking-methods/falsifiability-criterion/article.md",
       "legacyId": "falsifiability",
       "legacyMeta": {
         "id": "falsifiability",
@@ -294,21 +294,21 @@
     "falsification": {
       "remoteId": "20261123000107-a699c07",
       "revision": "b3f70f6794736043277f840cab36f4b89c7b08a3ea54d1ad94fa081c15704d9d",
-      "path": "元认知与思维方法论/falsification/article.md",
+      "path": "metacognition-and-thinking-methods/falsification/article.md",
       "rawHash": "fb70b5ea0c8d6947d138b69e43376bd7ec473a7d9005aa1508e7ed501a29b2c3",
       "portableHash": "e11bf208699ac032c0ef8fa9fa11f56e0401147dfb3ca86b68f20c9eed83c1ec"
     },
     "feynman-technique": {
       "remoteId": "20261123000108-4572323",
       "revision": "8e1d9aea2cf7475c54cbfcf950018ee2de515de18d4ffd385b37fc5ba9ea9b55",
-      "path": "元认知与思维方法论/feynman-technique/article.md",
+      "path": "metacognition-and-thinking-methods/feynman-technique/article.md",
       "rawHash": "65408cd25fb7c3cfe2d5308cc25f206963e74f302b894d1b2cd2a08651b02c96",
       "portableHash": "5b4e740ccabb2abde75fd168849b2f2b83f3242c3838fd6b0f473a0dabc44603"
     },
     "first-principles-thinking": {
       "remoteId": "20261106215949-94cbad3",
       "revision": "1372d82c9cd122a6f2147f4595bcf1a5e47b086e61c003ea792a1a2e24ce03d4",
-      "path": "元认知与思维方法论/first-principles-thinking/article.md",
+      "path": "metacognition-and-thinking-methods/first-principles-thinking/article.md",
       "legacyId": "first-principles",
       "legacyMeta": {
         "id": "first-principles",
@@ -333,14 +333,14 @@
     "five-ws-principle": {
       "remoteId": "20261123000109-3264824",
       "revision": "9393775fd18bc8e708c4eb54c4e684f84c495ef7d702b6394f6ac8bbd7c46e22",
-      "path": "元认知与思维方法论/five-ws-principle/article.md",
+      "path": "metacognition-and-thinking-methods/five-ws-principle/article.md",
       "rawHash": "d2abe614372d1f37e0ba2e72119d1d8a3637cbf5d9e7ce22a5c0ea95a052e8d1",
       "portableHash": "adbb45f47419481b5ec470c9851dc07627a60e5cc0c9154d7d1b4b24f4399c73"
     },
     "hanlons-razor": {
       "remoteId": "20261106215951-0856806",
       "revision": "bf2f827be57151b35b80a07f6f17f2586ee07d6aabbf3356e7e0fce317fef7c8",
-      "path": "元认知与思维方法论/hanlons-razor/article.md",
+      "path": "metacognition-and-thinking-methods/hanlons-razor/article.md",
       "legacyId": "hanlons-razor",
       "legacyMeta": {
         "id": "hanlons-razor",
@@ -365,7 +365,7 @@
     "hitchens-razor": {
       "remoteId": "20261106215952-3a88729",
       "revision": "d048ce7631319b8b656db6f0d928bdd5a27dd397a4fe694c6771bafea8d82c62",
-      "path": "元认知与思维方法论/hitchens-razor/article.md",
+      "path": "metacognition-and-thinking-methods/hitchens-razor/article.md",
       "legacyId": "hitchens-razor",
       "legacyMeta": {
         "id": "hitchens-razor",
@@ -390,7 +390,7 @@
     "inversion": {
       "remoteId": "20261106215955-22eab13",
       "revision": "87db6c31ea49fdd1a26069302a426bbb12a1b48d05779f2a7418ce3cddf45679",
-      "path": "元认知与思维方法论/inversion/article.md",
+      "path": "metacognition-and-thinking-methods/inversion/article.md",
       "legacyId": "inversion",
       "legacyMeta": {
         "id": "inversion",
@@ -414,7 +414,7 @@
     "issue-trees": {
       "remoteId": "20261106215956-2fa9151",
       "revision": "f13060c574d158e3518bcc39a8c6838620b2b6e4fd68c0ab6720d6b465157569",
-      "path": "元认知与思维方法论/issue-trees/article.md",
+      "path": "metacognition-and-thinking-methods/issue-trees/article.md",
       "legacyId": "issue-trees",
       "legacyMeta": {
         "id": "issue-trees",
@@ -427,13 +427,13 @@
         "created_at": "2026-09-29T03:14:41.519Z",
         "updated_at": "2026-09-29T03:36:01.165Z"
       },
-      "rawHash": "a2f20c2dfb49a98dbfa486c4739d053236e4e0268f77c21f3647784664d1d926",
-      "portableHash": "44cf8da160597576d162919cdbd86e2385c072171232b785fd2cfbcbd427b164"
+      "rawHash": "c26b0dd7ec82e7bcac0243652a4eb96d58b3d85f89b67dc63064c9be2df24edd",
+      "portableHash": "521a79f0ea926e15bd3e98bfa47ba0dd6ca1bc621d19f2660e2dca53cda42e30"
     },
     "ladder-of-inference": {
       "remoteId": "20261106215957-a0419f6",
       "revision": "65e54affdf9ae7a1949cee65060737fe1d990402cc6e1377595b6b905279cf99",
-      "path": "元认知与思维方法论/ladder-of-inference/article.md",
+      "path": "metacognition-and-thinking-methods/ladder-of-inference/article.md",
       "legacyId": "ladder-of-inference",
       "legacyMeta": {
         "id": "ladder-of-inference",
@@ -446,34 +446,34 @@
         "created_at": "2026-09-29T03:14:41.520Z",
         "updated_at": "2026-09-29T03:36:01.166Z"
       },
-      "rawHash": "b19896e37c973f4f425be866c5317aed3014df92f66c76f6476deb370a3cbdff",
-      "portableHash": "120877976787792651bdd7402659b775ab984e9bcab5255191f61a5bca64a181"
+      "rawHash": "ce654b2492829127b0ca8086c07cc96a6d6cd444a2f401ac51d0357353b0f954",
+      "portableHash": "01c91b724485c4bd551eb247401d4829b762e9f1c6572aa4517cf1deeff7963c"
     },
     "latticework-of-mental-models": {
       "remoteId": "20261123000106-c8d5345",
       "revision": "8c61f5ed33d8e2e3527215df737f8ccdce57f0585b0a081fc34f98433f8cce29",
-      "path": "元认知与思维方法论/latticework-of-mental-models/article.md",
+      "path": "metacognition-and-thinking-methods/latticework-of-mental-models/article.md",
       "rawHash": "f229bee0f165bcf9fecfaccdd1065270aca67b3f065167a23c5f8826abc3edc0",
       "portableHash": "fc5523386f9d7fe1548b2951f15c0715e2fdcab06fd70af65f58850b5db63e9e"
     },
     "man-with-a-hammer-syndrome": {
       "remoteId": "20261123000104-a80e1f6",
       "revision": "8a2b8e47a6861cbf6d14bfdcbc51a74949bf596eed9337428482cecd34873d16",
-      "path": "元认知与思维方法论/man-with-a-hammer-syndrome/article.md",
+      "path": "metacognition-and-thinking-methods/man-with-a-hammer-syndrome/article.md",
       "rawHash": "cbb188a99de74c5d93114f863f60a63d847e3e5061f1d63011af0f508a102644",
       "portableHash": "2a1134c28924e0c1d38fe13d12f7d66a13c5af6ff47ba3fe973d6e4fd223ff8f"
     },
     "map-is-not-the-territory": {
       "remoteId": "20261123000109-d1fc372",
       "revision": "a32fd0134a9057dc8fe497adfa765cb88f7c73f91e8995be42f34a41a80d148a",
-      "path": "元认知与思维方法论/map-is-not-the-territory/article.md",
+      "path": "metacognition-and-thinking-methods/map-is-not-the-territory/article.md",
       "rawHash": "430256ae4da855c01d1383ee2ab487becac1337ab5b3af9e0a499ff818780243",
       "portableHash": "77334bb44d12240ee9d05234732369907960730161d32e036cdb6b9b935056be"
     },
     "minto-pyramid": {
       "remoteId": "20261106215958-e14a01f",
       "revision": "61a65afddd97388eef2566c874476d11dcdf30ffa04a0e34c7b184e0df1064a1",
-      "path": "元认知与思维方法论/minto-pyramid/article.md",
+      "path": "metacognition-and-thinking-methods/minto-pyramid/article.md",
       "legacyId": "minto-pyramid",
       "legacyMeta": {
         "id": "minto-pyramid",
@@ -491,20 +491,20 @@
         "created_at": "2026-09-28T13:34:06.649Z",
         "updated_at": "2026-09-29T02:50:17.439Z"
       },
-      "rawHash": "ac48faed10122b83033859794b828cb5d4f8797f0dfbd9adc24b3c599e5651e8",
+      "rawHash": "d97d4ecb399626bb9b35229ac877e53c524dca30e64e2d2a3566a8df50dce6a6",
       "portableHash": "948a72b703d4a60612b9e4741f65c7b40f70775392e5897481e4f9b6d786eafa"
     },
     "multidisciplinary-approach": {
       "remoteId": "20261123000104-76f1f7d",
       "revision": "33ac0a92b840e274660cebf8d5be16151ada3b3bc3e5d6fb4d7c4a82e1af876f",
-      "path": "元认知与思维方法论/multidisciplinary-approach/article.md",
+      "path": "metacognition-and-thinking-methods/multidisciplinary-approach/article.md",
       "rawHash": "99a093ba9fdc8901d27fd5bac9275fc89da4b687fd00ae3cda9f57a1097bfabd",
       "portableHash": "2e02fc3572bf30f09249af71620e0b1856a5b3f11eca8fa9fdb5ec45474b2d7b"
     },
     "occams-razor": {
       "remoteId": "20261106215958-a4f3f50",
       "revision": "e40bdba266d531391ae369e55edc88884975ba0db025d05c0ac7aaedd61d9b1f",
-      "path": "元认知与思维方法论/occams-razor/article.md",
+      "path": "metacognition-and-thinking-methods/occams-razor/article.md",
       "legacyId": "occams-razor",
       "legacyMeta": {
         "id": "occams-razor",
@@ -529,28 +529,28 @@
     "physics-envy": {
       "remoteId": "20261123000108-e2350bd",
       "revision": "35f7eb519f467d7aa68f8bfdfbec8adc7cb3785f7d8d1f6c59a87b0f398b33ff",
-      "path": "元认知与思维方法论/physics-envy/article.md",
+      "path": "metacognition-and-thinking-methods/physics-envy/article.md",
       "rawHash": "c90784437440e7fe08dd380170eeb7ba246af9dfc8a0fc2cc3679cc732f3b6e5",
       "portableHash": "8ac0720870a4537f4b30fa621d6cfa60c76d09a04446d653258836ec7cbce765"
     },
     "pluralistic-ignorance": {
       "remoteId": "20261123000109-9a3cf51",
       "revision": "02e95a1a9dc4f92e7c47e53ee445e0b29e484226b43d4d1258441f7e6b34e9e3",
-      "path": "元认知与思维方法论/pluralistic-ignorance/article.md",
+      "path": "metacognition-and-thinking-methods/pluralistic-ignorance/article.md",
       "rawHash": "e2f47d130d7d14f1f95d7f944aed809996e7fcc90ac8fd71b313a610da8d9b86",
       "portableHash": "4183b1b26519e7d5497b5786abd5432fa49202796eb087304a8f8b10f4a0d731"
     },
     "premortems": {
       "remoteId": "20261123000108-fbe9647",
       "revision": "f69758ec3879d1adc4b27cd8b490590143527345932dd353391348d4f959438e",
-      "path": "元认知与思维方法论/premortems/article.md",
+      "path": "metacognition-and-thinking-methods/premortems/article.md",
       "rawHash": "eb08185339eb5febb7ca396514315fda6b09d1f6a36d1c31bff0130fbed03fdf",
       "portableHash": "9ceceb7be98c0f2763ba0baf4634e7c7609fca6ed6bce7fbfa1ec1af0650707e"
     },
     "productive-thinking-model": {
       "remoteId": "20261106220001-7ef620f",
       "revision": "77efbc2efbb0a6fd7487e709f1a32b2b38df3ab44cb0f28e0165513e634fbc04",
-      "path": "元认知与思维方法论/productive-thinking-model/article.md",
+      "path": "metacognition-and-thinking-methods/productive-thinking-model/article.md",
       "legacyId": "productive-thinking-model",
       "legacyMeta": {
         "id": "productive-thinking-model",
@@ -563,20 +563,20 @@
         "created_at": "2026-09-29T03:14:41.521Z",
         "updated_at": "2026-09-29T03:36:01.166Z"
       },
-      "rawHash": "c088f601a2cb47d75a031dc0a89805efcc26becaf795bfa76aa1814a92e30654",
-      "portableHash": "6cfe8953cc897e7b7c795e0f24ac441135ac77fb18a565c432993747fc66f1d2"
+      "rawHash": "762232f1959410a42b331d29ace270ddb61d942e6641aac04c1472abdeb1b0a6",
+      "portableHash": "ae1af9332732bf911be97475a90fd1b6e7d4e8edebdcef6c8a59da51424f4e01"
     },
     "repeat-what-works": {
       "remoteId": "20261123000110-a7c12d1",
       "revision": "4b05d100f6a59eb384b7edbe1dd04e8435ce58d630db54c8236c933120fb5493",
-      "path": "元认知与思维方法论/repeat-what-works/article.md",
+      "path": "metacognition-and-thinking-methods/repeat-what-works/article.md",
       "rawHash": "e434e36fd5a361967f3d387261a95e18a4f49793c2c9435e97400938b10d8f9d",
       "portableHash": "fe2a75417328049a1ffdacbf846cb1988c6f33da7c9dcc0b4f0d45aff14ab63a"
     },
     "sagans-standard": {
       "remoteId": "20261106220003-5dcc992",
       "revision": "d05ca69712b0d78817d8c5eaa38a5ef129c3d4edf521533f408aee6ee826aecb",
-      "path": "元认知与思维方法论/sagans-standard/article.md",
+      "path": "metacognition-and-thinking-methods/sagans-standard/article.md",
       "legacyId": "sagans-standard",
       "legacyMeta": {
         "id": "sagans-standard",
@@ -595,13 +595,13 @@
         "created_at": "2026-09-30T11:41:05.775Z",
         "updated_at": "2026-09-30T11:41:05.775Z"
       },
-      "rawHash": "2196a2a9bca81204ee0517f45133ee2dfdd074731d06566610244fb4199c9c30",
+      "rawHash": "906e9b6ec6e012d60f01056853950c17f34e4cf3c50bf3b789028443f9748135",
       "portableHash": "5bdbbdb34fbe03029d3bb6731cad26b6dfbd1af4646bf198c31623e5724f50b8"
     },
     "second-order-thinking": {
       "remoteId": "20261106220004-daf0b5d",
       "revision": "c3496ecc6912bf817a89fcb99e577f4cd7d378f33697db9bef6b90352cddeb7b",
-      "path": "元认知与思维方法论/second-order-thinking/article.md",
+      "path": "metacognition-and-thinking-methods/second-order-thinking/article.md",
       "legacyId": "second-order-thinking",
       "legacyMeta": {
         "id": "second-order-thinking",
@@ -626,7 +626,7 @@
     "six-thinking-hats": {
       "remoteId": "20261106220006-b31126b",
       "revision": "0b460250f2a3eca9d1e502fc360694762e1e3a9f79f022d1796f344fd1c0a03e",
-      "path": "元认知与思维方法论/six-thinking-hats/article.md",
+      "path": "metacognition-and-thinking-methods/six-thinking-hats/article.md",
       "legacyId": "six-thinking-hats",
       "legacyMeta": {
         "id": "six-thinking-hats",
@@ -645,27 +645,27 @@
         "created_at": "2026-09-29T03:14:41.526Z",
         "updated_at": "2026-09-30T11:41:05.778Z"
       },
-      "rawHash": "fb2e31c1e606e2edf223fc952674178924e8482be94de5775d96c10c86a4a81f",
-      "portableHash": "18ba070e18c7170be73eed5bc0028f120c3d9c48e903f6cc651ab8bdf8aee809"
+      "rawHash": "a4fc83fa476fed87b0b05647794657e36b6d8db49e3c5ea1f5a9de387cfa0fa3",
+      "portableHash": "81548c30e6a38014152deefd28d0055739a07231a4d5515b9ede117161fe67d7"
     },
     "thought-experiments": {
       "remoteId": "20261123000108-7b2368d",
       "revision": "7ef598ba7c0932e2e143e21d026f6dafe034a6b897cceda441fdb7d5dffcc76b",
-      "path": "元认知与思维方法论/thought-experiments/article.md",
+      "path": "metacognition-and-thinking-methods/thought-experiments/article.md",
       "rawHash": "b6db032fb36d42d2c2e6c2b1896359d4dde94b6de16f59755d3f5f17de460a94",
       "portableHash": "23ad11304caaba01b8c9a6b9f6dcf7de09943280526759c071435154c8e668fc"
     },
     "two-track-analysis": {
       "remoteId": "20261123000109-7fc8422",
       "revision": "ca7db49a9a5cfeea6a60041202025f068c5f1e3b5c2752f16af6943875244951",
-      "path": "元认知与思维方法论/two-track-analysis/article.md",
+      "path": "metacognition-and-thinking-methods/two-track-analysis/article.md",
       "rawHash": "1e6ef1624159df07bdd0ed539725aa3d94e4a910de3aa04a917437af54643981",
       "portableHash": "dba2482dd2b978c5d9aeeeeebc53657bd5f634cce3fbb6ab387babf4802f5cd0"
     },
     "zwicky-box": {
       "remoteId": "20261106220008-e4de303",
       "revision": "74138d0e03831402fa8799d9d126064a8220e12295ecbf47448acb2cbb778c1c",
-      "path": "元认知与思维方法论/zwicky-box/article.md",
+      "path": "metacognition-and-thinking-methods/zwicky-box/article.md",
       "legacyId": "zwicky-box",
       "legacyMeta": {
         "id": "zwicky-box",
@@ -678,125 +678,125 @@
         "created_at": "2026-09-29T03:14:41.526Z",
         "updated_at": "2026-09-29T03:36:01.167Z"
       },
-      "rawHash": "e0fcef602afc2ee6fecd7a2324d8bcf67da8e2e992fa0ace2e0be9efdcce57aa",
-      "portableHash": "47c96fe92ea56a9500fffe2a0e30dcce33735f025eafd6b248b9c997d8596138"
+      "rawHash": "6483c6192f051928a2481273051d4d37619b661f1d2a930f1406f6f59ca0e8fc",
+      "portableHash": "34578f6b2aa13b496d873f8d07a1d4d1f0380aa7e9bf446359c3dd2bfa86a8d8"
     },
     "consequentialism-vs-deontology": {
       "remoteId": "20261123000151-145d472",
       "revision": "a23c6bc125d6392e59f31eb62e77ae3eec60b320750bbe0036871f371651bdd9",
-      "path": "历史学与哲学/consequentialism-vs-deontology/article.md",
+      "path": "history-and-philosophy/consequentialism-vs-deontology/article.md",
       "rawHash": "c02919d95e942466136bc6aa68fe11533199cdf3f4724e6c6587e96aea97e6be",
       "portableHash": "876086a734b78e5a7685ddb7dc9180d3bde4c089cdc270a1ef064241c82db419"
     },
     "empiricism": {
       "remoteId": "20261123000150-68f5032",
       "revision": "c470ac407e0003be486e8c6374a91a753e3204d4420955431fcd21933965e268",
-      "path": "历史学与哲学/empiricism/article.md",
+      "path": "history-and-philosophy/empiricism/article.md",
       "rawHash": "04be1f47a354cb23009dc86d2029baad4e04d7cf83c102a0ac31ddbc242ba6b5",
       "portableHash": "315be7b4cfc35e34d815f1737f9de1235f2fe428d8aab4b18f67d34dc00b8252"
     },
     "enlightenment-rationalism": {
       "remoteId": "20261123000151-0dceb70",
       "revision": "51087be9c6bd469c367d0a9b572dd541d76f8cb1c266deeda94d251ffd53d4c6",
-      "path": "历史学与哲学/enlightenment-rationalism/article.md",
+      "path": "history-and-philosophy/enlightenment-rationalism/article.md",
       "rawHash": "0dc9ae2c7b0e7ce340edd5d8344ee9eca76afa0b04c91784b8299940dc83e358",
       "portableHash": "47db1982c3b7c1231841b1b2878260d2da2a84e6c3f2aff23b8347e574c1057b"
     },
     "evolutionary-epistemology": {
       "remoteId": "20261123000151-271ffd0",
       "revision": "8240a62c74f09d3c490f1ba776a8f567f958cd7b77a0d50430bd348d5af64022",
-      "path": "历史学与哲学/evolutionary-epistemology/article.md",
+      "path": "history-and-philosophy/evolutionary-epistemology/article.md",
       "rawHash": "5ef945be84bba5ce166758d8b1aac03cc48427bd897084e9808d7cb3f5c032e5",
       "portableHash": "b24dfa20474f678dcb6c1c31b9eb4edb721bd28939bdf5b18d83a035ff9d3e63"
     },
     "franklins-self-improvement-system": {
       "remoteId": "20261123000150-47f269e",
       "revision": "befdcf57f4332a9dbbbdc421c75c6439063e5baa16829d7ca1ea7b7e0dc17739",
-      "path": "历史学与哲学/franklins-self-improvement-system/article.md",
+      "path": "history-and-philosophy/franklins-self-improvement-system/article.md",
       "rawHash": "d5e12ed8330984389823476973b6ca139a4c9cac19b58a083e373b7f71974521",
       "portableHash": "7708e4ad00d074340fcd4f015c03ecc593d90c403e5a13ffb695764da92ac0e8"
     },
     "historical-contingency-path-dependence": {
       "remoteId": "20261123000151-ede466e",
       "revision": "37d7986fadf7882f462c12ac8f4ae9e9c5d3053d7e749f661466c10faec3fda6",
-      "path": "历史学与哲学/historical-contingency-path-dependence/article.md",
+      "path": "history-and-philosophy/historical-contingency-path-dependence/article.md",
       "rawHash": "e4aabfcf713376691658bce9db8d631075c231dbf772b6328654321913216047",
       "portableHash": "699fd01a44d76daa69c1a96e8b45a352f10cf1dd9d8b5b25559e4e9711caaec8"
     },
     "intellectual-humility": {
       "remoteId": "20261123000150-136401d",
       "revision": "72bb93e25a6052ef5e4967d5070558f9665aba48be4109d5d3325d25d1df7d6d",
-      "path": "历史学与哲学/intellectual-humility/article.md",
+      "path": "history-and-philosophy/intellectual-humility/article.md",
       "rawHash": "8ff09d90337e57ba540f8b9057316156655d5c1122bc7e713cd6e407ef8de96f",
       "portableHash": "7888aeb33d8b855831245d633111f586da1cd7dc3ee82811eeb7c49bf496e1a0"
     },
     "lessons-of-history": {
       "remoteId": "20261123000150-1d886b9",
       "revision": "6968ced0259ef18acfcfe19811bffe33a73a5b5c111c783204f35643911e7185",
-      "path": "历史学与哲学/lessons-of-history/article.md",
+      "path": "history-and-philosophy/lessons-of-history/article.md",
       "rawHash": "f36e71af2f9069690c82a799e25591e5e4f92c73cbf8f4eece554865e58c5164",
       "portableHash": "f5d3e20e7a08e2b64dc606f2f79cd210039f916d344931425895f760c219418c"
     },
     "pragmatism": {
       "remoteId": "20261123000151-82d3a87",
       "revision": "454e25aab38074c9b010fca7343172dd2d016f3571900ea7e7fefb8b3ab91798",
-      "path": "历史学与哲学/pragmatism/article.md",
+      "path": "history-and-philosophy/pragmatism/article.md",
       "rawHash": "b93a0b5d4832b639078fd97ce7ef8d00378940278a5941c1e60f1d37ec1a1a19",
       "portableHash": "70efc9ac8281bb4867e31c7f5d17cf5a4b35dbeed2aadf19f47832cf64c5579a"
     },
     "rise-and-fall-of-empires": {
       "remoteId": "20261123000152-f1064db",
       "revision": "71059636871d9efd51645db1755b4fcdf231b2c64b092447e638aa7d9695c7e2",
-      "path": "历史学与哲学/rise-and-fall-of-empires/article.md",
+      "path": "history-and-philosophy/rise-and-fall-of-empires/article.md",
       "rawHash": "ce7a5ae68f33d7248fe030f50001be127a7798cc6870f474d903b8e07a7d03cc",
       "portableHash": "a0599f8ed335aa8104adf03db593a7ed15b1cebe278360bdd86159b41001724f"
     },
     "socratic-method": {
       "remoteId": "20261123000151-fb25579",
       "revision": "54f1b94d8b8b6fa3d949ebbeb50318c741de3f9a3ed14d3a67728f682267f907",
-      "path": "历史学与哲学/socratic-method/article.md",
+      "path": "history-and-philosophy/socratic-method/article.md",
       "rawHash": "6ad484d2c33c001445a1aa7cb9b95b2b67b4a9e49e19eeab0f9e4bd0c9d01bc0",
       "portableHash": "aed37dc8ae8bd4c70f19180f2d55a9c5c74a39159c2ea6ca6a899e852ee8f7b8"
     },
     "stoicism": {
       "remoteId": "20261123000150-f370ce4",
       "revision": "0132ba7379054c2785cad69c3dd10c6b63d7cb07ac68c03b6a0a00e969d1f489",
-      "path": "历史学与哲学/stoicism/article.md",
+      "path": "history-and-philosophy/stoicism/article.md",
       "rawHash": "12703643c5ae1150d14b815b63164b871555158229756250259f3b490b6793fc",
       "portableHash": "f9dcb915e7860791fff3498522d4dce3cb190c1496c9d861a09d999798d4c33a"
     },
     "survivorship-bias-historical-perspective": {
       "remoteId": "20261123000152-7b8369f",
       "revision": "feff80eecd5f08ad27e123be99c646c3b8bf9ecafd5a350b534e0bdf03ec4f55",
-      "path": "历史学与哲学/survivorship-bias-historical-perspective/article.md",
+      "path": "history-and-philosophy/survivorship-bias-historical-perspective/article.md",
       "rawHash": "eeda562a5522f5f6415d49c113e80b8773d62df86a109ad5ea1e1ebfca95a5f8",
       "portableHash": "be41e7b89f91eaef7108decabe9bfa4991d5871c686371f6357c8bcb632f6804"
     },
     "adaptation-path-dependence": {
       "remoteId": "20261123000138-4dc1541",
       "revision": "1497c0fb40c5103a38c949bcc6fd33fa3923de7e495145428b89761cb546f25b",
-      "path": "复杂系统与决策科学/adaptation-path-dependence/article.md",
+      "path": "complex-systems-and-decision-science/adaptation-path-dependence/article.md",
       "rawHash": "560d37e9b4509722e16d8e7a97bd937c5ca2db4d054d3cd9d36c5a56a9239961",
       "portableHash": "370f7e05907b0b0155afe32a3961edffaa682d9cfe2424f64c80458a472ae8ce"
     },
     "bayesian-updating": {
       "remoteId": "20261123000138-1eeabb9",
       "revision": "0d4d9ee5463b9d4a143632c53de571407d6e743e0accc8fecf6b0ac4ad65320c",
-      "path": "复杂系统与决策科学/bayesian-updating/article.md",
+      "path": "complex-systems-and-decision-science/bayesian-updating/article.md",
       "rawHash": "594e383d4fb812834f630342e50207d1e27ba93348fd0947379e08251da71ea7",
       "portableHash": "2d401a63b440f8a29b05c0b03e50e03935bdff32a006165d4400db49891bcbe2"
     },
     "complex-systems": {
       "remoteId": "20261123000138-852b0aa",
       "revision": "3ab363e8bcc00df7be9596baa8981e3a699f1719bfd0697faf81324f6d948801",
-      "path": "复杂系统与决策科学/complex-systems/article.md",
+      "path": "complex-systems-and-decision-science/complex-systems/article.md",
       "rawHash": "e6a9cf796e7efd048681a8ba032cc6230182e8e80d0b9f991326a53df6e0bde3",
       "portableHash": "cdd1288d0bcb59a0e4e1a0d60e73fdb464759db344e3c5ea098c25e5e26179c0"
     },
     "conflict-resolution-diagram": {
       "remoteId": "20261106215942-4228d65",
       "revision": "0f18455f0740e8cc77ac8e6ceb6b9a03f40626424f820e6ba9d82996d22fbb55",
-      "path": "复杂系统与决策科学/conflict-resolution-diagram/article.md",
+      "path": "complex-systems-and-decision-science/conflict-resolution-diagram/article.md",
       "legacyId": "conflict-resolution-diagram",
       "legacyMeta": {
         "id": "conflict-resolution-diagram",
@@ -809,13 +809,13 @@
         "created_at": "2026-09-29T03:14:41.513Z",
         "updated_at": "2026-09-29T03:36:01.162Z"
       },
-      "rawHash": "60e30d855fcf6c2aea64e8a24d25521ced89fd7d95c5dd77ae2dd50deb6c76c0",
-      "portableHash": "6698ecf37991deb8d1bfb0013b582fb8aee7d692eef3f9bbc8413ec3ff321093"
+      "rawHash": "ea96c9dfaf74bbad2cb5dec930dafb8ee5917abf3ac549e116380f1926816640",
+      "portableHash": "1b3cefa3006b62d6cda4bff23c11477cd3b907063430654fdc110a295e96430b"
     },
     "connection-circles": {
       "remoteId": "20261106215943-5df7129",
       "revision": "30089a0d9c6b70a5056a57fccbc0fd002866c8cc8a13a284d9eb543771b460a2",
-      "path": "复杂系统与决策科学/connection-circles/article.md",
+      "path": "complex-systems-and-decision-science/connection-circles/article.md",
       "legacyId": "connection-circles",
       "legacyMeta": {
         "id": "connection-circles",
@@ -828,20 +828,20 @@
         "created_at": "2026-09-29T03:14:41.514Z",
         "updated_at": "2026-09-29T03:36:01.163Z"
       },
-      "rawHash": "8793dddccc202f3f3cc92742ca1007b73975d7de24833fc18d53e2e4696ec407",
-      "portableHash": "6e2dc9001169c73aebc4a1d7ace2dab09b70b37d6ec1029a5cc9053713b57d06"
+      "rawHash": "9bda66b7dc16e0af9834f2336ea696f9a6495a832870dc75899439fd2ae0e7bc",
+      "portableHash": "4092109f26366469a9b87aa68615f646267b0ca5d6eb63ad39ba11faf065579f"
     },
     "critical-mass-phase-transitions-in-systems": {
       "remoteId": "20261123000138-268235c",
       "revision": "3c76696f0ae4ec6b53543c0a09d832609f43918fed0bac25b26d883c60102aae",
-      "path": "复杂系统与决策科学/critical-mass-phase-transitions-in-systems/article.md",
+      "path": "complex-systems-and-decision-science/critical-mass-phase-transitions-in-systems/article.md",
       "rawHash": "ec86db29c24afdf62a1b62f52821bc4170d42f1455b41fbcc4fd426ba2a4d9f8",
       "portableHash": "5cfc5e30e81785b87ad0c8d743bc6dcb28584f6854d5d6fc937b20e942ba4307"
     },
     "cynefin-framework": {
       "remoteId": "20261106215944-04e3f23",
       "revision": "31fde5d3aeddbdcb6cdc11f13ecd52a1bca0029f9a6618fe6dba808da7f9eac8",
-      "path": "复杂系统与决策科学/cynefin-framework/article.md",
+      "path": "complex-systems-and-decision-science/cynefin-framework/article.md",
       "legacyId": "cynefin-framework",
       "legacyMeta": {
         "id": "cynefin-framework",
@@ -854,13 +854,13 @@
         "created_at": "2026-09-29T03:14:41.515Z",
         "updated_at": "2026-09-29T03:36:01.163Z"
       },
-      "rawHash": "fd2d3acf5081ff6b68ccea2ac5b5160af7984d6aca335f25c76be79413c6f9b7",
-      "portableHash": "71b6a4825a9232c398cd999fab31c2cd5df29f413bcab39a4c43122433279ebe"
+      "rawHash": "5e7558d061d0850436b3dcb8f9006580c6fff5aed6e7817b243e0b8a14fc1bff",
+      "portableHash": "6f401474c4f8a0cf0f3f3c4619da7c45617a6feff7f55d15cd7f5d2702e4101a"
     },
     "decision-matrix": {
       "remoteId": "20261106215944-1d48bc1",
       "revision": "6c187b873ae54e20ca11c08295b4bb0a58ac4a31ed4b85c046018ec306b93da0",
-      "path": "复杂系统与决策科学/decision-matrix/article.md",
+      "path": "complex-systems-and-decision-science/decision-matrix/article.md",
       "legacyId": "decision-matrix",
       "legacyMeta": {
         "id": "decision-matrix",
@@ -873,34 +873,34 @@
         "created_at": "2026-09-29T03:14:41.515Z",
         "updated_at": "2026-09-29T03:36:01.164Z"
       },
-      "rawHash": "c637778401ca787a4d30319c2b6ca925b76a96ed495a80bce25b2a36ff7ce4b6",
-      "portableHash": "97f2ce1b78a0b908f26624698d3dec67e02ad4292550b182e3782ecd30974238"
+      "rawHash": "be3366255dbac284b0a1300486f55ed4b52add947083ec3185b56a06773be8e4",
+      "portableHash": "2f178809d40ea5c8c4110fedca26a3ec8c58d40c304b47b4bf352ac7a9dd2a0a"
     },
     "delay-effects": {
       "remoteId": "20261123000137-381262c",
       "revision": "e3f852269d98e08f2a2b991bc457c7dd62cc4e18115889252ac8dc4c0d3dc442",
-      "path": "复杂系统与决策科学/delay-effects/article.md",
+      "path": "complex-systems-and-decision-science/delay-effects/article.md",
       "rawHash": "808205ce26d422c0d659eee65c0e2f3ac93973e5166bfcc629181c5fa6427959",
       "portableHash": "97682955bb73a95730aa71c7e14b9a1e5f3de1165fbf4c75072289f4a0372b8b"
     },
     "emergence": {
       "remoteId": "20261123000137-a84b310",
       "revision": "b360fa67155a248ee9c2ad775eda20784ff72f596517a32f2f368ba8744d115f",
-      "path": "复杂系统与决策科学/emergence/article.md",
+      "path": "complex-systems-and-decision-science/emergence/article.md",
       "rawHash": "88e7d17de90a5f49a88001a70ac26d577aaed69b957e79a522d81ec4f75dfa87",
       "portableHash": "d08988c5ae9d0e7aa3356a67d7a2d40a2524e90cb9c6bac3cd7954aec65e5515"
     },
     "fragility-antifragility": {
       "remoteId": "20261123000137-bba5a77",
       "revision": "6f8a4b72199bdad5fbf1454ecb1492f1f5da9d2c7c75a37d1ea092fa39ce7fe4",
-      "path": "复杂系统与决策科学/fragility-antifragility/article.md",
+      "path": "complex-systems-and-decision-science/fragility-antifragility/article.md",
       "rawHash": "8ebe72a464fbd7c0ef7150fc765ea74fea38801c76cdb89054e7824a1ea81e36",
       "portableHash": "e9aac92422ed266229f23d3015dcb33825dc05415c5686fad02118171b283cf7"
     },
     "hard-choice-model": {
       "remoteId": "20261106215952-b96d17d",
       "revision": "6198bcbf5425f3275b79fc15241d03bccec1d15e6012acf17654c52278e30a22",
-      "path": "复杂系统与决策科学/hard-choice-model/article.md",
+      "path": "complex-systems-and-decision-science/hard-choice-model/article.md",
       "legacyId": "hard-choice-model",
       "legacyMeta": {
         "id": "hard-choice-model",
@@ -918,13 +918,13 @@
         "created_at": "2026-09-28T13:34:06.649Z",
         "updated_at": "2026-09-29T02:50:17.439Z"
       },
-      "rawHash": "1066e69c96b6911c03d74f5d4923e5cb1e095515c6819799e1b4c134ba8bfb28",
+      "rawHash": "992262c9266b4a7be112311dd8161317c963b79fb1f881ba03319523377387ba",
       "portableHash": "9f97f3d077e8b85b947eb79c8075e6155ec61c46afc41fd365cf47acd0cc2b9f"
     },
     "iceberg-model": {
       "remoteId": "20261106215954-cb532c0",
       "revision": "029f8874865c17faa8d6ba3188a2c6a03b58f50b3bee1be8ece9adb968b25397",
-      "path": "复杂系统与决策科学/iceberg-model/article.md",
+      "path": "complex-systems-and-decision-science/iceberg-model/article.md",
       "legacyId": "iceberg-model",
       "legacyMeta": {
         "id": "iceberg-model",
@@ -937,13 +937,13 @@
         "created_at": "2026-09-29T03:14:41.517Z",
         "updated_at": "2026-09-29T03:36:01.164Z"
       },
-      "rawHash": "17f6620dbff51d1a8c0124e74148c1f578caad1628ff0682992431ffe801a5f5",
-      "portableHash": "5b4eb7562942f85b2e99a36f430870f5bb239fc38cbfd3929c9d9f5324eb0b92"
+      "rawHash": "20566e3e3ff0c34a4b3255d3c1d4a596bf60b0a560e2bdfeeaf41866b232f4ab",
+      "portableHash": "70f9fa579017bfc23c16998f1928661456e19b46c1686f4eeef61211995f2e28"
     },
     "impact-effort-matrix": {
       "remoteId": "20261106215955-b982bcc",
       "revision": "b252d4f4bf928af1bc63d1c0c4e763488cb1d1b17399d1853ff2ead07a3484f0",
-      "path": "复杂系统与决策科学/impact-effort-matrix/article.md",
+      "path": "complex-systems-and-decision-science/impact-effort-matrix/article.md",
       "legacyId": "impact-effort-matrix",
       "legacyMeta": {
         "id": "impact-effort-matrix",
@@ -956,13 +956,13 @@
         "created_at": "2026-09-29T03:14:41.518Z",
         "updated_at": "2026-09-29T03:36:01.165Z"
       },
-      "rawHash": "01f450c330beeebf0a0373a245f3f781ad898536795a2875bba8c81b8e3c21db",
-      "portableHash": "211522d76fa5b620dd764cf19a931d4df356e9366bd4a7e320da7195e317a8cf"
+      "rawHash": "21430b237434b7c2996dffd813d395f81164c0aad74879f9eaf51fbd9989b9d2",
+      "portableHash": "25d7383bbfe55f5d99bc6d63456f9f1e31ea2096b575d55ea03a52f1a6777ce9"
     },
     "ooda-loop": {
       "remoteId": "20261106215959-7c2ad24",
       "revision": "13782b3194ac57ab53d46ed2cd3b3579e75be16baca399cf66b34b3992e0a3b4",
-      "path": "复杂系统与决策科学/ooda-loop/article.md",
+      "path": "complex-systems-and-decision-science/ooda-loop/article.md",
       "legacyId": "ooda-loop",
       "legacyMeta": {
         "id": "ooda-loop",
@@ -981,41 +981,41 @@
         "created_at": "2026-09-28T13:34:06.649Z",
         "updated_at": "2026-09-29T02:50:17.440Z"
       },
-      "rawHash": "9de770d549d55a027dc3dbe4b010df1e01e3001abec2cab220c0a9aaa9053f9f",
+      "rawHash": "d92e682c6d7db5db05572f5c0c2b16ec23693d5cd5b314e21be570fb4fb996d3",
       "portableHash": "99c4f25e163231e83fda27925b81c9e3728c65139dfe38f3f467defb9ae88eb4"
     },
     "self-organized-criticality": {
       "remoteId": "20261123000137-ca50853",
       "revision": "22bf3d1f58921928ae2c352ff4bdcaf73b00ec95c8190d779924280c027ff739",
-      "path": "复杂系统与决策科学/self-organized-criticality/article.md",
+      "path": "complex-systems-and-decision-science/self-organized-criticality/article.md",
       "rawHash": "6c72e621c975b04fc49a9f72239c3a02ebc0db8bd50aabe5e686f1ae4e88e0cb",
       "portableHash": "f5aa5dce20af420478073a8d395f4984fb1de5b8a844ed7e6b095083fa0ebb18"
     },
     "antifragile-design": {
       "remoteId": "20261123000137-10769d4",
       "revision": "525d4d3158eab6e964f44723d1dd40e7f87b96ab019b9450f8c538fd8fe6c980",
-      "path": "工程学/antifragile-design/article.md",
+      "path": "engineering/antifragile-design/article.md",
       "rawHash": "008cdc18c0b77339871e9416e8e246ef4359074393ec15bd5a42e9f6e81c4a27",
       "portableHash": "994d6f9019a6db1ad9e4a65ea6e2ad7b9981dd2c89e266fdb163f05c429de381"
     },
     "automation-checklists": {
       "remoteId": "20261123000136-76dc433",
       "revision": "751eed62748efe125c84486b71df4e4a686648faaaa624723a327bdace6ad5d6",
-      "path": "工程学/automation-checklists/article.md",
+      "path": "engineering/automation-checklists/article.md",
       "rawHash": "b294f76e99b9a32ec81878dbce6cb368d566002df9ac85385b577515b8105f3f",
       "portableHash": "e7f1c3145146e6f1dd609e3393c47247aa2b53d246ee74dfc6b262bc81958e01"
     },
     "breakpoints": {
       "remoteId": "20261123000134-5e53bfc",
       "revision": "9e567accfb850285292eb7ed664bcb58929922f07801e4bac2afe871dafd246a",
-      "path": "工程学/breakpoints/article.md",
+      "path": "engineering/breakpoints/article.md",
       "rawHash": "d4ab303eea6cd8f459ffedab6b14f2b7998554571fdaaeec5aa7d21fe72387f5",
       "portableHash": "5f841273f0ff44a5cc103acf9398c4f9a418ae19ccb5c923ffedf70e76054700"
     },
     "brooks-law": {
       "remoteId": "20261106215940-b2b3f17",
       "revision": "45b610b174178c739c80fdb46eadc530bc2b90dd824487474f14956059b0e30f",
-      "path": "工程学/brooks-law/article.md",
+      "path": "engineering/brooks-law/article.md",
       "legacyId": "brooks-law",
       "legacyMeta": {
         "id": "brooks-law",
@@ -1034,13 +1034,13 @@
         "created_at": "2026-09-30T11:41:05.781Z",
         "updated_at": "2026-09-30T11:41:05.781Z"
       },
-      "rawHash": "3860ca3d7a7d863ed6e9de335d24fd3428e9eb6761a19a47c73ccbb4eb0bbcc7",
+      "rawHash": "198a3b470e6e5c3f0a09eb9a1243d289bbb5c0e1f2228754d238c90a57a8f4ae",
       "portableHash": "8304c35483920fd73d1e22f3af31d7afbeae771b9a31cbc74598eac099c78fbe"
     },
     "conways-law": {
       "remoteId": "20261106215943-1a8681c",
       "revision": "8cc6814895e3ea3654a252201baa07217f458308a6212cdb460b3275876b231b",
-      "path": "工程学/conways-law/article.md",
+      "path": "engineering/conways-law/article.md",
       "legacyId": "conways-law",
       "legacyMeta": {
         "id": "conways-law",
@@ -1059,41 +1059,41 @@
         "created_at": "2026-09-30T11:41:05.781Z",
         "updated_at": "2026-09-30T11:41:05.781Z"
       },
-      "rawHash": "523812da106957668564a1181b5f8875caa07f17c9fc7c0806c0cc8d5a967508",
+      "rawHash": "ae4b8b2928cc658f2c4bd7a3bb5b40d905cf2e09b22eac64edd802fa1f5a8f23",
       "portableHash": "a45a2229207bdaf84d76ddda550b13b56457ff5b4ce0f8d70a32bd398edd3c08"
     },
     "design-for-maintainability": {
       "remoteId": "20261123000136-d3df182",
       "revision": "6f63538ded46834f9320d7467a4afe379b5ffca7083636e510a9c78f7efaa454",
-      "path": "工程学/design-for-maintainability/article.md",
+      "path": "engineering/design-for-maintainability/article.md",
       "rawHash": "0a34c727bbfbfc9dd65b830072d654c8745bf23112d5fb37705c4d2eb3f9fe7a",
       "portableHash": "d741087a219f885c8b9b74336e443a5b90c643840f273a660672b88df49c6dd8"
     },
     "engineering-margin-of-safety": {
       "remoteId": "20261123000135-42b556e",
       "revision": "21ed70a5853a4bc4ce4c8954134a0bf895c7c5246e07658423a3d8b640e66bf2",
-      "path": "工程学/engineering-margin-of-safety/article.md",
+      "path": "engineering/engineering-margin-of-safety/article.md",
       "rawHash": "c8997deb521b8e961566abde71cbfabcc66e04ba4598fd0e8f7e78d551061fb5",
       "portableHash": "31bd5a81db541830975145c6aa28018321a202facb673ff43877ad6150a96c57"
     },
     "failure-mode-analysis": {
       "remoteId": "20261123000135-e0aae75",
       "revision": "a0320d755be13dac4f559fd1c0cd62df30b7c7c91d12f6d2683e5d1744f41422",
-      "path": "工程学/failure-mode-analysis/article.md",
+      "path": "engineering/failure-mode-analysis/article.md",
       "rawHash": "1e3801d5d724b8f6d668e7bf20e623ab4353eb3c8eda06da70734579c3e36a90",
       "portableHash": "b8cd3f919f3b9ce3f09aa80b08ef1eb35635f12a60453ad9f192a81c6f736404"
     },
     "fault-tolerance": {
       "remoteId": "20261123000135-f3e45c7",
       "revision": "6d049c21bb371e697ce9c14b7e354c06b87e304805614687c02ed687197468c6",
-      "path": "工程学/fault-tolerance/article.md",
+      "path": "engineering/fault-tolerance/article.md",
       "rawHash": "09d99260c1c186b22d07701d6dfbe7d1a0fe8542bad1547e2be3cc457cc78ed3",
       "portableHash": "3fa7208fc35c103333bf9f4cc264ba41e2660a963b2c0dc5b96518019fdf1781"
     },
     "hofstadters-law": {
       "remoteId": "20261106215953-e2bac00",
       "revision": "e7f6cb568c051713a55c5625b2be6dece317e3b6740186418177ca03c6a52224",
-      "path": "工程学/hofstadters-law/article.md",
+      "path": "engineering/hofstadters-law/article.md",
       "legacyId": "hofstadters-law",
       "legacyMeta": {
         "id": "hofstadters-law",
@@ -1112,13 +1112,13 @@
         "created_at": "2026-09-30T11:41:05.780Z",
         "updated_at": "2026-09-30T11:41:05.780Z"
       },
-      "rawHash": "2f00f4df49d9a9dc43560d398d60b9cebf6cb584dcceaf8fdc38c8ec1a872f0a",
+      "rawHash": "7118d94b4a0c8fc41027f22f7831994db5a828366e57101fa0d73675a13a1ec6",
       "portableHash": "dfbe8455c8c234af6f9123bd0d4ce4ed410d02ccbcbba8db42e541d246334bb1"
     },
     "hyrums-law": {
       "remoteId": "20261106215953-748b605",
       "revision": "9097e88b44752301fa0fbdba0e9f85fcc3c2787413e82daacbea3ab3aa9f37c2",
-      "path": "工程学/hyrums-law/article.md",
+      "path": "engineering/hyrums-law/article.md",
       "legacyId": "hyrums-law",
       "legacyMeta": {
         "id": "hyrums-law",
@@ -1143,7 +1143,7 @@
     "ishikawa-diagram": {
       "remoteId": "20261106215956-c7face3",
       "revision": "f0c1bf694621dc6dc3e09140142d44ff7e3dc0dd43c567aeba8bcbeca47756ac",
-      "path": "工程学/ishikawa-diagram/article.md",
+      "path": "engineering/ishikawa-diagram/article.md",
       "legacyId": "ishikawa-diagram",
       "legacyMeta": {
         "id": "ishikawa-diagram",
@@ -1156,41 +1156,41 @@
         "created_at": "2026-09-29T03:14:41.519Z",
         "updated_at": "2026-09-29T03:36:01.165Z"
       },
-      "rawHash": "03ef98898153bbfd237a5d3f6d86aee982e4af450836bd34d1d99a46faa10c40",
-      "portableHash": "8abf4b3fc090fa0a8849e2c98d299a82144036989942422826f228038fbd6f3f"
+      "rawHash": "f996521fa493edd05ca87d403b9affe8fc42949abbc89878151631178de32537",
+      "portableHash": "7c29a23dab0f853257ad0cbebcdc78b80a9e11cf583c860ae4eb7664adf2324c"
     },
     "iteration-prototyping": {
       "remoteId": "20261123000136-b36b53f",
       "revision": "4e6a712c5526e3a08bdd9eaa5004a500b5225d19d181c275dd5196dc1bacabe1",
-      "path": "工程学/iteration-prototyping/article.md",
+      "path": "engineering/iteration-prototyping/article.md",
       "rawHash": "d99b662c79d881ddb42354c843108ee8623f13c72899862e6b070e044c2a6d26",
       "portableHash": "40d64a5053aa9d465a5b224561cd9f2d9c2c16d49ac94e36baa47ef8dc6adac9"
     },
     "normal-accidents": {
       "remoteId": "20261123000136-b2f1d9f",
       "revision": "b253f762b706ce9818e5e234bfe7bf3cb09153b6eea851c22803e6780c3f7d2d",
-      "path": "工程学/normal-accidents/article.md",
+      "path": "engineering/normal-accidents/article.md",
       "rawHash": "8e63d26632d78cad4ff1ea662dd5da2cb015b8f16b96cbfb593fe30cf5484ffc",
       "portableHash": "1dda5ad73871a5470964922a0b2448afdb022e52798d800f2392e199d2b5de53"
     },
     "path-dependence-lock-in": {
       "remoteId": "20261123000134-3cf0fb4",
       "revision": "ad86921f82792ab8c9cbc2d7c000813fbae3253a234502891430f3708127f1d8",
-      "path": "工程学/path-dependence-lock-in/article.md",
+      "path": "engineering/path-dependence-lock-in/article.md",
       "rawHash": "115765448f61198c9b65c17b527e71e3480b91eca8ef316f9fa5a26035d15cbb",
       "portableHash": "bd74d208d0e66f2989a48a737e11bbb140baab06a70e7c54b10c852a6bcfb755"
     },
     "quality-control": {
       "remoteId": "20261123000135-c84b73f",
       "revision": "620acc02908d1cbf035da5cf9fdf03be8d4e6a307a6ecad7f4fceace302b423c",
-      "path": "工程学/quality-control/article.md",
+      "path": "engineering/quality-control/article.md",
       "rawHash": "b0e43e12e88c6716ef3d83e7e5b058d7bedc8fb54c9f174a0442b36e6082e3bb",
       "portableHash": "0db78e551c90459741dbb16f8ac0e545012118d133de3b5aac25d5197d2b8ba0"
     },
     "redundancy": {
       "remoteId": "20261106220002-70f8ba3",
       "revision": "604f094c4a786796950316ceb01d98b31a1d7807de353d6aeb679fe5876ef1fa",
-      "path": "工程学/redundancy/article.md",
+      "path": "engineering/redundancy/article.md",
       "legacyId": "redundancy-backup",
       "legacyMeta": {
         "id": "redundancy-backup",
@@ -1215,126 +1215,126 @@
     "scaling-effects-diseconomies-in-engineering": {
       "remoteId": "20261123000134-27b27d3",
       "revision": "45fe229ffe22ca6cd72ed60f264f038dd530c9cac5118370630fa814a386f026",
-      "path": "工程学/scaling-effects-diseconomies-in-engineering/article.md",
+      "path": "engineering/scaling-effects-diseconomies-in-engineering/article.md",
       "rawHash": "6a7785516d3017915c842c611c539ce096f02202baedfd462f1c97739bf7563b",
       "portableHash": "2019e4d7c543388234f5d10aa5321c39ae01ec16a6eb79af8f742e8856a40051"
     },
     "single-point-of-failure": {
       "remoteId": "20261123000135-d850568",
       "revision": "51ff4181799931aae2de933a0bf595f991eb214fa0e0c5ad1142db892b616751",
-      "path": "工程学/single-point-of-failure/article.md",
+      "path": "engineering/single-point-of-failure/article.md",
       "rawHash": "f78062108b30d05c90d4093ac4f40e715fab7f9f6f900c146c74d10273a33471",
       "portableHash": "a7b76570d9021b88143b583e028de5940da631e580ebbfba4002edecec1a0faa"
     },
     "systems-thinking": {
       "remoteId": "20261123000136-a96b89c",
       "revision": "58026db6ba3b184dad5495c17dc7a15289bf8bdc7ae4e7a6e04d0012372da814",
-      "path": "工程学/systems-thinking/article.md",
+      "path": "engineering/systems-thinking/article.md",
       "rawHash": "58d90a85457a96081aac606a9f2908e58698488a4f22754803a9627cb4edc9d8",
       "portableHash": "16ebbcd7bd4413602ecf621510183787f78ccc8c91e10a6180b6675dd2f5d722"
     },
     "tight-coupling-loose-coupling": {
       "remoteId": "20261123000134-5221485",
       "revision": "6e3d4389779fa556c5c012401f789d395c451582dfcc9efd8b269f2a61bdc06f",
-      "path": "工程学/tight-coupling-loose-coupling/article.md",
+      "path": "engineering/tight-coupling-loose-coupling/article.md",
       "rawHash": "a60899b495b806e6c0f6c3ad9c3fe7a2d79f9adb3193739b54013e33c128a431",
       "portableHash": "fa8a74d0939b37466057695ade17989bcc2b1a65e7d873a24b075ccb3a1620f8"
     },
     "trade-off-analysis": {
       "remoteId": "20261123000136-21448ba",
       "revision": "d70cc495bb44a5535001326d5112ca9fd568f17ffe3329609b9f0e0810d62e62",
-      "path": "工程学/trade-off-analysis/article.md",
+      "path": "engineering/trade-off-analysis/article.md",
       "rawHash": "1a5836e9bc2b129f2deb0fb0cd25fc8554e3ae0ef8dc3e52b8de07623893caa5",
       "portableHash": "c43a7120d831a4d4d89ebb1b27ead4657fa5e324527c0484f9ca8bfd390a830c"
     },
     "adverse-selection": {
       "remoteId": "20261123000123-6f892d8",
       "revision": "56c160c240bf8529346175655a1c8837c7f93f3e2528484aca4e8cb523f4bf7a",
-      "path": "微观经济学/adverse-selection/article.md",
+      "path": "microeconomics/adverse-selection/article.md",
       "rawHash": "f7d7bc1979b362bd29e1bae8c6329c6804d916dbc4355e1568e565f0156c1f20",
       "portableHash": "bc22f8b1db2789c74fbe657ee1f89d93293e3e8809efc06c33488bbf8aa20bf3"
     },
     "agency-costs": {
       "remoteId": "20261123000122-a70201e",
       "revision": "784539691281b0d980b847154906a403d476d9fc937feae8ca45332f401f3d61",
-      "path": "微观经济学/agency-costs/article.md",
+      "path": "microeconomics/agency-costs/article.md",
       "rawHash": "3ded178c73c0133509d122fc40106073bd2063e8fa7768e3ecc620fc2662ad08",
       "portableHash": "12f954f8e8ca4a37cef9d921b23d4333a04b23824c57bcb74fd34ef707aea306"
     },
     "asymmetric-information": {
       "remoteId": "20261123000123-554001e",
       "revision": "22c85b270c75073f0d8b795a298e4387fbec68192ee6e67bcbd7d031472dd76e",
-      "path": "微观经济学/asymmetric-information/article.md",
+      "path": "microeconomics/asymmetric-information/article.md",
       "rawHash": "2998ee8596edcf2b260cc9696cc8c160a3861fc97f4dc86abc280b5044f17f8a",
       "portableHash": "22487d7aa032d5323df42cd96a642f3d42e25b31716a4aa195b5619d6db75e7f"
     },
     "comparative-advantage": {
       "remoteId": "20261123000125-c37b678",
       "revision": "2bac8de46273109f1c5d1dc5d68e24fec75d7915d6022e49ead14d6626471364",
-      "path": "微观经济学/comparative-advantage/article.md",
+      "path": "microeconomics/comparative-advantage/article.md",
       "rawHash": "761a38f4059ee1295b40653baff6d68899c4b5e50cdcdaf960363e22175bd78c",
       "portableHash": "4cbceb9ee7781c60bd09e02aece37a17a7da8d866119e99e0aeeaf4e29bf021e"
     },
     "competitive-destruction": {
       "remoteId": "20261123000121-08e42ae",
       "revision": "8fb35eb25b07e69185747330c7d8633fa15f02115b1219130de3594954b662c2",
-      "path": "微观经济学/competitive-destruction/article.md",
+      "path": "microeconomics/competitive-destruction/article.md",
       "rawHash": "d4c1983b1d7f4f5edd98619975267108296fa7f682cdd03784ac7ad0ab423977",
       "portableHash": "fdb592676c076c3e3a92fdfd82285fca7635ab0aa3cf0993e10e2d2b050731fd"
     },
     "economies-of-scale": {
       "remoteId": "20261123000121-02b55ff",
       "revision": "c0d03f0f7d5a0282daad2534ec0d9dbef6931a334405fcd20dccfbb9bc02cba0",
-      "path": "微观经济学/economies-of-scale/article.md",
+      "path": "microeconomics/economies-of-scale/article.md",
       "rawHash": "4bd60f5b0a71b2ca923cabdada87d67ef7fe8f17a628b8b4df8cda17b9937fdd",
       "portableHash": "2a8ebf8b75d4bd75b2d53e19fc31ef127618c846ce2192d58fb683bae181b7f5"
     },
     "externalities": {
       "remoteId": "20261123000122-5a87d8d",
       "revision": "42543f6ada19a8b5c22d3c25d70f78010e127ae73d94eb7398e7b59f1181c752",
-      "path": "微观经济学/externalities/article.md",
+      "path": "microeconomics/externalities/article.md",
       "rawHash": "f7f27bde05341a2b13ee6cfab7fc471443ab705ef461eb644e3002f906126abc",
       "portableHash": "40a49bc5fe1b56f65fa428ffcd1e1012487de34240440f2fd50717bf266b2995"
     },
     "incentives-economic-view": {
       "remoteId": "20261123000121-e827d3c",
       "revision": "80a1433af5f059fa81c1b55fecc3c57c90c1a248f7b4eda8ed86aa49aecbcd10",
-      "path": "微观经济学/incentives-economic-view/article.md",
+      "path": "microeconomics/incentives-economic-view/article.md",
       "rawHash": "89450b6793fda5008986723f6f8d9e1f91ac10b55e70a914099604c6e747bbc1",
       "portableHash": "43de6c937cd49f08d8691cebed9efcefca798ced39f55ebe431ac91a45591783"
     },
     "marginal-cost-marginal-revenue": {
       "remoteId": "20261123000125-0f6d757",
       "revision": "680368c55a7da3b7295159a4df8fee117cf8b037867eb9aa9254e3cf081c6832",
-      "path": "微观经济学/marginal-cost-marginal-revenue/article.md",
+      "path": "microeconomics/marginal-cost-marginal-revenue/article.md",
       "rawHash": "dfbdd311eb9af7a454b663d3d19ef58d57ebc518cf25c0c84e51dbdd70778afc",
       "portableHash": "a27a15bae4ebc24dd7fd6aa66a8d7837ad49589807994a3cefd39119dc09908e"
     },
     "marginal-utility": {
       "remoteId": "20261123000125-70faa53",
       "revision": "9d379e17f792875401910d9b29682a7b8e735406aaeb863e677c84da80195e8e",
-      "path": "微观经济学/marginal-utility/article.md",
+      "path": "microeconomics/marginal-utility/article.md",
       "rawHash": "11c0bd73afbf4ec36fec87e5e181a45ca2f01f6981f67b45f525402ca43293d3",
       "portableHash": "781a774bf58ab7c1fe531142ae658b055f95e34bb311b484db695b62231bf14d"
     },
     "monopoly-oligopoly": {
       "remoteId": "20261123000123-293a402",
       "revision": "b298bffac3617dbff175fadd27246e9f01cc31c3345ca3ed7206344c2e2cc8dd",
-      "path": "微观经济学/monopoly-oligopoly/article.md",
+      "path": "microeconomics/monopoly-oligopoly/article.md",
       "rawHash": "b91764d86ece5ff0673388ab9188df5518d07abbb4af6e0109ecf095ede58599",
       "portableHash": "3a65f629f9a7fe6cf48b0a229c3a8950890948ce4cbb5d34a41296eac8e88fcd"
     },
     "moral-hazard": {
       "remoteId": "20261123000122-84043f0",
       "revision": "17085b7855855d9043f5b70d3ae038792e2e36e2cb013113d3a29863c3293658",
-      "path": "微观经济学/moral-hazard/article.md",
+      "path": "microeconomics/moral-hazard/article.md",
       "rawHash": "7546580946d5498479bfdc1799bab46748312fbeda9956fc28a2b3a9bbbc77fb",
       "portableHash": "8d374a2e94f6c0f66d3b249051db552d32bad0262cf8057f80111e111e40131a"
     },
     "opportunity-cost": {
       "remoteId": "20261106215959-653265a",
       "revision": "114e85ea1037e694a6e76a9620dd3ece8939d0af3999a52143798f24f45467b2",
-      "path": "微观经济学/opportunity-cost/article.md",
+      "path": "microeconomics/opportunity-cost/article.md",
       "legacyId": "opportunity-cost",
       "legacyMeta": {
         "id": "opportunity-cost",
@@ -1359,49 +1359,49 @@
     "patents-trademarks-franchises": {
       "remoteId": "20261123000123-8c04d5b",
       "revision": "63950d8ed4e1627d6af6bc577dadfeade5a82f8bcf7045c4fdb5732046ba1f96",
-      "path": "微观经济学/patents-trademarks-franchises/article.md",
+      "path": "microeconomics/patents-trademarks-franchises/article.md",
       "rawHash": "5ef3313d816fa46eaba1222516e467604fd7a2c15a9d1a7ee3a0e2e6b647a041",
       "portableHash": "88154c04e111877a67b5a036ed4fd24bd68e51f423f561671d19b9b417dc6c9a"
     },
     "price-discrimination": {
       "remoteId": "20261123000124-92c16bd",
       "revision": "f9aae8d99d115acb4b55ac31b92ab5f5eae04c09b10a991f78103cb1f7bb513e",
-      "path": "微观经济学/price-discrimination/article.md",
+      "path": "microeconomics/price-discrimination/article.md",
       "rawHash": "b6f5b01adf7fa34e301f35c94228233af58908fe39f5206ea8348e296144b699",
       "portableHash": "0bf1dd8913e5a3491d8165e3daab34c6c25eae0d62440f02be9d822d004a60ac"
     },
     "price-elasticity": {
       "remoteId": "20261123000123-726a69f",
       "revision": "5396e7f769c0f3c46cf2950e811e6863cfec28fee5f278c9d1952cb11af17402",
-      "path": "微观经济学/price-elasticity/article.md",
+      "path": "microeconomics/price-elasticity/article.md",
       "rawHash": "08ad72fffb92585cec5d29fd0c1b708366e1ffd4943b7eb0587d263dfbd5001e",
       "portableHash": "94de96d40f8bcffea4c0cfa3591ea6e85607a715a97bf338714e150817030a8d"
     },
     "prisoners-dilemma": {
       "remoteId": "20261123000126-47885e2",
       "revision": "16509aab4585ecf8ad7400ab4db10a17eecbaded0119d4013d6d46a8a94d6c12",
-      "path": "微观经济学/prisoners-dilemma/article.md",
+      "path": "microeconomics/prisoners-dilemma/article.md",
       "rawHash": "9806c9820f522f00daeb1c9c371a142f29c37131f5f95b8cae6cbec11fa6ed1b",
       "portableHash": "391c2523ed9a6fb9be78a174b810a812d2d332c0c978169e9769c3c27c45eb08"
     },
     "rent-seeking": {
       "remoteId": "20261123000125-93f59c8",
       "revision": "4fc9d4e2ceb7b6e650c9722d15d6ec871afd54f50203ee6c9a493c7aa31cea04",
-      "path": "微观经济学/rent-seeking/article.md",
+      "path": "microeconomics/rent-seeking/article.md",
       "rawHash": "1f03552fa4f80ee73ea9e0c43b81504213d1bfb979dd23555bb1362c64a0bebf",
       "portableHash": "b4df2853acd15ac8d36fd93d59acb22a929eb81c7d08030c4d47522f46b4c54c"
     },
     "search-costs": {
       "remoteId": "20261123000125-1bc780f",
       "revision": "23c39eb1544390bc3f6e09b9736af67edc0871ac087dd2c25b915706c1fb563b",
-      "path": "微观经济学/search-costs/article.md",
+      "path": "microeconomics/search-costs/article.md",
       "rawHash": "432e98938f69c8dfbd70a712b16c1c5e96cc8ce8f30fe41bb9d13004a9234d2d",
       "portableHash": "99aebbb124ab814244093ce0cbb10de30cdf664a10c85f946703ab5ea1cc129c"
     },
     "sunk-cost-economic-perspective": {
       "remoteId": "20261106220007-504fcb5",
       "revision": "56e38e6a2a27c061341f3ae38110fd9a55cbf6e2e3f0486041b3f0e80901db8f",
-      "path": "微观经济学/sunk-cost-economic-perspective/article.md",
+      "path": "microeconomics/sunk-cost-economic-perspective/article.md",
       "legacyId": "sunk-cost",
       "legacyMeta": {
         "id": "sunk-cost",
@@ -1426,28 +1426,28 @@
     "supply-and-demand": {
       "remoteId": "20261123000123-049408f",
       "revision": "54b68fccd7b2c9c1f983e2d36c8d0c841e86d7aaa9c9cde030edcee3a10f0480",
-      "path": "微观经济学/supply-and-demand/article.md",
+      "path": "microeconomics/supply-and-demand/article.md",
       "rawHash": "a9dc7ac1084f734baef0d2e4495d19816d71aedc27915d934047587e151c4f2d",
       "portableHash": "0076886031a3e6264e84815db11635339c75938b9295fb2dcb347d3d3a0f1657"
     },
     "surfing-model": {
       "remoteId": "20261123000125-9c3a833",
       "revision": "c19a801faee0e7101ef479228daa77507419d8b95102c06577277fcb00b55fe9",
-      "path": "微观经济学/surfing-model/article.md",
+      "path": "microeconomics/surfing-model/article.md",
       "rawHash": "122421e46e457380460988c4b81d179d19278b0e3beacb8d5478443963b64ce5",
       "portableHash": "71e4ffc00a726eb4e1aa2cd1cf3042c9390edd3579653430f2452ebfc57287e7"
     },
     "transaction-costs": {
       "remoteId": "20261123000126-a6db808",
       "revision": "21b8ef28f06692b503a4cbcd0307fc4176fe0b7c3bf88519a3ce745fa9623135",
-      "path": "微观经济学/transaction-costs/article.md",
+      "path": "microeconomics/transaction-costs/article.md",
       "rawHash": "d2a67ff8a81749f01cf81eddbf490ebe5434da8c4e53bbaa38a6e8a7defa5118",
       "portableHash": "58a9030bf1e21ce42fbef1b157d37bff0b5f2509f6d0acce92661c53d3c8326b"
     },
     "analysis-paralysis": {
       "remoteId": "20261106215938-a6781ac",
       "revision": "a60ae90fa6b2de4a693ee35a02d80c10af33115d57feff39c38ab28515df6ab5",
-      "path": "心理学/analysis-paralysis/article.md",
+      "path": "psychology/analysis-paralysis/article.md",
       "legacyId": "analysis-paralysis",
       "legacyMeta": {
         "id": "analysis-paralysis",
@@ -1472,21 +1472,21 @@
     "anchoring-bias": {
       "remoteId": "20261123000115-f840dbc",
       "revision": "2ffaf04dc630fe75c0cd88f1c51f03b7f2d484b11e0162e3f0abdb5d52f4f1b4",
-      "path": "心理学/anchoring-bias/article.md",
+      "path": "psychology/anchoring-bias/article.md",
       "rawHash": "0236c9e7bb981eac59e98998060da7f951c160c32758cb97ff5ed6eb6bc8ef7e",
       "portableHash": "0f38e792882f1e2fd53d5bd7128d44fa8f8214d82493218b0e65ff3df6347c7b"
     },
     "authority-misinfluence-tendency": {
       "remoteId": "20261123000111-bf4c4e7",
       "revision": "81ece901acbb89d790ed3c4e343a2b6685035dfe0172812ada757b5e20720db7",
-      "path": "心理学/authority-misinfluence-tendency/article.md",
+      "path": "psychology/authority-misinfluence-tendency/article.md",
       "rawHash": "ccb1b106ba56a66b3dea16b81591e832ccc7529d9beb265060e1355c56306d9a",
       "portableHash": "05b9a0e68afae9ade4c3242634f42261c0ca7abeb909b1f29ed9c6fe6fd59d7b"
     },
     "availability-misweighing-tendency": {
       "remoteId": "20261106215938-6a54d0f",
       "revision": "0cdb2ab44175738f3e60a8b3e303b7fa577cd1276ab2ad9657007a8ffdd8ce28",
-      "path": "心理学/availability-misweighing-tendency/article.md",
+      "path": "psychology/availability-misweighing-tendency/article.md",
       "legacyId": "availability-bias",
       "legacyMeta": {
         "id": "availability-bias",
@@ -1511,7 +1511,7 @@
     "barnum-effect": {
       "remoteId": "20261106215939-2b2e8cb",
       "revision": "a1d8f1fa8387e9a69e2a171d573e7ee8530fe19f109f9ab9667b371b0199b289",
-      "path": "心理学/barnum-effect/article.md",
+      "path": "psychology/barnum-effect/article.md",
       "legacyId": "barnum-effect",
       "legacyMeta": {
         "id": "barnum-effect",
@@ -1536,7 +1536,7 @@
     "confirmation-bias": {
       "remoteId": "20261106215942-d432263",
       "revision": "82727a5eb060ed742186a645937812ec86e64d75672eca9310ea8fc716719c20",
-      "path": "心理学/confirmation-bias/article.md",
+      "path": "psychology/confirmation-bias/article.md",
       "legacyId": "confirmation-bias",
       "legacyMeta": {
         "id": "confirmation-bias",
@@ -1561,21 +1561,21 @@
     "contrast-misreaction-tendency": {
       "remoteId": "20261123000114-cb630e0",
       "revision": "f582816de8f6cdaeb3d1073221288c5a8c135491463a9588b0d98a71aaedef8c",
-      "path": "心理学/contrast-misreaction-tendency/article.md",
+      "path": "psychology/contrast-misreaction-tendency/article.md",
       "rawHash": "26792bfc361d999f5b24c6781b7f64c7f0380d84423aa5d7be993e998eb51503",
       "portableHash": "985d14a40f54858f9dedd082f8a19bb55e7086dca724ca076048c52726501649"
     },
     "curiosity-tendency": {
       "remoteId": "20261123000112-46ccd43",
       "revision": "9001fce0ec9de4a547cadfc76b7c9ab8590a549d494d30e05193f600b379a104",
-      "path": "心理学/curiosity-tendency/article.md",
+      "path": "psychology/curiosity-tendency/article.md",
       "rawHash": "8216c1944031629818455dea6175f1e7d5b4237d72f9d6aa569220465bd00fc1",
       "portableHash": "ccde0a924510013342e7279224bbb59e08224e2083ef9d236b8b8fb2847f5079"
     },
     "curse-of-knowledge": {
       "remoteId": "20261106215944-296112c",
       "revision": "9eb7a223e0db35f538f88646e99cd9eed5260d7bf17dbf7ac0e91c5723aa6946",
-      "path": "心理学/curse-of-knowledge/article.md",
+      "path": "psychology/curse-of-knowledge/article.md",
       "legacyId": "curse-of-knowledge",
       "legacyMeta": {
         "id": "curse-of-knowledge",
@@ -1594,41 +1594,41 @@
         "created_at": "2026-09-30T11:41:05.773Z",
         "updated_at": "2026-09-30T11:41:05.773Z"
       },
-      "rawHash": "042cbae72867971ae0d8ee5fbcddaf3f852f3062679116ac6cc28ea6c5c099e9",
+      "rawHash": "85c98c40d0030935fe96b83167977d72e2ddcae8e410b4efe050b9cbc1442a2e",
       "portableHash": "19d6b02a1ebb5018a961ad71f5c333fe912d614455410d37b6f5730ff2192c7a"
     },
     "deprival-superreaction-tendency": {
       "remoteId": "20261123000111-c51f449",
       "revision": "f4b82e5587a651f789e0fc3db329025c4f5293d1d37ebc52bcc19b91cded0811",
-      "path": "心理学/deprival-superreaction-tendency/article.md",
+      "path": "psychology/deprival-superreaction-tendency/article.md",
       "rawHash": "ff4948cbe6a488aedfc561865c5226fb0be8cce476881df5671bfd414e9ae992",
       "portableHash": "cfaecddc8d45a264c796335245153cf28af6976a5473ef6d2228e1b6e1f2049c"
     },
     "disliking-hating-tendency": {
       "remoteId": "20261123000114-c7d2a03",
       "revision": "3e78473f224bd25ac337695980ab840fec4ce803d27d09749bc77064c7e37da6",
-      "path": "心理学/disliking-hating-tendency/article.md",
+      "path": "psychology/disliking-hating-tendency/article.md",
       "rawHash": "a26e2273c4fb17475eb2780a837e185a5331fa30988f4117b8b655ca15bb61bf",
       "portableHash": "8e72c3b7ae62bfdcf756a7fc28cd33207e9ac5a11a824e45a6e7447aa377e563"
     },
     "doubt-avoidance-tendency": {
       "remoteId": "20261123000112-c935d0f",
       "revision": "40ed833e2cd835eee0484762d8dfc132dcb05510eaf51c49c91dccec59d199d0",
-      "path": "心理学/doubt-avoidance-tendency/article.md",
+      "path": "psychology/doubt-avoidance-tendency/article.md",
       "rawHash": "712517a82f5ac82847b8e32fd0ecb1793f9eb065242e5152d3370b7fd4fe7836",
       "portableHash": "c377fe19e2668704c8397432441581c34b4a7a62ac2105cde8a39d1ed5f2c227"
     },
     "drug-misinfluence-tendency": {
       "remoteId": "20261123000116-d6897bb",
       "revision": "982cfb7deda0348555766cd32e85638d5005533e0ca51065a05ddd89c7531525",
-      "path": "心理学/drug-misinfluence-tendency/article.md",
+      "path": "psychology/drug-misinfluence-tendency/article.md",
       "rawHash": "b3c38fd2944a800737c6fb6bf07c6e217ec4ea25e4955672a62b9ca41e8abf2e",
       "portableHash": "01194c17596143dd6f60d626509beadaf3b6f0e282598375e3fae54c4615058a"
     },
     "echo-chamber": {
       "remoteId": "20261106215945-3472b57",
       "revision": "29b069fd2199c44ede8526e8b8c4a39c19083c4f04378b7190959d682d9dce41",
-      "path": "心理学/echo-chamber/article.md",
+      "path": "psychology/echo-chamber/article.md",
       "legacyId": "echo-chamber",
       "legacyMeta": {
         "id": "echo-chamber",
@@ -1647,13 +1647,13 @@
         "created_at": "2026-09-30T11:41:05.773Z",
         "updated_at": "2026-09-30T11:41:05.773Z"
       },
-      "rawHash": "a566f64d24992e78257e89ec65a17c4831fd268dae11f5187b3770cf660f8b3e",
+      "rawHash": "58a28404f859958d28fe3a5970a09d335fe39687465b87aa745f10683f780319",
       "portableHash": "0f680716f767b2f59bc5a07894ef5b5443e62824e37f5d1dd2892e5098ca4fb7"
     },
     "endowment-effect": {
       "remoteId": "20261106215946-30626a7",
       "revision": "223be8a6b368f4a62b267ffe2e7b53c3c7ca1826a6d65d27996877364bed2019",
-      "path": "心理学/endowment-effect/article.md",
+      "path": "psychology/endowment-effect/article.md",
       "legacyId": "endowment-effect",
       "legacyMeta": {
         "id": "endowment-effect",
@@ -1678,21 +1678,21 @@
     "envy-jealousy-tendency": {
       "remoteId": "20261123000113-64ad684",
       "revision": "633082c2e4ecbadfaac2f8a085a20438d3243c906518d10b4c0d6f0b30390277",
-      "path": "心理学/envy-jealousy-tendency/article.md",
+      "path": "psychology/envy-jealousy-tendency/article.md",
       "rawHash": "7130245bdb82012e1e8a411f892c510d3f3005807a5b7d08e053f426acaae7d8",
       "portableHash": "3c19a53c8c5b22f068d2a8edb07534fe046029a3d1530c4dcc5e00dee98672d2"
     },
     "excessive-self-regard-tendency": {
       "remoteId": "20261123000111-991a697",
       "revision": "5a0da94ccd75660e6ceafd06b03264693f33d20aaf30329e59a87759c3c0c13c",
-      "path": "心理学/excessive-self-regard-tendency/article.md",
+      "path": "psychology/excessive-self-regard-tendency/article.md",
       "rawHash": "8578732b5bb5064cafa6143a1a111b40e535513e1a9ff17f222d3f458cc33964",
       "portableHash": "1e408f39cbc97e248e5daee80ddee3916f94aa1987f56d803d7453cf6ee39ca0"
     },
     "false-consensus-effect": {
       "remoteId": "20261106215948-578f4cc",
       "revision": "da9468eba50268dd45db58d417fe55fd3677e79c71045be82bf103b001c3e05a",
-      "path": "心理学/false-consensus-effect/article.md",
+      "path": "psychology/false-consensus-effect/article.md",
       "legacyId": "false-consensus-effect",
       "legacyMeta": {
         "id": "false-consensus-effect",
@@ -1711,13 +1711,13 @@
         "created_at": "2026-09-30T11:41:05.779Z",
         "updated_at": "2026-09-30T11:41:05.779Z"
       },
-      "rawHash": "adb0083bba51b9541463045110cbe6d779786c9fec84b277848352d6a85fbe11",
+      "rawHash": "89ca4c1276e07ce798a33acf0088e82a52351ec2769c67e2cc556153759f40fc",
       "portableHash": "e476ab0a7d05561033eaf5f4bc2add45b062df8d0636fd089ca61e5b66a6b6c9"
     },
     "frequency-illusion": {
       "remoteId": "20261106215950-51b2a4b",
       "revision": "76e92db5afa40bb4adfd22dca4713677b8beba0e3c3219da16be010da6f7c611",
-      "path": "心理学/frequency-illusion/article.md",
+      "path": "psychology/frequency-illusion/article.md",
       "legacyId": "frequency-illusion",
       "legacyMeta": {
         "id": "frequency-illusion",
@@ -1742,7 +1742,7 @@
     "fundamental-attribution-error": {
       "remoteId": "20261106215950-4691a55",
       "revision": "c9fb912cd2a2689a0ec520df9858779edf2de8166888e29631ad3c77e4090c2b",
-      "path": "心理学/fundamental-attribution-error/article.md",
+      "path": "psychology/fundamental-attribution-error/article.md",
       "legacyId": "fundamental-attribution-error",
       "legacyMeta": {
         "id": "fundamental-attribution-error",
@@ -1767,14 +1767,14 @@
     "herding-behavior": {
       "remoteId": "20261123000116-dbb339b",
       "revision": "a0b542b959fb845ea1485ac86639fe134321ad341d0ffe34b265159ceb57934c",
-      "path": "心理学/herding-behavior/article.md",
+      "path": "psychology/herding-behavior/article.md",
       "rawHash": "0b1a4387a629b1e0cb159231cc3a5d71c3e96cdcd7c519065ac6ab5c0b5afef8",
       "portableHash": "2e7fde69a6fb91e86d7865089b9e79d03a1407dad4a9619b20cf788642df5e4c"
     },
     "illusion-of-truth": {
       "remoteId": "20261106215954-1b624ae",
       "revision": "33456fcb52d9b75a552bfb8f4a0371e5b38d8ad6197e01c408da6472d026ffbf",
-      "path": "心理学/illusion-of-truth/article.md",
+      "path": "psychology/illusion-of-truth/article.md",
       "legacyId": "illusion-of-truth",
       "legacyMeta": {
         "id": "illusion-of-truth",
@@ -1799,63 +1799,63 @@
     "inconsistency-avoidance-tendency": {
       "remoteId": "20261123000110-a66486c",
       "revision": "4bb16d139f720714fe62a0294b553a8c76a779a79c9d6f88c3c875b789233acb",
-      "path": "心理学/inconsistency-avoidance-tendency/article.md",
+      "path": "psychology/inconsistency-avoidance-tendency/article.md",
       "rawHash": "b167a679daccc000f0609a62df8c69338eede60ed840b424c17b7c2cb32e21f0",
       "portableHash": "49c77fcc326a6b3471efd0b762c88a45d3de639b35721cfee4b376d5fe2e52ab"
     },
     "influence-from-mere-association-tendency": {
       "remoteId": "20261123000111-bfa2eab",
       "revision": "50caebbcbe735ef0d8f2ba2725085eacad0fe3580a60e096849c8b636e642355",
-      "path": "心理学/influence-from-mere-association-tendency/article.md",
+      "path": "psychology/influence-from-mere-association-tendency/article.md",
       "rawHash": "547823b54e76420120b92c49b0d7fbf7bf9b286462aaabdcbd507a1ee32a6c25",
       "portableHash": "99b1c985ac864ceb8ecece9d62f4841ebc80cbdd34498bef1935d790521803a3"
     },
     "kantian-fairness-tendency": {
       "remoteId": "20261123000116-19cb42b",
       "revision": "fd0c263b0792901745da8f4a32d6030a051f2bc34a1232b2fba01d799d9918ed",
-      "path": "心理学/kantian-fairness-tendency/article.md",
+      "path": "psychology/kantian-fairness-tendency/article.md",
       "rawHash": "b7b4d2f327b734892fe6d86ecebc52a959c14d0405e3873a1a93850ada3ddd34",
       "portableHash": "8b13cd6fad0f3cd28d3722e60d2ff8613d264c76480c0dd575d7f4724eae4be9"
     },
     "liking-loving-tendency": {
       "remoteId": "20261123000113-bb5dd95",
       "revision": "3f8f683813ac2af596176183ab34ef51f3d88f5352784d41cfdba13bc9ddcc94",
-      "path": "心理学/liking-loving-tendency/article.md",
+      "path": "psychology/liking-loving-tendency/article.md",
       "rawHash": "a5c3e7c756e8351e8cf9c64a5a79ab77c8bd4145f747afc6f87b7a73281a1434",
       "portableHash": "ac92b486182745183097c3ecdf22504425313f1049d7f85e15a73dc7ce28a2bd"
     },
     "lollapalooza-tendency": {
       "remoteId": "20261123000111-2bb34d3",
       "revision": "5cc3c05666d768caf8559d8e49d83368e31887316aa0f407417ab83261945c0a",
-      "path": "心理学/lollapalooza-tendency/article.md",
+      "path": "psychology/lollapalooza-tendency/article.md",
       "rawHash": "750e4dc5b43c80cfefe40fb22d5be02ace8f3139491acd74ca4d42e6213dabf2",
       "portableHash": "2f5119a2248499abbecdfb9b998d6fb8e7bc9e75d751d693adf7f1331c46e03a"
     },
     "mental-accounting": {
       "remoteId": "20261123000115-66181fa",
       "revision": "b7d779bd506ba8aefd8e0ded219502a2fbeecbb91291b657266450e5bbde96a2",
-      "path": "心理学/mental-accounting/article.md",
+      "path": "psychology/mental-accounting/article.md",
       "rawHash": "aa2531e1574334b17c0a41b31866c9873b55a3cce3033f196258130c2ed5f4e7",
       "portableHash": "9edfa825c4923a44de5a4b0f05b99fe110a913b5097aaae8b3aa9446075f1c6a"
     },
     "narrative-fallacy": {
       "remoteId": "20261123000114-40e3829",
       "revision": "4890a9834c6f561f20b8947cdbaecd017840817cf5ed33515d529f2c28d3383e",
-      "path": "心理学/narrative-fallacy/article.md",
+      "path": "psychology/narrative-fallacy/article.md",
       "rawHash": "134e6f0f1652ab282dab2f17e6892358784274537172b88bb8771d69f8a1f6f1",
       "portableHash": "b43aaac986ab0a93a48a5498c2e178777af1d81add1d2105f7bbe9b71ee8b995"
     },
     "overoptimism-tendency": {
       "remoteId": "20261123000112-abb9987",
       "revision": "ec84b7572cecec31fcf2d2b28f214be6646414215eac1268cfbf8ec83d5fdc5d",
-      "path": "心理学/overoptimism-tendency/article.md",
+      "path": "psychology/overoptimism-tendency/article.md",
       "rawHash": "0145a8143a6477184f7129e8c0bce6f049562811d0920ae887e8c5a2149e84ac",
       "portableHash": "cec91f2c88b2f28d783f391760f36212518f0d30a58885b6165b138964afcef6"
     },
     "planning-fallacy": {
       "remoteId": "20261106220001-32b7477",
       "revision": "c87ca9784b0131301a8dd5393311cbea3a8c819fdf7efa4677127882950baf3d",
-      "path": "心理学/planning-fallacy/article.md",
+      "path": "psychology/planning-fallacy/article.md",
       "legacyId": "planning-fallacy",
       "legacyMeta": {
         "id": "planning-fallacy",
@@ -1880,42 +1880,42 @@
     "reason-respecting-tendency": {
       "remoteId": "20261123000115-7aae750",
       "revision": "73f97f946daf68e2daa505911c6d7fd46124b2a2a2c35b7de4c9b24cb0dd5557",
-      "path": "心理学/reason-respecting-tendency/article.md",
+      "path": "psychology/reason-respecting-tendency/article.md",
       "rawHash": "0bc523293210bde964bb77fdf5d2ea5b361cca6139386eb05beb5481f518add9",
       "portableHash": "f70ac4a90a540747ae5ca5e272b6706e141162d804a629872a86d4ad761979ae"
     },
     "reciprocation-tendency": {
       "remoteId": "20261123000113-cb5cb23",
       "revision": "ffe5db8e696b0fc9008a3c1a65c7bd599bc6fc858725d6f70a8e3a7d206b6d96",
-      "path": "心理学/reciprocation-tendency/article.md",
+      "path": "psychology/reciprocation-tendency/article.md",
       "rawHash": "33a50871109718c2f103a80b3aceeb5779690a190964f6504e8d7881f38f4543",
       "portableHash": "9015ea76acba354b91e6c603c17fa6ed57ddbc45862bea39f9d798577429da78"
     },
     "reward-and-punishment-superresponse-tendency": {
       "remoteId": "20261123000111-a5b8c11",
       "revision": "7b844d436c9125b1ace1a7f62c4c685d3dcfbc1f88fc2d8a9ccadf575168d767",
-      "path": "心理学/reward-and-punishment-superresponse-tendency/article.md",
+      "path": "psychology/reward-and-punishment-superresponse-tendency/article.md",
       "rawHash": "f0f08539d7a1f1ae775b315244e0293803d14e7147d6338b5b7a9ba18b75237c",
       "portableHash": "edaeb78178002e28104a005086090fd40405b08ad59797d4e7e7c242975e4b53"
     },
     "senescence-misinfluence-tendency": {
       "remoteId": "20261123000116-0662c2c",
       "revision": "536c5edc9db8010f33175376a07320981910615006ae84a560b35cb6ec461883",
-      "path": "心理学/senescence-misinfluence-tendency/article.md",
+      "path": "psychology/senescence-misinfluence-tendency/article.md",
       "rawHash": "950a1fec1544cb0f784dc333a54a6f4f3e2979a35c3d2e9ddd15de1e9b1457b4",
       "portableHash": "5bfb4452442b9b5f6c0dd7ceccf0f33ed7912699fb62bce508d347295537be88"
     },
     "simple-pain-avoiding-psychological-denial": {
       "remoteId": "20261123000112-f45c402",
       "revision": "d955503816f3d2e70c65cf61c734f74e53fb6d2b2dfc3999b6a1bea0d19908f1",
-      "path": "心理学/simple-pain-avoiding-psychological-denial/article.md",
+      "path": "psychology/simple-pain-avoiding-psychological-denial/article.md",
       "rawHash": "da9a5602a82c78a3850b0c6ae685d26c964cdeece5a25877b940d6ac3e35697e",
       "portableHash": "1b81325d942b3b6d337ff415ae9d51783c5f73a64ecd548dc23d4d0e0b50940a"
     },
     "social-desirability-bias": {
       "remoteId": "20261106220006-9f5a7fb",
       "revision": "ec4a9ef1d87e0d59230e2a99cfa9d3d1255f665a496db58490f2107282a8db28",
-      "path": "心理学/social-desirability-bias/article.md",
+      "path": "psychology/social-desirability-bias/article.md",
       "legacyId": "social-desirability-bias",
       "legacyMeta": {
         "id": "social-desirability-bias",
@@ -1934,34 +1934,34 @@
         "created_at": "2026-09-30T11:41:05.778Z",
         "updated_at": "2026-09-30T11:41:05.778Z"
       },
-      "rawHash": "8c3f34c665d324ab66ac4411c28af4e5e14091dd97b249f2a03a87cbd3ec2ce3",
+      "rawHash": "e58d51a27370fc49770313d8af747427b73c6b185a57241a013a3633c8b9d14f",
       "portableHash": "b10c84bd779251b2b4a62901b5b86d791596d8785cf136fc9e199e81f3c1b5a4"
     },
     "social-proof-tendency": {
       "remoteId": "20261123000110-7a2db80",
       "revision": "cdd1ac3a72e4ce958bb6f503638db4e4fcfbcca8433f567f18455b84e4cc7ef9",
-      "path": "心理学/social-proof-tendency/article.md",
+      "path": "psychology/social-proof-tendency/article.md",
       "rawHash": "4f11208c6bf3403b781d56d2f1d26a08599b3ead191c11809c692e8bf2ccfff6",
       "portableHash": "e4eb6362d0f667195edcea65b35bd599b04eefb9ade8b130a2cb08c258ae2817"
     },
     "stress-influence-tendency": {
       "remoteId": "20261123000114-53a0fb1",
       "revision": "c9bd3fa71b0845422fbc89e8e049e8def27b86071207900e6befaee75989f44a",
-      "path": "心理学/stress-influence-tendency/article.md",
+      "path": "psychology/stress-influence-tendency/article.md",
       "rawHash": "cbd6a8691f3eb8f408da4b33c61c1bb48ad6eb1ad2d351f2d5e960e316f6189a",
       "portableHash": "1ce2069eec0242364db6830cea39247f91baa8b15d5810ddfa73f69e264c0b42"
     },
     "sunk-cost-fallacy": {
       "remoteId": "20261123000112-ed266a5",
       "revision": "7d252b8e2a12b855379ed46f99169dde2b84a570aa3a86d069d65c0ce63fc334",
-      "path": "心理学/sunk-cost-fallacy/article.md",
+      "path": "psychology/sunk-cost-fallacy/article.md",
       "rawHash": "5afcf171ca7d689b449b4e39364f7a3b21fb32d49139ef2445f3167435e6742e",
       "portableHash": "721eb29bc43a81f933a469e43b3ad6c36d11c91b3ee098e37846447d2c9b7cb1"
     },
     "survivorship-bias": {
       "remoteId": "20261106220007-3436659",
       "revision": "9d00955715b623d0ff6a96bcc0e7776df3b13caf6025db1f60d09aaa736b6484",
-      "path": "心理学/survivorship-bias/article.md",
+      "path": "psychology/survivorship-bias/article.md",
       "legacyId": "survivorship-bias",
       "legacyMeta": {
         "id": "survivorship-bias",
@@ -1986,21 +1986,21 @@
     "twaddle-tendency": {
       "remoteId": "20261123000116-94be1d0",
       "revision": "1d19fcf0edcf49d8b499615ecc41e637db167f2ac351cc4321760d3dcf2b19da",
-      "path": "心理学/twaddle-tendency/article.md",
+      "path": "psychology/twaddle-tendency/article.md",
       "rawHash": "6d3615d7f547ceea1f23dd320e428ae9c04bb4e3354c5c5c76c733bb6cdbb9c9",
       "portableHash": "c8b9ae46a35ff1a83e99d4b9cb754abfaa272cd695d2262eaacc3519f588982c"
     },
     "use-it-or-lose-it-tendency": {
       "remoteId": "20261123000116-b73dcf3",
       "revision": "6397f12855fe1435d3e99157d348c4e85afa69ab9c65be03cf855fd1ccb56662",
-      "path": "心理学/use-it-or-lose-it-tendency/article.md",
+      "path": "psychology/use-it-or-lose-it-tendency/article.md",
       "rawHash": "390ce12c04556436d118c34457dd4671be2528534975ae0143847257e4d13c5d",
       "portableHash": "d3c1dd04c03daa1f9bf56cfe73bceb024114b996ecc7c8e86ccce854617d1204"
     },
     "zero-risk-bias": {
       "remoteId": "20261106220008-0c79432",
       "revision": "b050b0ede532e58cccfcb4e16cbc21832440bb89cf2bd24053cf0fff61f2f281",
-      "path": "心理学/zero-risk-bias/article.md",
+      "path": "psychology/zero-risk-bias/article.md",
       "legacyId": "zero-risk-bias",
       "legacyMeta": {
         "id": "zero-risk-bias",
@@ -2025,63 +2025,63 @@
     "independence": {
       "remoteId": "20261123000152-b8412a6",
       "revision": "00b272e83c889ba5f5ba30a72ffd03ae34fc060a3785d24e5cdd3039973afbff",
-      "path": "投资原则与品格/independence/article.md",
+      "path": "investment-principles-and-character/independence/article.md",
       "rawHash": "0a7bdf83cf70603bbcb81359435cc3a2e37eeaac803a16450e6f6c5becb1b723",
       "portableHash": "5fc2f71a92b10b5853c6d042e5d8dfedba56c7c17557dea7a7e2a54a16b1e409"
     },
     "lifelong-learning": {
       "remoteId": "20261123000152-e102aa3",
       "revision": "31b7014d1bb648fd90bc3bb02a52e6021845ab87dcc85adc3c37bd7bd3234851",
-      "path": "投资原则与品格/lifelong-learning/article.md",
+      "path": "investment-principles-and-character/lifelong-learning/article.md",
       "rawHash": "59c7c6810fce911dcbe774db11ae5fef520604f131494d93b8b108be56686523",
       "portableHash": "a310604367eeffe8fb47ca33c8781e5a595e8078a6242df8bd77e4ad1680ba23"
     },
     "patience-discipline": {
       "remoteId": "20261123000153-71e286b",
       "revision": "e12b51a2da42feeb7ee07da0be70ac432dcf56f851414fdbd77c15f66935d7ea",
-      "path": "投资原则与品格/patience-discipline/article.md",
+      "path": "investment-principles-and-character/patience-discipline/article.md",
       "rawHash": "29a6acd8de3ab91bc7e6369daff401d0099381d7daa05712abc059c65f67fcb5",
       "portableHash": "6b6ca65b9009be66fc443165e6c7d813a7e4b49efeb55bf6fd3320e0118f682d"
     },
     "risk-first": {
       "remoteId": "20261123000152-64b3599",
       "revision": "77669ca71fa97f99001c9aa4af981a7f67242359e004035b8dd4c33105e570a0",
-      "path": "投资原则与品格/risk-first/article.md",
+      "path": "investment-principles-and-character/risk-first/article.md",
       "rawHash": "851b5149b115c659601a9c4326caf8d21882b2f3e33e01e01e50ef635d46f025",
       "portableHash": "a2f5ce9cd9b73e695ed1d06af495e31cba309ba58861d4da15415815fbd7e7ef"
     },
     "bet-seldom-bet-big": {
       "remoteId": "20261123000144-5c41b75",
       "revision": "a4a2674547d477ba49b33ef0c858d5ecc1a1dd44de128a2aab9875e544df23cc",
-      "path": "投资学与金融学/bet-seldom-bet-big/article.md",
+      "path": "investing-and-finance/bet-seldom-bet-big/article.md",
       "rawHash": "262dad5b873b0310342700421be3e37987093961d9f4414d8aeaf7e99144bbdc",
       "portableHash": "e47d367e1c8ccbea209dfe3bd2658116b6eef2d93b65f0711ea0a2f09d3bd4a1"
     },
     "circle-of-competence": {
       "remoteId": "20261123000143-dbb790a",
       "revision": "151d44615047de4a367ef100f8bad8f89218665275d709edf6c07c8461c69684",
-      "path": "投资学与金融学/circle-of-competence/article.md",
+      "path": "investing-and-finance/circle-of-competence/article.md",
       "rawHash": "2712c0a837d61d6ddbbe4f83013a2b8d70f471d474cf1a4b39cb9bea33f5a199",
       "portableHash": "009300700dada1766bb1e5215c1a77b4c5c4f19378d82b8728065d7ffbe6a80b"
     },
     "discounted-cash-flow": {
       "remoteId": "20261123000144-4420f9c",
       "revision": "85318a0d1e55b632b23b6ec950149868df27138f12166f05594c8e62da652e41",
-      "path": "投资学与金融学/discounted-cash-flow/article.md",
+      "path": "investing-and-finance/discounted-cash-flow/article.md",
       "rawHash": "d8f58533171c5e7086ecaf76391fd2d4474b43a2c49d8ddda1f9bc377838daa7",
       "portableHash": "bc9f2174df70c38c1038758ef56253e5ef140abd3d88df9919caf46c8eb6fc38"
     },
     "intrinsic-value": {
       "remoteId": "20261123000145-2200c7b",
       "revision": "3325acdba6702b30af73ea7652dfb00bdfa5da349df485564b456c297d3b5a69",
-      "path": "投资学与金融学/intrinsic-value/article.md",
+      "path": "investing-and-finance/intrinsic-value/article.md",
       "rawHash": "de75309adda1ee90260fee99785d6fdf919515e0b3f890b5952b03f89a413d6e",
       "portableHash": "bf02b52eb41f93aedb76b6a76ffbaeb9a82e695fd49d22080b9b193107d02036"
     },
     "margin-of-safety": {
       "remoteId": "20261106215957-cdd20b4",
       "revision": "a2fda8d58aa8e4ead414b7cbcc317fbc96dd8d1ae9f61c14186bb56ad4e0ce79",
-      "path": "投资学与金融学/margin-of-safety/article.md",
+      "path": "investing-and-finance/margin-of-safety/article.md",
       "legacyId": "margin-of-safety",
       "legacyMeta": {
         "id": "margin-of-safety",
@@ -2106,91 +2106,91 @@
     "mr-market": {
       "remoteId": "20261123000144-5999df5",
       "revision": "9b5befe415f2dd18ca6db606b8bc163a3ee8ca2d94e00280df467bef70ee3721",
-      "path": "投资学与金融学/mr-market/article.md",
+      "path": "investing-and-finance/mr-market/article.md",
       "rawHash": "3afd551094a0a914f434c6f7e8894a78c74a421f84a3816422ac49d42fdf8269",
       "portableHash": "c55b01bbb01b2eb83adf033ff24d3714e105478227b70b4bc2b33c9530527cfc"
     },
     "pari-mutuel-system": {
       "remoteId": "20261123000144-b6d7e1e",
       "revision": "6066de1665b02fc7e8d9f26ece818bcda2a30575c3763babddb9e251c5037fb6",
-      "path": "投资学与金融学/pari-mutuel-system/article.md",
+      "path": "investing-and-finance/pari-mutuel-system/article.md",
       "rawHash": "963f7a9b7cbbcef2e2aad8ed926c9a2558fb63f0ca0218e0729dc797c363f02b",
       "portableHash": "be1d1e1cb18ad39ce9220828319c2a21ddfc0c7b04392d9036ce9b24a811d064"
     },
     "sit-on-your-ass-investing": {
       "remoteId": "20261123000144-5360188",
       "revision": "d74c4422952058c7ee4e9cf03d6d6e186e8ef6aa64e92a289c14b9d962c46532",
-      "path": "投资学与金融学/sit-on-your-ass-investing/article.md",
+      "path": "investing-and-finance/sit-on-your-ass-investing/article.md",
       "rawHash": "df78c3f1b1039f890604a0b2914e237e20b25593ccaca44b03cabff69a2152e3",
       "portableHash": "349067d0993b7136b149877de69f1080edabf9878ceb94f776e87af4706978df"
     },
     "too-hard-pile": {
       "remoteId": "20261123000145-bb1b0cb",
       "revision": "4271ec63474d137ddf19ffc7dbeb8635be3a09d539efcf374d852af5b324b685",
-      "path": "投资学与金融学/too-hard-pile/article.md",
+      "path": "investing-and-finance/too-hard-pile/article.md",
       "rawHash": "8f7deb992b5463913cbc117413ca7b7b6388c098caf75b4eb647971dc71727b0",
       "portableHash": "83cc434f863b2facee5204b48a217c2e924e2ec1b0f5668233cb5a4a6c594dc1"
     },
     "arithmetic-expected-value": {
       "remoteId": "20261123000121-82366e6",
       "revision": "b20d01f96c8761a4227ac0fb63ba466432fcc2d7deb1b3ea1490322f5ca5b6db",
-      "path": "数学与统计学/arithmetic-expected-value/article.md",
+      "path": "mathematics-and-statistics/arithmetic-expected-value/article.md",
       "rawHash": "8825a3f9048a8e998c0aeef0794f0f8936d9671691e88f28793bec3c2ae75bbf",
       "portableHash": "7633c580b4c349a4329b161ee61d02b2bacfa99fad9c50ff7598b8edee8dd357"
     },
     "asymmetry-convexity": {
       "remoteId": "20261123000118-5cfe75d",
       "revision": "4176c2296c4e8bc3c90eeabd6cf880ba96f1392ff9d84f5d289a83a71d002c73",
-      "path": "数学与统计学/asymmetry-convexity/article.md",
+      "path": "mathematics-and-statistics/asymmetry-convexity/article.md",
       "rawHash": "41bb06ed0ad327ba7f260aa0882de3c0f3ba3695cb9f3272ce455903da012c8e",
       "portableHash": "d20c59ee745da1357f142be4ecb4607f7feb435b8ff29d2d06b263d8c9a4575f"
     },
     "basic-arithmetic-order-of-magnitude-estimation": {
       "remoteId": "20261123000119-a6f1211",
       "revision": "bb97e41a544b563540fcbdc95e33e28eb5faa6c60a91b95b493c6c669c727018",
-      "path": "数学与统计学/basic-arithmetic-order-of-magnitude-estimation/article.md",
+      "path": "mathematics-and-statistics/basic-arithmetic-order-of-magnitude-estimation/article.md",
       "rawHash": "2b14754f72418344124b205ecbe9b4f1530934e3142c6a4151043f33dcf63203",
       "portableHash": "98e38c662c1ddcbd2f451c68231ef7b25cd35ed7a1b25587f4905805fa307292"
     },
     "basic-game-theory": {
       "remoteId": "20261123000120-d049a22",
       "revision": "c1a0f6ab652feec2dbf674736c8ffbfa188e18bd28a194bed5b1406e0e3132b9",
-      "path": "数学与统计学/basic-game-theory/article.md",
+      "path": "mathematics-and-statistics/basic-game-theory/article.md",
       "rawHash": "f17dad00766f5e5d7d6f9ca0fad838dad499c4c80639f147129ac7fb3932373f",
       "portableHash": "954801d2dd46f0f16c1c9bc4bcb0ec50e070e59e9c64631cbf9714fac77195d0"
     },
     "bayes-theorem": {
       "remoteId": "20261123000117-c9e896c",
       "revision": "9e196ab8775b2b3b13f5996e3299c26e814039636a481aeed04b6bb47fbdc7d7",
-      "path": "数学与统计学/bayes-theorem/article.md",
+      "path": "mathematics-and-statistics/bayes-theorem/article.md",
       "rawHash": "e2981e7e0fb438b7c4628c24c0b9aad3985a7f1ba7699ac6394a2cd0f46d2dd3",
       "portableHash": "db88191152f24aceaf8bbbad04a2934d08baed0d8cee1b2ecc67855e1e30b891"
     },
     "compound-interest": {
       "remoteId": "20261123000117-224bedf",
       "revision": "2a8d644ee9f44b820f58a478a5dc7f76184816adf9385df36347a379181846ef",
-      "path": "数学与统计学/compound-interest/article.md",
+      "path": "mathematics-and-statistics/compound-interest/article.md",
       "rawHash": "b42c5371bdf1a1c528187bfc4ab094b72576ada1138b97ee6f9608a46c736aaa",
       "portableHash": "5ba2071bc00c49e0fce6e494e36c8a85a35b2436d8bf58d7ecb5301a6e3a3989"
     },
     "conditional-probability-base-rates": {
       "remoteId": "20261123000119-f30f90d",
       "revision": "73c5913daf1ddb703b92f5098b382ef6eeae57fce5121e18d10c83745338b0e1",
-      "path": "数学与统计学/conditional-probability-base-rates/article.md",
+      "path": "mathematics-and-statistics/conditional-probability-base-rates/article.md",
       "rawHash": "59cb0348d44c7668225e1afecabf66939ff0ecdab1033b59475d627827515717",
       "portableHash": "7bd9c01d86d745e302df7d7e6f3e19feacc112f6ff05e7ce360f3c85465492a7"
     },
     "correlation-is-not-causation": {
       "remoteId": "20261123000120-1692186",
       "revision": "94f45c5883df7d2808eed6e220239bbdf73bf163b95bce440fa4bbe1a4e96432",
-      "path": "数学与统计学/correlation-is-not-causation/article.md",
+      "path": "mathematics-and-statistics/correlation-is-not-causation/article.md",
       "rawHash": "b30430975a9efa06e179f42657e3d1c56de9d89c62726809f39fc83fc970bce7",
       "portableHash": "83dbe5f43e8b912e82e27931b3e1e240ee81edfca13fc8348c04c767bd86367f"
     },
     "decision-tree-theory": {
       "remoteId": "20261106215945-69679ad",
       "revision": "b789a8361a02c3c48855004a45ef2b954be01449cb77e8466a54c552a767bb61",
-      "path": "数学与统计学/decision-tree-theory/article.md",
+      "path": "mathematics-and-statistics/decision-tree-theory/article.md",
       "legacyId": "decision-tree",
       "legacyMeta": {
         "id": "decision-tree",
@@ -2215,84 +2215,84 @@
     "law-of-large-numbers": {
       "remoteId": "20261123000117-7142f6f",
       "revision": "6d1928038906e8d35fa47c05d1d2de8ec2b66210a3b065b8bfe23cddcaff6f44",
-      "path": "数学与统计学/law-of-large-numbers/article.md",
+      "path": "mathematics-and-statistics/law-of-large-numbers/article.md",
       "rawHash": "83a112e9c8fdd1d133603a230594174e3701cd8b911e9b4b83133076bc7c8d96",
       "portableHash": "a0371c1a55d381b9ad8cc7c7b06aed0db7195a5c17acf84afb90643b1ca04501"
     },
     "limits-of-extrapolation-nonlinearity": {
       "remoteId": "20261123000120-3d76c04",
       "revision": "dd8548e01f2b408e7dce4fb01ecd26fd9d301aecb5aa4caf62d798e51d3f2234",
-      "path": "数学与统计学/limits-of-extrapolation-nonlinearity/article.md",
+      "path": "mathematics-and-statistics/limits-of-extrapolation-nonlinearity/article.md",
       "rawHash": "96e47da56ba78d09305d6fc758e820d0cb64e78f9c2609ad85c6345526c7c076",
       "portableHash": "6e8354d15274ddb210bab745477bd5c35b281db85b66be70f91c15ccda6f59fd"
     },
     "marginal-analysis": {
       "remoteId": "20261123000120-3fe3ed0",
       "revision": "224de64d3aef2e4c09a7de4f55ab6ebc3fb1364d5e4051bba5ca254c64613a9c",
-      "path": "数学与统计学/marginal-analysis/article.md",
+      "path": "mathematics-and-statistics/marginal-analysis/article.md",
       "rawHash": "6095e4dbd4f90c9865e6fa7568afcae41592c47e8fbbd4b03410dffc4cbddc30",
       "portableHash": "7ef7f7ee52731449bd19209114285eea92d02b0c0772cf49a5bc9ed6a7ebe2d6"
     },
     "multiplicative-systems": {
       "remoteId": "20261123000118-65d58ca",
       "revision": "31045f74136bcb6f038c17d9aa2c798001022fc1ce509a6e58d753699d4c8d4c",
-      "path": "数学与统计学/multiplicative-systems/article.md",
+      "path": "mathematics-and-statistics/multiplicative-systems/article.md",
       "rawHash": "18038a1eb98045786f801f685a1322f069d957a5fbad510c15c8d3a8b79e609d",
       "portableHash": "7ffcbc8cb65db62f78e3097e888f9a87133d2182c068af9d6d8971c2a0eb3133"
     },
     "network-theory": {
       "remoteId": "20261123000120-d1641fa",
       "revision": "209a15f43301086a79f0500cfb424a277c9d61080e958d5acbfce6d3d9c55034",
-      "path": "数学与统计学/network-theory/article.md",
+      "path": "mathematics-and-statistics/network-theory/article.md",
       "rawHash": "3140fa6fab969581d3a7d906177265a5d1f5ab1216f0cb3656c50621c1954b83",
       "portableHash": "bfff7dc8480cfd2864f4c0e8a8b2c13c4c8fb6a3fa418f7fa7b0eb8136ad33e9"
     },
     "normal-non-normal-distributions": {
       "remoteId": "20261123000119-50504eb",
       "revision": "55b543b22025aca4fed720f493ce0ed983462ea11e994fd0cd27bb4bb5cba977",
-      "path": "数学与统计学/normal-non-normal-distributions/article.md",
+      "path": "mathematics-and-statistics/normal-non-normal-distributions/article.md",
       "rawHash": "25f8a0c02a0c363906a913848428cfda2026b52b91ed41378b38e251432ea74e",
       "portableHash": "974d00300cf20cec016ea83d4dd2db6f87f982f15e691710dd7c1f33b4a698d8"
     },
     "permutations-and-combinations": {
       "remoteId": "20261123000119-d285c56",
       "revision": "dc570a73dc1f251b89f1577abee858480c44dd94c78efdc5c97947ce1af4b97a",
-      "path": "数学与统计学/permutations-and-combinations/article.md",
+      "path": "mathematics-and-statistics/permutations-and-combinations/article.md",
       "rawHash": "8a1d6363b9093b7b0f33df98f44fe44f509cd05645e09a543bb9a70edf36f6ea",
       "portableHash": "1855360f873d9722ab767a6430e231d507edf0cc8d70cea9f445d0c5a5525d6a"
     },
     "power-laws": {
       "remoteId": "20261123000119-8299797",
       "revision": "bc965b202b13f5fc0ae41a5e2060966288530881db10ef4fe5214e939fe61ce9",
-      "path": "数学与统计学/power-laws/article.md",
+      "path": "mathematics-and-statistics/power-laws/article.md",
       "rawHash": "fa56d85eaa2f95616edf17d3f13fff95a6aac06fedb42a10198b5686fa5f7eb2",
       "portableHash": "0d471d680481a27fc5be35c0532c83c323ad6ec47ead0dfde98a414f5675d910"
     },
     "probabilistic-thinking-expected-value": {
       "remoteId": "20261123000117-cf7e4c0",
       "revision": "77283e04a3933cc9f06dfc0eafb3792c002a6dc890b7c6ff66474eb2d7c33014",
-      "path": "数学与统计学/probabilistic-thinking-expected-value/article.md",
+      "path": "mathematics-and-statistics/probabilistic-thinking-expected-value/article.md",
       "rawHash": "e80a5df579d53aa2d08dbdccc5b4de198ff890a0d9332e915576406ef1dbe6af",
       "portableHash": "8c52e334a782d31d01dd042b7a3669fe3f6175a43ad67608b950c362e200594d"
     },
     "regression-to-the-mean": {
       "remoteId": "20261123000117-61503df",
       "revision": "8cc77735949bb41d63b1832a27d5bb3242435ec16eec938f8d590e7c4966aa14",
-      "path": "数学与统计学/regression-to-the-mean/article.md",
+      "path": "mathematics-and-statistics/regression-to-the-mean/article.md",
       "rawHash": "fd2c70e69362005aecafbe1fa67da8b9ddaacad3363ac3a144a4ff7ebb02389f",
       "portableHash": "684f22b4781fbb29959ee340c958aed2086da445880443a358a5efc1930d03df"
     },
     "sample-size-statistical-significance": {
       "remoteId": "20261123000120-c0e8a1c",
       "revision": "e4bdbbc760ddc27cec9cbc34832cf7485bede22b919c6fd85bef6302f5b34494",
-      "path": "数学与统计学/sample-size-statistical-significance/article.md",
+      "path": "mathematics-and-statistics/sample-size-statistical-significance/article.md",
       "rawHash": "3d816e0c2f6a81e7a8c39b4e4746dae828b5e6327c06e6d5e82448c89e20d17c",
       "portableHash": "f65613724584a7e55821ac4d1ce877f2e6a57ac9b9b6020d276b55244735047e"
     },
     "sampling-bias": {
       "remoteId": "20261106220004-e114a57",
       "revision": "9327d64837702248f1ba88fb9eec47d2063b12fce282f0e34bda7e722a73508b",
-      "path": "数学与统计学/sampling-bias/article.md",
+      "path": "mathematics-and-statistics/sampling-bias/article.md",
       "legacyId": "sampling-bias",
       "legacyMeta": {
         "id": "sampling-bias",
@@ -2317,112 +2317,112 @@
     "adversarial-system": {
       "remoteId": "20261123000147-b17b9c8",
       "revision": "f64d5285c8e9ca31efde9a868468a56f4417c00ecd15f50c640786c1d070eea2",
-      "path": "法学与政治学/adversarial-system/article.md",
+      "path": "law-and-politics/adversarial-system/article.md",
       "rawHash": "49cd16e5d1744d0fa2ec70b982b2af746e98a14903f01597780fcb3f3644ab7d",
       "portableHash": "59e3a92f77f73165da145fed47d14b6c1929af025ad7676a2860672cf5386377"
     },
     "basics-of-contract-law": {
       "remoteId": "20261123000149-a832ffe",
       "revision": "989981acb836192a5795cf9435121c43a725fa44399763e5b6ece2567a72fc3d",
-      "path": "法学与政治学/basics-of-contract-law/article.md",
+      "path": "law-and-politics/basics-of-contract-law/article.md",
       "rawHash": "8c8a6fc42a72635ca29f3a57a6a67cd0041c2ac325dc8c119d337d0c6556ec81",
       "portableHash": "56b63db7266be070f79c72a752a607816d85fa447822c68a475ebd43666d0521"
     },
     "burden-of-proof": {
       "remoteId": "20261123000148-81ada4e",
       "revision": "b6970e77c96639db8ec1175e2cc674ce49d1406075176c2190027f445db45716",
-      "path": "法学与政治学/burden-of-proof/article.md",
+      "path": "law-and-politics/burden-of-proof/article.md",
       "rawHash": "2819ffac33140abf9f0f43831f2080a09bf67deef979833eb481c636293f902e",
       "portableHash": "f69c157993ba0291f741de3abf983625fbc1ed459e4cb300dd49bd94622fec66"
     },
     "fiduciary-duty": {
       "remoteId": "20261123000147-c9acc3f",
       "revision": "98b0371ca835387040826886da88104dd5232137d3e0930fa2d6879f3de09993",
-      "path": "法学与政治学/fiduciary-duty/article.md",
+      "path": "law-and-politics/fiduciary-duty/article.md",
       "rawHash": "d74cbd4fb3a7e37bbb871f9b05ba7e67f8f8e758d839ba051abebf0180f340a8",
       "portableHash": "b55d9df2d7fcbb0942134dc08ab817068bb47b16c3630d348f969cec0d597aa0"
     },
     "incentive-structure-agency-problem": {
       "remoteId": "20261123000147-040be60",
       "revision": "7c788ac7d0943932dc58611c6a3f33a1b5bb15320b2f13a644ae43cda23fd6e1",
-      "path": "法学与政治学/incentive-structure-agency-problem/article.md",
+      "path": "law-and-politics/incentive-structure-agency-problem/article.md",
       "rawHash": "1932c719c37ddcfc317d6cc3ef16b1abc11d2a9d53737738b711d1b4a2038b37",
       "portableHash": "fcc03869b3511fdb2f6b5f813e9d23ff71efb5a6756adfc6531701b0788e0051"
     },
     "intellectual-property-law": {
       "remoteId": "20261123000148-4eeccd4",
       "revision": "79c7c0bb20aa1758b349ea0d6293d7f316c1389dba367e7f628cb6d5faa0702d",
-      "path": "法学与政治学/intellectual-property-law/article.md",
+      "path": "law-and-politics/intellectual-property-law/article.md",
       "rawHash": "8cf2f400120b507e6125754f51650efb9e2dd170ba28d799031f1a8d242f1dbd",
       "portableHash": "9685546511b48519815b4263b6b799b9553b05062ff867eaeb38710263c64ffc"
     },
     "moral-hazard-legal-view": {
       "remoteId": "20261123000149-93741d4",
       "revision": "ec275c642c2bc9cebdb822b1c2637c8201f9a60153f1c8e3b0169a6375c5d696",
-      "path": "法学与政治学/moral-hazard-legal-view/article.md",
+      "path": "law-and-politics/moral-hazard-legal-view/article.md",
       "rawHash": "0ac81b7f3e20eb352da44219b0c83c512733093734885449eee9fbd58a8bd1a1",
       "portableHash": "aa85ce3931c7d6ff3ad2b3bc1ef344e69b9711b59eeab155b556653a400fcf89"
     },
     "negligence-vs-strict-liability": {
       "remoteId": "20261123000149-5acbb1e",
       "revision": "a0d50def36dd2d0fa63a81992796950efbcb314d9f8e68f6654bd8e5fe1a57c9",
-      "path": "法学与政治学/negligence-vs-strict-liability/article.md",
+      "path": "law-and-politics/negligence-vs-strict-liability/article.md",
       "rawHash": "7a4c555a323e75450a65c86230be1c3443dcede76c223ec00055842fc0f9c04c",
       "portableHash": "26462462ffbfdcd60fecf754a6a97c1239fa256ce039ba43b57d06eec654506e"
     },
     "precedent": {
       "remoteId": "20261123000149-d748ca3",
       "revision": "3351f152604612232bd1c3cb5993d62be0d48cfebd0ca09f2a8306d03d9bff44",
-      "path": "法学与政治学/precedent/article.md",
+      "path": "law-and-politics/precedent/article.md",
       "rawHash": "18f2e39a0da65c51c8cd23aa9dc2f67e291c80b3a9d74a3010cf16d309b67eb1",
       "portableHash": "9088a0276ad6598e0899d340de02efc1fae1fba5216656a3c9440e4f8f35c4b5"
     },
     "regulatory-capture": {
       "remoteId": "20261123000148-fb0fbb0",
       "revision": "6a3dbc9b34772b31dbe59913c70d908156b655d984d027d3af4ae72df3f53914",
-      "path": "法学与政治学/regulatory-capture/article.md",
+      "path": "law-and-politics/regulatory-capture/article.md",
       "rawHash": "61ec2a51b560a2e54dddef0b314d40e25f6ef555a9c8d6843e454bc30a948db2",
       "portableHash": "b6de8d20bbbed4c54abf44a578a3183d15ba4d9e478f8e3b23f99db28a51af09"
     },
     "rent-seeking-legal-view": {
       "remoteId": "20261123000149-0b4ada7",
       "revision": "8a67dd538d3175b1a6ea8472fe3a18d6787a2e7ea9a092d02b731392371ece9b",
-      "path": "法学与政治学/rent-seeking-legal-view/article.md",
+      "path": "law-and-politics/rent-seeking-legal-view/article.md",
       "rawHash": "0e1078cb70142fccab840d42082189cd59c5f2681cc1a29e3001738ac9cc79b3",
       "portableHash": "0985e90af05b7e98a5550a48366026f3a66cab47d69b7342b50557cad1d21879"
     },
     "separation-of-powers": {
       "remoteId": "20261123000148-7880db6",
       "revision": "7c4eaac498af3a9d6e5909aee348ecff5a6873a1ab6ea91616d1a2fcd77678e0",
-      "path": "法学与政治学/separation-of-powers/article.md",
+      "path": "law-and-politics/separation-of-powers/article.md",
       "rawHash": "86c6ea14a34ebd3a308897c5c97269a66ff0b76fc8e60d72e875ccc5a207ccbd",
       "portableHash": "deaf599176808003ea81e2cc0f6352bede8491a19eef2cc35a172662d291261e"
     },
     "tragedy-of-the-commons": {
       "remoteId": "20261123000148-b1139cf",
       "revision": "9f71cb9b624a80be06858937554b734a76ecef415b8304cf3feb3fbb1c6ed017",
-      "path": "法学与政治学/tragedy-of-the-commons/article.md",
+      "path": "law-and-politics/tragedy-of-the-commons/article.md",
       "rawHash": "f182f57c37f2d4e68589ff6fb3cb3340d69fd431cbcba69a3089703ca1a005b4",
       "portableHash": "e6d9cc9211d031494e8f128c5015f4837b2e0e70093a6cc1057532e766e045c9"
     },
     "action-reaction": {
       "remoteId": "20261123000127-2e20686",
       "revision": "1b822eebadea02279aa74cd3b6aeed16b4bd5c633232fcbc316032e517b5d90c",
-      "path": "物理学与化学/action-reaction/article.md",
+      "path": "physics-and-chemistry/action-reaction/article.md",
       "rawHash": "6e64b34d9e118d1a928ad4be83dd1e0d5bc815d11d0e1f5f562a119663654c3b",
       "portableHash": "b1335af5a1845e6d2a78823367a4dac5cb3286078298738050d672a51c88612f"
     },
     "autocatalysis": {
       "remoteId": "20261123000126-2f040b2",
       "revision": "5851971b96079aa106ad8f89cba5b9e02bcda02be71e572a76d4bedecb28f1ff",
-      "path": "物理学与化学/autocatalysis/article.md",
+      "path": "physics-and-chemistry/autocatalysis/article.md",
       "rawHash": "dc949a421352af1be77cd0f07d3ca63b1e2a5df11a5b19694116456f4935dc45",
       "portableHash": "fa091c89001beacedb581f7fa583cfaf6caccda918cea9ed2f021a029f87f8dd"
     },
     "balancing-feedback-loop": {
       "remoteId": "20261106215939-d57daae",
       "revision": "35d5e0ec0e9d4881b07b295261d095468e891a129bcc5575e8ae792484f32ef1",
-      "path": "物理学与化学/balancing-feedback-loop/article.md",
+      "path": "physics-and-chemistry/balancing-feedback-loop/article.md",
       "legacyId": "balancing-feedback-loop",
       "legacyMeta": {
         "id": "balancing-feedback-loop",
@@ -2435,90 +2435,90 @@
         "created_at": "2026-09-29T03:14:41.512Z",
         "updated_at": "2026-09-29T03:36:01.161Z"
       },
-      "rawHash": "b99e3862e107f4dc36954913b988b6fe8137fd76e1fa601c6434d41a02c85c0b",
-      "portableHash": "f3341dc1cd702abe57918afee982039ac55a1d138eaf6c0f5ea1b2388594c8c6"
+      "rawHash": "a6d2738f5d2f31dfd661e46b72795b14e0ee754834541bfc1302592cfd5e41d3",
+      "portableHash": "e655e4196f25c330e1f0a6bb713738c3b54e70f49bbf1243fb87fe730568dab5"
     },
     "catalysts": {
       "remoteId": "20261123000127-f8ffa76",
       "revision": "789e7226d464a3690d91dc4207b08e3c346163fa56c8be5120acf0133aaefbdc",
-      "path": "物理学与化学/catalysts/article.md",
+      "path": "physics-and-chemistry/catalysts/article.md",
       "rawHash": "ea14c88f010ad8c2b732cf495bbbe3f01dbdb1e87310e037b864eee15f920c60",
       "portableHash": "abee7856277a0caed228fe27b3266b81b8bff328be7d853a74721e0769aa98f7"
     },
     "conservation-of-energy": {
       "remoteId": "20261123000128-639456c",
       "revision": "8a3aa119178741d228a2c290a91b7b75fa72b5a9b85dc6f0c4928d79854e29ca",
-      "path": "物理学与化学/conservation-of-energy/article.md",
+      "path": "physics-and-chemistry/conservation-of-energy/article.md",
       "rawHash": "962ea1f16982b19c8379a203b6b0b183b4c393b2d9aff87102e94fecfde992b0",
       "portableHash": "2e6f1efe006b5a351da1e11a054bb604f9d883576ff8d80e8cb99d2c0e3b9ca8"
     },
     "critical-mass": {
       "remoteId": "20261123000126-c2c1516",
       "revision": "7014892704b225ab12dbeebf33bbbaff3411e732ff87ed7631b89065902b49f4",
-      "path": "物理学与化学/critical-mass/article.md",
+      "path": "physics-and-chemistry/critical-mass/article.md",
       "rawHash": "50dcb6bfb08dfc5d0e75ecda1f22c33994564570b4ea1397c5c7779e2d02ec3a",
       "portableHash": "b4363c02fc34984aa96a318c87c3c28b53b5621e95cffa343a5bb2db397fa48b"
     },
     "entropy": {
       "remoteId": "20261123000127-da7abc1",
       "revision": "aa52e6bd49121d77ed00553f92be52bb445851576f58774a866fe356591c1fdd",
-      "path": "物理学与化学/entropy/article.md",
+      "path": "physics-and-chemistry/entropy/article.md",
       "rawHash": "4de123275137fdecc86a0355ebf2d7bcf90359b75c1c2eb27b2d212121da70a8",
       "portableHash": "4038f099b4f044334a89c49a9fcbfd090f786f39d0a41c516428cac1d56089fd"
     },
     "equilibrium-and-far-from-equilibrium": {
       "remoteId": "20261123000128-c47d6e3",
       "revision": "98c91daf06bb429b65a5acaafbac10c47974ce92cf739d06d8e5d5c87858651c",
-      "path": "物理学与化学/equilibrium-and-far-from-equilibrium/article.md",
+      "path": "physics-and-chemistry/equilibrium-and-far-from-equilibrium/article.md",
       "rawHash": "c98f4b955c16432fb8fec50a4203934b1a88069693c796fda6bd769929cdec76",
       "portableHash": "0d0a0839546375ec9711125ef6fc2d3832b4bfe81c032e9d1894e0e1cfbabe45"
     },
     "feedback-loops": {
       "remoteId": "20261123000126-8f6044f",
       "revision": "57ed31868821ed21a47df4c23b08285ff3dd43438612cadeec13ee969fb4fcc2",
-      "path": "物理学与化学/feedback-loops/article.md",
+      "path": "physics-and-chemistry/feedback-loops/article.md",
       "rawHash": "53fefa6d2db0844b1c30fe10e2fef8dd2c87a797b31b5fb2d18cd9afa7bb2109",
       "portableHash": "6fc35bc34a4afbed1fd9370e0e867d694fa58718e18fc285bdc3050171f8377d"
     },
     "half-life": {
       "remoteId": "20261123000128-bca2936",
       "revision": "b58afadd65b1f7b4fc4f5ebda4ecfdfb0d2f0a2e29a4d4f6c45632ebd3407aec",
-      "path": "物理学与化学/half-life/article.md",
+      "path": "physics-and-chemistry/half-life/article.md",
       "rawHash": "dfe80838d6db53f091d8856e545a8355ffe74378151f23153ab5456bcf5a1572",
       "portableHash": "148de7e813aa7539031edda803094c7f0b3ff71a81a99a948d1d35f4451cfe1c"
     },
     "momentum": {
       "remoteId": "20261123000128-b06803b",
       "revision": "b84241a144ac7d500b29bfe50efe8a70563a769c849e7abda1b3934dd2965361",
-      "path": "物理学与化学/momentum/article.md",
+      "path": "physics-and-chemistry/momentum/article.md",
       "rawHash": "3714f02bbc854afce86acc2cfcec501827f2cc7f4d2780a36f9eddfb8cdd2b79",
       "portableHash": "ed9559b3be2062aa20395567fa0ae44f80fb9a631b3acafe70c5ff63df3c59e6"
     },
     "nonlinear-consequences": {
       "remoteId": "20261123000127-4a9c76f",
       "revision": "b2f914f7331fcc74b47a8b06a992cac4b29a84c6d6f2b1b42d3a405b7d130171",
-      "path": "物理学与化学/nonlinear-consequences/article.md",
+      "path": "physics-and-chemistry/nonlinear-consequences/article.md",
       "rawHash": "142430e23c16d4692e97bf02dfd29c357753abfbd8eda832df6f4defce304e46",
       "portableHash": "bc6b4dd2829d5fdb4b25ee4e1bde465decbfba9cbfcdf43dcbe57e6175e7afe2"
     },
     "phase-transitions": {
       "remoteId": "20261123000127-540bae3",
       "revision": "05da70c7cc74d1390a768421c909b8ba08b5d3314c19cef44712fec2d83eb711",
-      "path": "物理学与化学/phase-transitions/article.md",
+      "path": "physics-and-chemistry/phase-transitions/article.md",
       "rawHash": "f28943318f72c13830ec55e1e46d55be36c762d128c0621fc626f943c95c1f43",
       "portableHash": "bfb97b93751fb4911b69bbed6a2dbe0f8d2d3b18cb2e97f2f8642d20e22e6de3"
     },
     "principle-of-least-energy": {
       "remoteId": "20261123000129-df7e663",
       "revision": "150bee7eb2a7a88081ef1795e5ce5eff5e70885ca7ec80685c978b9eb0e6ede7",
-      "path": "物理学与化学/principle-of-least-energy/article.md",
+      "path": "physics-and-chemistry/principle-of-least-energy/article.md",
       "rawHash": "7d08220cc70ef325d6684fda104fb26f61190ba06db68b9be8fac036b0e8e492",
       "portableHash": "1236de95fcf352e9c08cce72f2a7a35728ca3080887b1e310e48dc0b96580fc0"
     },
     "reinforcing-feedback-loop": {
       "remoteId": "20261106220002-ade1687",
       "revision": "0f6b41fbf60866e65ea5a4590c76ca9e45cddf4503a61a051a98b12e79bbc8f4",
-      "path": "物理学与化学/reinforcing-feedback-loop/article.md",
+      "path": "physics-and-chemistry/reinforcing-feedback-loop/article.md",
       "legacyId": "reinforcing-feedback-loop",
       "legacyMeta": {
         "id": "reinforcing-feedback-loop",
@@ -2531,174 +2531,174 @@
         "created_at": "2026-09-29T03:14:41.524Z",
         "updated_at": "2026-09-29T03:36:01.166Z"
       },
-      "rawHash": "cdb8b7bc8acdd23dd5599e9a59b2752b7a6821c464264f10768766867a069633",
-      "portableHash": "45578537a651bc2d48763333d31e9fad8f6afacdeb6bfad434c1da26921caedc"
+      "rawHash": "9018b475afb7eeeb9c8e6a01a72c98f4e418109812bd483900fa793459a2bd98",
+      "portableHash": "4eca72805ef98a2aef8cba4938fa1d27a53fcabd763a75f13f9e723efae69a65"
     },
     "resonance": {
       "remoteId": "20261123000128-845a549",
       "revision": "5c52496acaa99ff561292ede079b83e4b6ce87d4ab999c624011dd01654551af",
-      "path": "物理学与化学/resonance/article.md",
+      "path": "physics-and-chemistry/resonance/article.md",
       "rawHash": "bd87e0e8c229d05e6c491ca6aabebfbf0063937b6e7f89654bd5af5612997e23",
       "portableHash": "1fc5e65fe27a15f024c510665ca5c73870890a4a5e52b40bcf49d79e460b2f8c"
     },
     "reversibility-irreversibility": {
       "remoteId": "20261123000127-d30fcf2",
       "revision": "106381e88991dc0abb17ce54041a7d2513e12936f53634c56bf3f005440185ae",
-      "path": "物理学与化学/reversibility-irreversibility/article.md",
+      "path": "physics-and-chemistry/reversibility-irreversibility/article.md",
       "rawHash": "4f7917f1c238db5a546aba67da71c74696496fc55f498c0d64648334f22ec040",
       "portableHash": "a5babf9e8c6375d24ef0459b6351a242e2827f7fb8298298e27c6f31eb9f460e"
     },
     "superposition-and-emergence": {
       "remoteId": "20261123000128-726fbbe",
       "revision": "a2f1a2cb16e2e1522d87bd38130ab65e372961f3142ecf67c34757ad3eb26a74",
-      "path": "物理学与化学/superposition-and-emergence/article.md",
+      "path": "physics-and-chemistry/superposition-and-emergence/article.md",
       "rawHash": "d48bcd14deadb1c06fe2903c734f6f044a908d65e264b7d9c0d60f13dcc84c52",
       "portableHash": "f712988191072408091ff94bc7d89b29a2041ddd5994b9e9f1213e3c90a85f05"
     },
     "tipping-moment": {
       "remoteId": "20261123000129-066cc03",
       "revision": "bf65e983c3203bc9a649c9e0b859832154bae5b969e077f86431654596e2fc29",
-      "path": "物理学与化学/tipping-moment/article.md",
+      "path": "physics-and-chemistry/tipping-moment/article.md",
       "rawHash": "a0be9c9f1be6df882aa1965736b9c93c1246d7f820ce51d4d6933c5e948cf91a",
       "portableHash": "86210ce98495ce66dc0866468b8560fc46a51027d9f3f6cc49dc79dc43f4018b"
     },
     "viscosity-friction": {
       "remoteId": "20261123000129-964ad6b",
       "revision": "cb25eb0fe4459f77399e6f70c4f887787edee7a438b70052f816a21c6c441558",
-      "path": "物理学与化学/viscosity-friction/article.md",
+      "path": "physics-and-chemistry/viscosity-friction/article.md",
       "rawHash": "b208280f374e1e6fa894da50cfbf6b10f099289c5af3f7d3b8febcac3d4e5aaa",
       "portableHash": "222be692ba903b6c3b5f40fe5507289870ae7b338be51e55167a1f3b3b52f9b8"
     },
     "adaptation": {
       "remoteId": "20261123000130-9f6fa9e",
       "revision": "4ff28d00742ffd9d88804850a588257632d60299c48a855c1ee34dca58db8de5",
-      "path": "生物学与进化论/adaptation/article.md",
+      "path": "biology-and-evolution/adaptation/article.md",
       "rawHash": "03d60aa458411421883d689f59453873f9a788f4ab17858ce4769977bc874194",
       "portableHash": "b51b0f255e8277165843b24a4d7fcd051339ffa46116d8d5c09c39bb5ca5fcf6"
     },
     "adaptive-radiation": {
       "remoteId": "20261123000132-bfc960b",
       "revision": "cc655f5f1c6cb91c60ef05e1d59206dd0067ea167eb518285b73447c49b4b1a6",
-      "path": "生物学与进化论/adaptive-radiation/article.md",
+      "path": "biology-and-evolution/adaptive-radiation/article.md",
       "rawHash": "9587bac2bd452f0745262aa0e38c157ac1bcf36459baa1b432770946750d5a92",
       "portableHash": "869b266a938f3579ecf0f1cd7fd21a9358a976325b00bb8b73d7e1afb8fd4aac"
     },
     "biological-redundancy": {
       "remoteId": "20261123000132-8bc8916",
       "revision": "b9f24c31f1d306fb6826b3045bc44b85e86e6c642b1f0aeeeb25ee305744f029",
-      "path": "生物学与进化论/biological-redundancy/article.md",
+      "path": "biology-and-evolution/biological-redundancy/article.md",
       "rawHash": "d98ce20fbd26e561caf6a2c51352c198f80b7475b7d7a4a420ff1d8bdcf3fb1e",
       "portableHash": "ae7ec9e112ade84905e22d5d86cf8d4bc7e4b7d12ed2f229a86655fa9e1f1a1d"
     },
     "bottleneck-effect-founder-effect": {
       "remoteId": "20261123000131-ec69593",
       "revision": "ba56adbe11d798960273a6c78d10513482442280efe60e8dd721022264c76bdc",
-      "path": "生物学与进化论/bottleneck-effect-founder-effect/article.md",
+      "path": "biology-and-evolution/bottleneck-effect-founder-effect/article.md",
       "rawHash": "b527dd0d5a5d3a07477a425a078970ed8aec7af8616ec80e4b8fb5197b6bc69f",
       "portableHash": "3808e1e037dc3e163e0207426fd0bf9de8c419fbfb01ca7ade88dbe19ca60bfe"
     },
     "co-evolution": {
       "remoteId": "20261123000131-069900f",
       "revision": "159b137b76100d6b7ff1e91697140195dc1281b301521fc1414456afaddf1596",
-      "path": "生物学与进化论/co-evolution/article.md",
+      "path": "biology-and-evolution/co-evolution/article.md",
       "rawHash": "a5059975e9d371fe988e6ae8961fdf5dd89f716e7561baf68c2c2c450af940a9",
       "portableHash": "95180f8a9e70d7c703511d7da74c1833ef394a8d55341ed7f0bf2eb80800eb41"
     },
     "complex-adaptive-systems": {
       "remoteId": "20261123000130-c612786",
       "revision": "5b508ab2e7853ec674518f385976858cf1196c3ca5a120c8845af0113eba2c00",
-      "path": "生物学与进化论/complex-adaptive-systems/article.md",
+      "path": "biology-and-evolution/complex-adaptive-systems/article.md",
       "rawHash": "44858518ff65a59e5216688a158cb4d4fbf8ccda8df4e37500cfc7c6121f84cd",
       "portableHash": "f7e2bb1b9287507e969f423bdd7a7706a7a6470bc088b443079f21c0279b9d3c"
     },
     "convergent-evolution": {
       "remoteId": "20261123000132-78daf6a",
       "revision": "9b65be0704c5b07174a4c0fb4377196013a13e6254372597828f0fda26008320",
-      "path": "生物学与进化论/convergent-evolution/article.md",
+      "path": "biology-and-evolution/convergent-evolution/article.md",
       "rawHash": "b5e112b765ab2d5e5f2f6ac1c884150a72889bcdb5499a08874bc0a89481d70e",
       "portableHash": "3281edf353d051fad9fe1d9dfe7459d04e1da9ca9fd4a2b58d40ea11df307802"
     },
     "ecosystem-thinking": {
       "remoteId": "20261123000129-2fb7eb3",
       "revision": "81a2454ab5c0ec0e9ff75db841057cc9ddd1b0d95d06aa1eb25e40028dbdc938",
-      "path": "生物学与进化论/ecosystem-thinking/article.md",
+      "path": "biology-and-evolution/ecosystem-thinking/article.md",
       "rawHash": "69aada751d31ad37bf2546c107b411d0e275abf0114f1fe733406596c9171643",
       "portableHash": "708479e911e01c66fd853692a0c11c6fffdfcbaf1daac2eb387fe8d984394f20"
     },
     "epigenetics": {
       "remoteId": "20261123000133-ce148ec",
       "revision": "9253f1490da0b23a2ff11324d5b944336a9854b375869ea683f6aa089d6e6e29",
-      "path": "生物学与进化论/epigenetics/article.md",
+      "path": "biology-and-evolution/epigenetics/article.md",
       "rawHash": "8c013df26525ea50b7b89cc62ff5053995ab40aa871dbec98e1fd34d7b9f9dff",
       "portableHash": "6fa20e61e1157894422df1fdb5fb61dfb9aee321e8e013361d2eaf23a2b09f0c"
     },
     "evolutionary-arms-race": {
       "remoteId": "20261123000130-4799a63",
       "revision": "e0140950d0dddc5974644ddcb014450169f9d262c3e08e04c30c409882eb7a6a",
-      "path": "生物学与进化论/evolutionary-arms-race/article.md",
+      "path": "biology-and-evolution/evolutionary-arms-race/article.md",
       "rawHash": "192f4d705d85d74c381968f52a2225af1d922d24a4b801080789a30073f6a43b",
       "portableHash": "aa5d39bc90bcb0dd19871f163784c59b1d251ad56433128ec5a03417cf1b3c20"
     },
     "exponential-growth": {
       "remoteId": "20261123000133-1c53780",
       "revision": "75500f1df32abdc9b1bb267965325e65a54657c59174ce5539b7c4ee1031b1c2",
-      "path": "生物学与进化论/exponential-growth/article.md",
+      "path": "biology-and-evolution/exponential-growth/article.md",
       "rawHash": "603cdeab1fcc8ebb534a115f1fe35ec0ce0ac37845008f23310da01846642106",
       "portableHash": "24c5b3adb4e1a49cdcfe74c45d181c94e9ea72c8ec2e49930a31886476cc8eb5"
     },
     "extinction-irreversibility": {
       "remoteId": "20261123000132-dae1b91",
       "revision": "a1717a5820977ec85a3626827c42eda47051991fd603195aeea8535aa6c1e95b",
-      "path": "生物学与进化论/extinction-irreversibility/article.md",
+      "path": "biology-and-evolution/extinction-irreversibility/article.md",
       "rawHash": "30d61c7d51ccf410530d40ad5983acf2cc7e994ca809251a87a9635dfe1a6cd8",
       "portableHash": "6a18eb7b3f1976b272e92365d4a079b08adad7700a5f914317840e9fcdd04ac7"
     },
     "immune-system-antifragility": {
       "remoteId": "20261123000131-5deb252",
       "revision": "712ea9f657814d8e12903a97b895033b736c4f9a9d227c72dbc7a1ba2249ab88",
-      "path": "生物学与进化论/immune-system-antifragility/article.md",
+      "path": "biology-and-evolution/immune-system-antifragility/article.md",
       "rawHash": "f5568ff64602ae19400c7ccc0c1b948b40a2a4b425c9deb6fe24ac7af34992fe",
       "portableHash": "050146f9530b34b0c371871be9c72dd534102ebc9499e02e076e35ac791a5f83"
     },
     "niche-differentiation": {
       "remoteId": "20261123000130-dad8dec",
       "revision": "18d846d10a9b5f6414d9866d4b1d00bac7800c08b76f01e9c2db7be39f7863e2",
-      "path": "生物学与进化论/niche-differentiation/article.md",
+      "path": "biology-and-evolution/niche-differentiation/article.md",
       "rawHash": "2b65067f2d1eab85a87b58dabf45cf287d0b4ee05a02567b8445cc10191ff2bd",
       "portableHash": "770ffdba2cf32b50a6670f99345171635f0ef11f6027e045809d5ec0bf3990ca"
     },
     "parasitism-mutualism": {
       "remoteId": "20261123000131-6b366eb",
       "revision": "93790abfbb77fbd78c72b6bfb4de4169c2885baf24bd42cecd950b92c7c7f3f5",
-      "path": "生物学与进化论/parasitism-mutualism/article.md",
+      "path": "biology-and-evolution/parasitism-mutualism/article.md",
       "rawHash": "7b05d3140bdb0ac8749cd1889bbc55d3430833320551b65a6de211a2b10f6688",
       "portableHash": "6da2e639d72e85879da6263adbec721b88ce7e08ff697af4025a2d4aadf9b09b"
     },
     "punctuated-equilibrium": {
       "remoteId": "20261123000132-d9c9c8a",
       "revision": "5fc531ac78ca50f8a238676d5b8e5025fbe7b721ad995f6a64238e7469321eda",
-      "path": "生物学与进化论/punctuated-equilibrium/article.md",
+      "path": "biology-and-evolution/punctuated-equilibrium/article.md",
       "rawHash": "73821c67eae515fb9e9cd8b695b6dbaad97718f6932889c6ffe92cf79b215f0d",
       "portableHash": "6153e7fbe5c49c1bbfc02791062190fa673f3b1a371fe819b24d303b4a5fbf83"
     },
     "red-queen-effect": {
       "remoteId": "20261123000130-0afcbcb",
       "revision": "a6b5841e01d4908cb393c6e86f8907dec69424b0ba91a6a0264fb74ee195a58e",
-      "path": "生物学与进化论/red-queen-effect/article.md",
+      "path": "biology-and-evolution/red-queen-effect/article.md",
       "rawHash": "bde04ea7ff96223ef4c25814b8f08427eedacdd16730544bf332c00ffd52d586",
       "portableHash": "87fe3bd6a0c804523db3d9915d93dfadabf67e415dc88467e2760ca4e8596ccd"
     },
     "signaling-theory": {
       "remoteId": "20261123000131-7842adf",
       "revision": "9f36f50d5b7f33810042a289d5f290bbbb8d14c91d63c1d163ae191eda9fecde",
-      "path": "生物学与进化论/signaling-theory/article.md",
+      "path": "biology-and-evolution/signaling-theory/article.md",
       "rawHash": "fab6156acfd4117dfd16944e31ef427dbaa5924218a0253c415ffbf442dbcfe5",
       "portableHash": "ddc36bcf33736953ee22d430c31e4ba40a81ec4feaea1f56acc7759561868e6e"
     },
     "eisenhower-matrix": {
       "remoteId": "20261106215946-05f6368",
       "revision": "fc5d7f08a90f65d4688f68fd4ee412c0f6fec1f4c39a33d00ee425bac0ce110b",
-      "path": "管理学与商业/eisenhower-matrix/article.md",
+      "path": "management-and-business/eisenhower-matrix/article.md",
       "legacyId": "eisenhower-matrix",
       "legacyMeta": {
         "id": "eisenhower-matrix",
@@ -2711,13 +2711,13 @@
         "created_at": "2026-09-29T03:14:41.516Z",
         "updated_at": "2026-09-29T03:36:01.164Z"
       },
-      "rawHash": "c07da51878ffc62436601252721f63e70ae01c1dd8984bdc77a95ce11053d1a8",
-      "portableHash": "bd1cb95c3a105ba81afeee0d08011556664b0bad1123ad8add9027040cead8b0"
+      "rawHash": "e6f818297db6d690b8ac32343e427b8390579cc5a86081b41a5bca8a50cfe1af",
+      "portableHash": "35318c2d5b724edd6eebea650297df2cf9fade0721b56f356fb31f0bee0a84f1"
     },
     "goodharts-law": {
       "remoteId": "20261106215951-87eab59",
       "revision": "bb3482ca050199ff7d5ac4d8e491c3c370d9b5d0b7f55fb2e29705e5a9417671",
-      "path": "管理学与商业/goodharts-law/article.md",
+      "path": "management-and-business/goodharts-law/article.md",
       "legacyId": "goodharts-law",
       "legacyMeta": {
         "id": "goodharts-law",
@@ -2742,14 +2742,14 @@
     "lindy-effect": {
       "remoteId": "20261123000142-3dc7322",
       "revision": "741c722393c7591df1a96493ce340fccad11025a0b53ec7da12960a1a8ef5607",
-      "path": "管理学与商业/lindy-effect/article.md",
+      "path": "management-and-business/lindy-effect/article.md",
       "rawHash": "428eef291c26e99856d266cb1c3ba1b8f4c9fb7cb118fe34592d3e493a700710",
       "portableHash": "0b1ed2b9d227e62ed7a2a55c66afff027bfcf1e13de5d843ea36e9661b080fb4"
     },
     "parkinsons-law": {
       "remoteId": "20261106220000-aec3a6f",
       "revision": "92654d01acc034e1ca8c75bab46e3f9a6f2032e6de13c31e2df184ff7e137ea6",
-      "path": "管理学与商业/parkinsons-law/article.md",
+      "path": "management-and-business/parkinsons-law/article.md",
       "legacyId": "parkinsons-law",
       "legacyMeta": {
         "id": "parkinsons-law",
@@ -2768,229 +2768,229 @@
         "created_at": "2026-09-30T11:41:05.780Z",
         "updated_at": "2026-09-30T11:41:05.780Z"
       },
-      "rawHash": "acfe8bfd102f9cb4c42706061b83833fb80fee445cbe6e9ffca6bfbf6473e7fd",
+      "rawHash": "bce46d11bf6b4d8736688d27a27d6dae7cb09ddeb91235d5145a0826bcdb1bdc",
       "portableHash": "2263dd265454172971bd03277651203fd1bd2aa9956b57ec121607c4e2f381c0"
     }
   },
   "readings": {},
   "assets": {
-    "元认知与思维方法论/six-thinking-hats/assets/016140cf85c04e2fed2dafa3bb5192bdf1da910f793930694b37e7f982ec7739-20261106215937-e9xms5g.png": {
+    "metacognition-and-thinking-methods/six-thinking-hats/assets/016140cf85c04e2fed2dafa3bb5192bdf1da910f793930694b37e7f982ec7739-20261106215937-e9xms5g.png": {
       "remotePath": "assets/016140cf85c04e2fed2dafa3bb5192bdf1da910f793930694b37e7f982ec7739-20261106215937-e9xms5g.png",
       "sha256": "016140cf85c04e2fed2dafa3bb5192bdf1da910f793930694b37e7f982ec7739"
     },
-    "元认知与思维方法论/second-order-thinking/assets/0a86a311448ad11cf69e160c877b1a5ea1db4292d0cee7c099ad93c0e9343177-20261106215937-szc3ix4.png": {
+    "metacognition-and-thinking-methods/second-order-thinking/assets/0a86a311448ad11cf69e160c877b1a5ea1db4292d0cee7c099ad93c0e9343177-20261106215937-szc3ix4.png": {
       "remotePath": "assets/0a86a311448ad11cf69e160c877b1a5ea1db4292d0cee7c099ad93c0e9343177-20261106215937-szc3ix4.png",
       "sha256": "0a86a311448ad11cf69e160c877b1a5ea1db4292d0cee7c099ad93c0e9343177"
     },
-    "元认知与思维方法论/zwicky-box/assets/0ac2f350c13fac913fd0e48d0b38e92e791e3a121628b2a60d838e8c816d0038-20261106215937-w090lzo.png": {
+    "metacognition-and-thinking-methods/zwicky-box/assets/0ac2f350c13fac913fd0e48d0b38e92e791e3a121628b2a60d838e8c816d0038-20261106215937-w090lzo.png": {
       "remotePath": "assets/0ac2f350c13fac913fd0e48d0b38e92e791e3a121628b2a60d838e8c816d0038-20261106215937-w090lzo.png",
       "sha256": "0ac2f350c13fac913fd0e48d0b38e92e791e3a121628b2a60d838e8c816d0038"
     },
-    "复杂系统与决策科学/iceberg-model/assets/0f44ddbd45f7df1d645e7208c125fd13f1fc755731d0629c7ce04c6bb5d21c99-20261106215937-8qv813n.png": {
+    "complex-systems-and-decision-science/iceberg-model/assets/0f44ddbd45f7df1d645e7208c125fd13f1fc755731d0629c7ce04c6bb5d21c99-20261106215937-8qv813n.png": {
       "remotePath": "assets/0f44ddbd45f7df1d645e7208c125fd13f1fc755731d0629c7ce04c6bb5d21c99-20261106215937-8qv813n.png",
       "sha256": "0f44ddbd45f7df1d645e7208c125fd13f1fc755731d0629c7ce04c6bb5d21c99"
     },
-    "工程学/ishikawa-diagram/assets/11d1271e6b9139367d938f26e6b7762336eb6772ea40bd68ec65d0db9b6083ad-20261106215937-ac1ad2j.png": {
+    "engineering/ishikawa-diagram/assets/11d1271e6b9139367d938f26e6b7762336eb6772ea40bd68ec65d0db9b6083ad-20261106215937-ac1ad2j.png": {
       "remotePath": "assets/11d1271e6b9139367d938f26e6b7762336eb6772ea40bd68ec65d0db9b6083ad-20261106215937-ac1ad2j.png",
       "sha256": "11d1271e6b9139367d938f26e6b7762336eb6772ea40bd68ec65d0db9b6083ad"
     },
-    "元认知与思维方法论/abstraction-laddering/assets/1758d3fc87e78319a54e74d99e956a152cad4b3d12196b9b7290f749ccfc9cbe-20261106215937-uy72r0t.png": {
+    "metacognition-and-thinking-methods/abstraction-laddering/assets/1758d3fc87e78319a54e74d99e956a152cad4b3d12196b9b7290f749ccfc9cbe-20261106215937-uy72r0t.png": {
       "remotePath": "assets/1758d3fc87e78319a54e74d99e956a152cad4b3d12196b9b7290f749ccfc9cbe-20261106215937-uy72r0t.png",
       "sha256": "1758d3fc87e78319a54e74d99e956a152cad4b3d12196b9b7290f749ccfc9cbe"
     },
-    "元认知与思维方法论/six-thinking-hats/assets/1df2b6924e5cb19ca1651e348372f37be02f2106d6ddd83a2dab87014f35a9d6-20261106215937-2p8t0tu.png": {
+    "metacognition-and-thinking-methods/six-thinking-hats/assets/1df2b6924e5cb19ca1651e348372f37be02f2106d6ddd83a2dab87014f35a9d6-20261106215937-2p8t0tu.png": {
       "remotePath": "assets/1df2b6924e5cb19ca1651e348372f37be02f2106d6ddd83a2dab87014f35a9d6-20261106215937-2p8t0tu.png",
       "sha256": "1df2b6924e5cb19ca1651e348372f37be02f2106d6ddd83a2dab87014f35a9d6"
     },
-    "元认知与思维方法论/issue-trees/assets/1faa9520366c797455445551d9a59ca830206648415fddc6bbdda5c3f21352d8-20261106215937-dwd3zmr.png": {
+    "metacognition-and-thinking-methods/issue-trees/assets/1faa9520366c797455445551d9a59ca830206648415fddc6bbdda5c3f21352d8-20261106215937-dwd3zmr.png": {
       "remotePath": "assets/1faa9520366c797455445551d9a59ca830206648415fddc6bbdda5c3f21352d8-20261106215937-dwd3zmr.png",
       "sha256": "1faa9520366c797455445551d9a59ca830206648415fddc6bbdda5c3f21352d8"
     },
-    "复杂系统与决策科学/iceberg-model/assets/23f015833e92264f747ecfd9f2801a0fb35eef9ea77793e761738152530f0e7f-20261106215937-a0wg86d.png": {
+    "complex-systems-and-decision-science/iceberg-model/assets/23f015833e92264f747ecfd9f2801a0fb35eef9ea77793e761738152530f0e7f-20261106215937-a0wg86d.png": {
       "remotePath": "assets/23f015833e92264f747ecfd9f2801a0fb35eef9ea77793e761738152530f0e7f-20261106215937-a0wg86d.png",
       "sha256": "23f015833e92264f747ecfd9f2801a0fb35eef9ea77793e761738152530f0e7f"
     },
-    "复杂系统与决策科学/decision-matrix/assets/242ea8bf5931fd90fd063b21744ca64759b2eeb80b55324d32121cfca5682f44-20261106215937-58rlk4l.png": {
+    "complex-systems-and-decision-science/decision-matrix/assets/242ea8bf5931fd90fd063b21744ca64759b2eeb80b55324d32121cfca5682f44-20261106215937-58rlk4l.png": {
       "remotePath": "assets/242ea8bf5931fd90fd063b21744ca64759b2eeb80b55324d32121cfca5682f44-20261106215937-58rlk4l.png",
       "sha256": "242ea8bf5931fd90fd063b21744ca64759b2eeb80b55324d32121cfca5682f44"
     },
-    "元认知与思维方法论/ladder-of-inference/assets/2688bf460c0904c50b25c531f972b41828b99f33d98574d472717cbbd85e515b-20261106215937-ga5h6ay.png": {
+    "metacognition-and-thinking-methods/ladder-of-inference/assets/2688bf460c0904c50b25c531f972b41828b99f33d98574d472717cbbd85e515b-20261106215937-ga5h6ay.png": {
       "remotePath": "assets/2688bf460c0904c50b25c531f972b41828b99f33d98574d472717cbbd85e515b-20261106215937-ga5h6ay.png",
       "sha256": "2688bf460c0904c50b25c531f972b41828b99f33d98574d472717cbbd85e515b"
     },
-    "元认知与思维方法论/productive-thinking-model/assets/273ea359a120cb00665961f4485bcbeb0066a9383fd389c8ee83ca837b81a576-20261106215937-mpn4njc.png": {
+    "metacognition-and-thinking-methods/productive-thinking-model/assets/273ea359a120cb00665961f4485bcbeb0066a9383fd389c8ee83ca837b81a576-20261106215937-mpn4njc.png": {
       "remotePath": "assets/273ea359a120cb00665961f4485bcbeb0066a9383fd389c8ee83ca837b81a576-20261106215937-mpn4njc.png",
       "sha256": "273ea359a120cb00665961f4485bcbeb0066a9383fd389c8ee83ca837b81a576"
     },
-    "元认知与思维方法论/first-principles-thinking/assets/2bc4bc785dccc76dcdf859712e4cd8089f1ded5acb19372c776efbad4686bb5e-20261106215937-yrt7e1v.png": {
+    "metacognition-and-thinking-methods/first-principles-thinking/assets/2bc4bc785dccc76dcdf859712e4cd8089f1ded5acb19372c776efbad4686bb5e-20261106215937-yrt7e1v.png": {
       "remotePath": "assets/2bc4bc785dccc76dcdf859712e4cd8089f1ded5acb19372c776efbad4686bb5e-20261106215937-yrt7e1v.png",
       "sha256": "2bc4bc785dccc76dcdf859712e4cd8089f1ded5acb19372c776efbad4686bb5e"
     },
-    "工程学/ishikawa-diagram/assets/2c2e536f7656c1ffd61759deaea0d1bf43eeade07298e0cbf16e208064d4813d-20261106215937-0jumrbc.png": {
+    "engineering/ishikawa-diagram/assets/2c2e536f7656c1ffd61759deaea0d1bf43eeade07298e0cbf16e208064d4813d-20261106215937-0jumrbc.png": {
       "remotePath": "assets/2c2e536f7656c1ffd61759deaea0d1bf43eeade07298e0cbf16e208064d4813d-20261106215937-0jumrbc.png",
       "sha256": "2c2e536f7656c1ffd61759deaea0d1bf43eeade07298e0cbf16e208064d4813d"
     },
-    "物理学与化学/balancing-feedback-loop/assets/3c8e3de77a21f17a7b5f0e0d787ff7492f82b8293af006c12bd042ee8418add0-20261106215937-hgqgrab.png": {
+    "physics-and-chemistry/balancing-feedback-loop/assets/3c8e3de77a21f17a7b5f0e0d787ff7492f82b8293af006c12bd042ee8418add0-20261106215937-hgqgrab.png": {
       "remotePath": "assets/3c8e3de77a21f17a7b5f0e0d787ff7492f82b8293af006c12bd042ee8418add0-20261106215937-hgqgrab.png",
       "sha256": "3c8e3de77a21f17a7b5f0e0d787ff7492f82b8293af006c12bd042ee8418add0"
     },
-    "元认知与思维方法论/zwicky-box/assets/456f5bfe5ce6d56fdbadd182548c2e3d0ae225853ced3525696c8f27825bfaf2-20261106215937-va1q2t5.png": {
+    "metacognition-and-thinking-methods/zwicky-box/assets/456f5bfe5ce6d56fdbadd182548c2e3d0ae225853ced3525696c8f27825bfaf2-20261106215937-va1q2t5.png": {
       "remotePath": "assets/456f5bfe5ce6d56fdbadd182548c2e3d0ae225853ced3525696c8f27825bfaf2-20261106215937-va1q2t5.png",
       "sha256": "456f5bfe5ce6d56fdbadd182548c2e3d0ae225853ced3525696c8f27825bfaf2"
     },
-    "元认知与思维方法论/concept-map/assets/475f247f1f2eaefce6476e1861239463b9697f799e0da17ecd6928bc71831122-20261106215937-mig3bhv.png": {
+    "metacognition-and-thinking-methods/concept-map/assets/475f247f1f2eaefce6476e1861239463b9697f799e0da17ecd6928bc71831122-20261106215937-mig3bhv.png": {
       "remotePath": "assets/475f247f1f2eaefce6476e1861239463b9697f799e0da17ecd6928bc71831122-20261106215937-mig3bhv.png",
       "sha256": "475f247f1f2eaefce6476e1861239463b9697f799e0da17ecd6928bc71831122"
     },
-    "复杂系统与决策科学/ooda-loop/assets/ooda-loop-icon.png": {
+    "complex-systems-and-decision-science/ooda-loop/assets/ooda-loop-icon.png": {
       "remotePath": "assets/48027b7df62106b3247734abf3f07ed4e954f4cd29e39337ffc0e33145e1ee35-20261106215937-rxpnxgo.png",
       "sha256": "48027b7df62106b3247734abf3f07ed4e954f4cd29e39337ffc0e33145e1ee35"
     },
-    "复杂系统与决策科学/cynefin-framework/assets/4c7c213e305d2b57c4767176e09af48025c31458d18710e2541100b17166ac15-20261106215937-iyx4mqx.png": {
+    "complex-systems-and-decision-science/cynefin-framework/assets/4c7c213e305d2b57c4767176e09af48025c31458d18710e2541100b17166ac15-20261106215937-iyx4mqx.png": {
       "remotePath": "assets/4c7c213e305d2b57c4767176e09af48025c31458d18710e2541100b17166ac15-20261106215937-iyx4mqx.png",
       "sha256": "4c7c213e305d2b57c4767176e09af48025c31458d18710e2541100b17166ac15"
     },
-    "元认知与思维方法论/concept-map/assets/4d84d25b89d7b36f84b06aa297784b4fced77430020734989b3164f256446cb2-20261106215937-29u47uf.png": {
+    "metacognition-and-thinking-methods/concept-map/assets/4d84d25b89d7b36f84b06aa297784b4fced77430020734989b3164f256446cb2-20261106215937-29u47uf.png": {
       "remotePath": "assets/4d84d25b89d7b36f84b06aa297784b4fced77430020734989b3164f256446cb2-20261106215937-29u47uf.png",
       "sha256": "4d84d25b89d7b36f84b06aa297784b4fced77430020734989b3164f256446cb2"
     },
-    "元认知与思维方法论/productive-thinking-model/assets/4ddce3590965f3a4efdbfca11bd21913ea019b54ecfda43559f6e66797519b4d-20261106215937-jw1ht6w.png": {
+    "metacognition-and-thinking-methods/productive-thinking-model/assets/4ddce3590965f3a4efdbfca11bd21913ea019b54ecfda43559f6e66797519b4d-20261106215937-jw1ht6w.png": {
       "remotePath": "assets/4ddce3590965f3a4efdbfca11bd21913ea019b54ecfda43559f6e66797519b4d-20261106215937-jw1ht6w.png",
       "sha256": "4ddce3590965f3a4efdbfca11bd21913ea019b54ecfda43559f6e66797519b4d"
     },
-    "复杂系统与决策科学/ooda-loop/assets/ooda-loop-diagram.png": {
+    "complex-systems-and-decision-science/ooda-loop/assets/ooda-loop-diagram.png": {
       "remotePath": "assets/5dd290a4faeaae5d96994baba4cfb930911676243fad177b0fffd60692c67a11-20261106215937-l7znq0d.png",
       "sha256": "5dd290a4faeaae5d96994baba4cfb930911676243fad177b0fffd60692c67a11"
     },
-    "元认知与思维方法论/ladder-of-inference/assets/6031cffd85e9e7f01b3a4ec34f47808cd0ad85055f2916e18c438a0ea746b0d6-20261106215937-3m4n66u.png": {
+    "metacognition-and-thinking-methods/ladder-of-inference/assets/6031cffd85e9e7f01b3a4ec34f47808cd0ad85055f2916e18c438a0ea746b0d6-20261106215937-3m4n66u.png": {
       "remotePath": "assets/6031cffd85e9e7f01b3a4ec34f47808cd0ad85055f2916e18c438a0ea746b0d6-20261106215937-3m4n66u.png",
       "sha256": "6031cffd85e9e7f01b3a4ec34f47808cd0ad85055f2916e18c438a0ea746b0d6"
     },
-    "元认知与思维方法论/concept-map/assets/6093d8a6afc13505fcad5904663c3c543cc707c1f08d985ba5d39c421108afa7-20261106215937-x3zha95.png": {
+    "metacognition-and-thinking-methods/concept-map/assets/6093d8a6afc13505fcad5904663c3c543cc707c1f08d985ba5d39c421108afa7-20261106215937-x3zha95.png": {
       "remotePath": "assets/6093d8a6afc13505fcad5904663c3c543cc707c1f08d985ba5d39c421108afa7-20261106215937-x3zha95.png",
       "sha256": "6093d8a6afc13505fcad5904663c3c543cc707c1f08d985ba5d39c421108afa7"
     },
-    "元认知与思维方法论/second-order-thinking/assets/6a66b02aeadc9cf4f224968d383e81cb92192a5dfaa6c1fc9c427f4766b982cb-20261106215937-o2qb3ao.png": {
+    "metacognition-and-thinking-methods/second-order-thinking/assets/6a66b02aeadc9cf4f224968d383e81cb92192a5dfaa6c1fc9c427f4766b982cb-20261106215937-o2qb3ao.png": {
       "remotePath": "assets/6a66b02aeadc9cf4f224968d383e81cb92192a5dfaa6c1fc9c427f4766b982cb-20261106215937-o2qb3ao.png",
       "sha256": "6a66b02aeadc9cf4f224968d383e81cb92192a5dfaa6c1fc9c427f4766b982cb"
     },
-    "复杂系统与决策科学/connection-circles/assets/6b9f959eab31b704ff2c7d49cc4950431b2e915b40426cb5a483203193a1ff9b-20261106215937-fp30p3q.png": {
+    "complex-systems-and-decision-science/connection-circles/assets/6b9f959eab31b704ff2c7d49cc4950431b2e915b40426cb5a483203193a1ff9b-20261106215937-fp30p3q.png": {
       "remotePath": "assets/6b9f959eab31b704ff2c7d49cc4950431b2e915b40426cb5a483203193a1ff9b-20261106215937-fp30p3q.png",
       "sha256": "6b9f959eab31b704ff2c7d49cc4950431b2e915b40426cb5a483203193a1ff9b"
     },
-    "元认知与思维方法论/minto-pyramid/assets/minto-pyramid-example.png": {
+    "metacognition-and-thinking-methods/minto-pyramid/assets/minto-pyramid-example.png": {
       "remotePath": "assets/6d7d2b234d2b5baf56e0a5089af63ca255df24594e029f0f62a44e5581bdc3bd-20261106215937-sduct73.png",
       "sha256": "6d7d2b234d2b5baf56e0a5089af63ca255df24594e029f0f62a44e5581bdc3bd"
     },
-    "复杂系统与决策科学/connection-circles/assets/6da8b8d3af44f02e966a4c20357885abccd3e5c3d0e0bea79edbfbcc25905b6c-20261106215937-smjalb9.png": {
+    "complex-systems-and-decision-science/connection-circles/assets/6da8b8d3af44f02e966a4c20357885abccd3e5c3d0e0bea79edbfbcc25905b6c-20261106215937-smjalb9.png": {
       "remotePath": "assets/6da8b8d3af44f02e966a4c20357885abccd3e5c3d0e0bea79edbfbcc25905b6c-20261106215937-smjalb9.png",
       "sha256": "6da8b8d3af44f02e966a4c20357885abccd3e5c3d0e0bea79edbfbcc25905b6c"
     },
-    "复杂系统与决策科学/impact-effort-matrix/assets/6faed64393f51249c9b926011c77f70378ca1a5f2dbe514dd0a42f90d5856dbf-20261106215937-3a0e9t7.png": {
+    "complex-systems-and-decision-science/impact-effort-matrix/assets/6faed64393f51249c9b926011c77f70378ca1a5f2dbe514dd0a42f90d5856dbf-20261106215937-3a0e9t7.png": {
       "remotePath": "assets/6faed64393f51249c9b926011c77f70378ca1a5f2dbe514dd0a42f90d5856dbf-20261106215937-3a0e9t7.png",
       "sha256": "6faed64393f51249c9b926011c77f70378ca1a5f2dbe514dd0a42f90d5856dbf"
     },
-    "物理学与化学/balancing-feedback-loop/assets/71bd33b8a6d3f12ccf5fe8440188c2a2d69bda76c42c868a39e38d56e183a1fc-20261106215937-50odpms.png": {
+    "physics-and-chemistry/balancing-feedback-loop/assets/71bd33b8a6d3f12ccf5fe8440188c2a2d69bda76c42c868a39e38d56e183a1fc-20261106215937-50odpms.png": {
       "remotePath": "assets/71bd33b8a6d3f12ccf5fe8440188c2a2d69bda76c42c868a39e38d56e183a1fc-20261106215937-50odpms.png",
       "sha256": "71bd33b8a6d3f12ccf5fe8440188c2a2d69bda76c42c868a39e38d56e183a1fc"
     },
-    "元认知与思维方法论/inversion/assets/75fee693ad363e70d514f66da47b375deb7952eca8593544becb5915dcb682b0-20261106215937-kqjjq5i.png": {
+    "metacognition-and-thinking-methods/inversion/assets/75fee693ad363e70d514f66da47b375deb7952eca8593544becb5915dcb682b0-20261106215937-kqjjq5i.png": {
       "remotePath": "assets/75fee693ad363e70d514f66da47b375deb7952eca8593544becb5915dcb682b0-20261106215937-kqjjq5i.png",
       "sha256": "75fee693ad363e70d514f66da47b375deb7952eca8593544becb5915dcb682b0"
     },
-    "元认知与思维方法论/first-principles-thinking/assets/7c1b6fc571102e074c4b2ccd9994ec9a245764b0002dbd8d879e985f195c0821-20261106215937-1pbzfon.png": {
+    "metacognition-and-thinking-methods/first-principles-thinking/assets/7c1b6fc571102e074c4b2ccd9994ec9a245764b0002dbd8d879e985f195c0821-20261106215937-1pbzfon.png": {
       "remotePath": "assets/7c1b6fc571102e074c4b2ccd9994ec9a245764b0002dbd8d879e985f195c0821-20261106215937-1pbzfon.png",
       "sha256": "7c1b6fc571102e074c4b2ccd9994ec9a245764b0002dbd8d879e985f195c0821"
     },
-    "物理学与化学/reinforcing-feedback-loop/assets/816bc9c8f2eee85e183674a0d5f0790363747bf6afdfa18fcd349d9f5ccab300-20261106215937-ln6x5bm.png": {
+    "physics-and-chemistry/reinforcing-feedback-loop/assets/816bc9c8f2eee85e183674a0d5f0790363747bf6afdfa18fcd349d9f5ccab300-20261106215937-ln6x5bm.png": {
       "remotePath": "assets/816bc9c8f2eee85e183674a0d5f0790363747bf6afdfa18fcd349d9f5ccab300-20261106215937-ln6x5bm.png",
       "sha256": "816bc9c8f2eee85e183674a0d5f0790363747bf6afdfa18fcd349d9f5ccab300"
     },
-    "复杂系统与决策科学/decision-matrix/assets/81f39ec8563d2814dc0fa459149c1b2371c33613b8503e901bb11bc1d4eaa741-20261106215937-1egpt7l.png": {
+    "complex-systems-and-decision-science/decision-matrix/assets/81f39ec8563d2814dc0fa459149c1b2371c33613b8503e901bb11bc1d4eaa741-20261106215937-1egpt7l.png": {
       "remotePath": "assets/81f39ec8563d2814dc0fa459149c1b2371c33613b8503e901bb11bc1d4eaa741-20261106215937-1egpt7l.png",
       "sha256": "81f39ec8563d2814dc0fa459149c1b2371c33613b8503e901bb11bc1d4eaa741"
     },
-    "物理学与化学/balancing-feedback-loop/assets/859633b342865ce155c8d4dd27aa66bd00d974a2a58618fd6d89bfef00e76965-20261106215937-qbkharo.png": {
+    "physics-and-chemistry/balancing-feedback-loop/assets/859633b342865ce155c8d4dd27aa66bd00d974a2a58618fd6d89bfef00e76965-20261106215937-qbkharo.png": {
       "remotePath": "assets/859633b342865ce155c8d4dd27aa66bd00d974a2a58618fd6d89bfef00e76965-20261106215937-qbkharo.png",
       "sha256": "859633b342865ce155c8d4dd27aa66bd00d974a2a58618fd6d89bfef00e76965"
     },
-    "元认知与思维方法论/six-thinking-hats/assets/8ebdb80d72bf53d421578e6ade3a3e446aa206a70cb9bbf8b7c0986290f35b62-20261106215937-7y498gx.png": {
+    "metacognition-and-thinking-methods/six-thinking-hats/assets/8ebdb80d72bf53d421578e6ade3a3e446aa206a70cb9bbf8b7c0986290f35b62-20261106215937-7y498gx.png": {
       "remotePath": "assets/8ebdb80d72bf53d421578e6ade3a3e446aa206a70cb9bbf8b7c0986290f35b62-20261106215937-7y498gx.png",
       "sha256": "8ebdb80d72bf53d421578e6ade3a3e446aa206a70cb9bbf8b7c0986290f35b62"
     },
-    "工程学/ishikawa-diagram/assets/9e99bfeb140aea676735ac0cd1235722a01c053aece758084d8fcfa26e30398e-20261106215937-mtjdmn1.png": {
+    "engineering/ishikawa-diagram/assets/9e99bfeb140aea676735ac0cd1235722a01c053aece758084d8fcfa26e30398e-20261106215937-mtjdmn1.png": {
       "remotePath": "assets/9e99bfeb140aea676735ac0cd1235722a01c053aece758084d8fcfa26e30398e-20261106215937-mtjdmn1.png",
       "sha256": "9e99bfeb140aea676735ac0cd1235722a01c053aece758084d8fcfa26e30398e"
     },
-    "复杂系统与决策科学/conflict-resolution-diagram/assets/a7bb1fd3a916be37b037a3fa7ca0f6529546d19acc05cbf0c05bfe52d8857c15-20261106215937-bksh1sb.png": {
+    "complex-systems-and-decision-science/conflict-resolution-diagram/assets/a7bb1fd3a916be37b037a3fa7ca0f6529546d19acc05cbf0c05bfe52d8857c15-20261106215937-bksh1sb.png": {
       "remotePath": "assets/a7bb1fd3a916be37b037a3fa7ca0f6529546d19acc05cbf0c05bfe52d8857c15-20261106215937-bksh1sb.png",
       "sha256": "a7bb1fd3a916be37b037a3fa7ca0f6529546d19acc05cbf0c05bfe52d8857c15"
     },
-    "元认知与思维方法论/minto-pyramid/assets/minto-pyramid-icon.png": {
+    "metacognition-and-thinking-methods/minto-pyramid/assets/minto-pyramid-icon.png": {
       "remotePath": "assets/a97812ef5df0a904bbe34daaba4406b8c3966e8115b9efc87b20b5c13eaf7eef-20261106215937-40sdlmi.png",
       "sha256": "a97812ef5df0a904bbe34daaba4406b8c3966e8115b9efc87b20b5c13eaf7eef"
     },
-    "复杂系统与决策科学/conflict-resolution-diagram/assets/c063d243ace40c458f1987a05401a151242116dad37a6d92bf915559f57c01a6-20261106215937-wx9bss5.png": {
+    "complex-systems-and-decision-science/conflict-resolution-diagram/assets/c063d243ace40c458f1987a05401a151242116dad37a6d92bf915559f57c01a6-20261106215937-wx9bss5.png": {
       "remotePath": "assets/c063d243ace40c458f1987a05401a151242116dad37a6d92bf915559f57c01a6-20261106215937-wx9bss5.png",
       "sha256": "c063d243ace40c458f1987a05401a151242116dad37a6d92bf915559f57c01a6"
     },
-    "复杂系统与决策科学/cynefin-framework/assets/c31a6ba3d2eec691dba589ec8d1a936438ea10c1a1066c4257a714867453e336-20261106215937-go6gkum.png": {
+    "complex-systems-and-decision-science/cynefin-framework/assets/c31a6ba3d2eec691dba589ec8d1a936438ea10c1a1066c4257a714867453e336-20261106215937-go6gkum.png": {
       "remotePath": "assets/c31a6ba3d2eec691dba589ec8d1a936438ea10c1a1066c4257a714867453e336-20261106215937-go6gkum.png",
       "sha256": "c31a6ba3d2eec691dba589ec8d1a936438ea10c1a1066c4257a714867453e336"
     },
-    "复杂系统与决策科学/connection-circles/assets/c7a718427150f1b3be2f93978d1fd128b3c4a1d60981f125c27b4fc914f63aaa-20261106215937-cyim4xx.png": {
+    "complex-systems-and-decision-science/connection-circles/assets/c7a718427150f1b3be2f93978d1fd128b3c4a1d60981f125c27b4fc914f63aaa-20261106215937-cyim4xx.png": {
       "remotePath": "assets/c7a718427150f1b3be2f93978d1fd128b3c4a1d60981f125c27b4fc914f63aaa-20261106215937-cyim4xx.png",
       "sha256": "c7a718427150f1b3be2f93978d1fd128b3c4a1d60981f125c27b4fc914f63aaa"
     },
-    "元认知与思维方法论/abstraction-laddering/assets/ce7ce34a414fe617c35a311916c901c5a07397d77ace2b1bfdb15d0768157d96-20261106215937-o4cu8st.png": {
+    "metacognition-and-thinking-methods/abstraction-laddering/assets/ce7ce34a414fe617c35a311916c901c5a07397d77ace2b1bfdb15d0768157d96-20261106215937-o4cu8st.png": {
       "remotePath": "assets/ce7ce34a414fe617c35a311916c901c5a07397d77ace2b1bfdb15d0768157d96-20261106215937-o4cu8st.png",
       "sha256": "ce7ce34a414fe617c35a311916c901c5a07397d77ace2b1bfdb15d0768157d96"
     },
-    "复杂系统与决策科学/connection-circles/assets/d5f0c2db66793c37dce4a9d6fb30f2935d8c8a12221c325b79d864bd6de29bb0-20261106215937-2dwxjpr.png": {
+    "complex-systems-and-decision-science/connection-circles/assets/d5f0c2db66793c37dce4a9d6fb30f2935d8c8a12221c325b79d864bd6de29bb0-20261106215937-2dwxjpr.png": {
       "remotePath": "assets/d5f0c2db66793c37dce4a9d6fb30f2935d8c8a12221c325b79d864bd6de29bb0-20261106215937-2dwxjpr.png",
       "sha256": "d5f0c2db66793c37dce4a9d6fb30f2935d8c8a12221c325b79d864bd6de29bb0"
     },
-    "复杂系统与决策科学/hard-choice-model/assets/hard-choice-model.png": {
+    "complex-systems-and-decision-science/hard-choice-model/assets/hard-choice-model.png": {
       "remotePath": "assets/d946700596bdaf3c9363ec5d4785a4ae2d9054da6e5b150e66cf1fdec5163a14-20261106215937-vu9o0r9.png",
       "sha256": "d946700596bdaf3c9363ec5d4785a4ae2d9054da6e5b150e66cf1fdec5163a14"
     },
-    "元认知与思维方法论/inversion/assets/d9ec47373127d7890ebf5838b587df325ed0cbe9246b78eaad938e469eada631-20261106215937-7ix0pdb.png": {
+    "metacognition-and-thinking-methods/inversion/assets/d9ec47373127d7890ebf5838b587df325ed0cbe9246b78eaad938e469eada631-20261106215937-7ix0pdb.png": {
       "remotePath": "assets/d9ec47373127d7890ebf5838b587df325ed0cbe9246b78eaad938e469eada631-20261106215937-7ix0pdb.png",
       "sha256": "d9ec47373127d7890ebf5838b587df325ed0cbe9246b78eaad938e469eada631"
     },
-    "工程学/ishikawa-diagram/assets/da8ff79183a0c67ed85890676a678cb6b46ff57cb38f52922991d1fbac1399f4-20261106215937-xnko03r.png": {
+    "engineering/ishikawa-diagram/assets/da8ff79183a0c67ed85890676a678cb6b46ff57cb38f52922991d1fbac1399f4-20261106215937-xnko03r.png": {
       "remotePath": "assets/da8ff79183a0c67ed85890676a678cb6b46ff57cb38f52922991d1fbac1399f4-20261106215937-xnko03r.png",
       "sha256": "da8ff79183a0c67ed85890676a678cb6b46ff57cb38f52922991d1fbac1399f4"
     },
-    "元认知与思维方法论/abstraction-laddering/assets/daea0f51fcc11bd698a3750181915bb7adc9bce6a4e7cb2f153cb5d31715a2cb-20261106215937-sotij19.png": {
+    "metacognition-and-thinking-methods/abstraction-laddering/assets/daea0f51fcc11bd698a3750181915bb7adc9bce6a4e7cb2f153cb5d31715a2cb-20261106215937-sotij19.png": {
       "remotePath": "assets/daea0f51fcc11bd698a3750181915bb7adc9bce6a4e7cb2f153cb5d31715a2cb-20261106215937-sotij19.png",
       "sha256": "daea0f51fcc11bd698a3750181915bb7adc9bce6a4e7cb2f153cb5d31715a2cb"
     },
-    "元认知与思维方法论/minto-pyramid/assets/minto-pyramid.png": {
+    "metacognition-and-thinking-methods/minto-pyramid/assets/minto-pyramid.png": {
       "remotePath": "assets/de42ca6ca0186579d2dfbd97720f5326d67340d5d31bd0414e4f2a0c3d71df37-20261106215937-upgbju4.png",
       "sha256": "de42ca6ca0186579d2dfbd97720f5326d67340d5d31bd0414e4f2a0c3d71df37"
     },
-    "复杂系统与决策科学/iceberg-model/assets/e248152ce976922fc1274ac5660146c1800d0b2c5817c879958fad902fa47f21-20261106215937-o5517k5.png": {
+    "complex-systems-and-decision-science/iceberg-model/assets/e248152ce976922fc1274ac5660146c1800d0b2c5817c879958fad902fa47f21-20261106215937-o5517k5.png": {
       "remotePath": "assets/e248152ce976922fc1274ac5660146c1800d0b2c5817c879958fad902fa47f21-20261106215937-o5517k5.png",
       "sha256": "e248152ce976922fc1274ac5660146c1800d0b2c5817c879958fad902fa47f21"
     },
-    "元认知与思维方法论/issue-trees/assets/e484c5e2ee073653020c4a7f87f170151685976c2c519cbcadcab03df61a14c1-20261106215937-k3dqygq.png": {
+    "metacognition-and-thinking-methods/issue-trees/assets/e484c5e2ee073653020c4a7f87f170151685976c2c519cbcadcab03df61a14c1-20261106215937-k3dqygq.png": {
       "remotePath": "assets/e484c5e2ee073653020c4a7f87f170151685976c2c519cbcadcab03df61a14c1-20261106215937-k3dqygq.png",
       "sha256": "e484c5e2ee073653020c4a7f87f170151685976c2c519cbcadcab03df61a14c1"
     },
-    "复杂系统与决策科学/connection-circles/assets/ead588021c7fad3a63e5f45475f2b36a09c70fe9c9d9b6cd609b4683edada3ea-20261106215937-i12j6bc.png": {
+    "complex-systems-and-decision-science/connection-circles/assets/ead588021c7fad3a63e5f45475f2b36a09c70fe9c9d9b6cd609b4683edada3ea-20261106215937-i12j6bc.png": {
       "remotePath": "assets/ead588021c7fad3a63e5f45475f2b36a09c70fe9c9d9b6cd609b4683edada3ea-20261106215937-i12j6bc.png",
       "sha256": "ead588021c7fad3a63e5f45475f2b36a09c70fe9c9d9b6cd609b4683edada3ea"
     },
-    "元认知与思维方法论/abstraction-laddering/assets/ec601f4e1d7b9178c5f3c1f2aaaa444f27e1d909ebec911c938abe147a2b3765-20261106215937-3xaaez5.png": {
+    "metacognition-and-thinking-methods/abstraction-laddering/assets/ec601f4e1d7b9178c5f3c1f2aaaa444f27e1d909ebec911c938abe147a2b3765-20261106215937-3xaaez5.png": {
       "remotePath": "assets/ec601f4e1d7b9178c5f3c1f2aaaa444f27e1d909ebec911c938abe147a2b3765-20261106215937-3xaaez5.png",
       "sha256": "ec601f4e1d7b9178c5f3c1f2aaaa444f27e1d909ebec911c938abe147a2b3765"
     },
-    "管理学与商业/eisenhower-matrix/assets/edcf55ddf176f0b27e3001b1faad4324527d3162a9f3e6d5464647241cc3578c-20261106215937-epar110.png": {
+    "management-and-business/eisenhower-matrix/assets/edcf55ddf176f0b27e3001b1faad4324527d3162a9f3e6d5464647241cc3578c-20261106215937-epar110.png": {
       "remotePath": "assets/edcf55ddf176f0b27e3001b1faad4324527d3162a9f3e6d5464647241cc3578c-20261106215937-epar110.png",
       "sha256": "edcf55ddf176f0b27e3001b1faad4324527d3162a9f3e6d5464647241cc3578c"
     },
-    "复杂系统与决策科学/conflict-resolution-diagram/assets/ee204438572bb45980e2d39d57c86aa989d3c3c4f34e321e16e3833d5dca176c-20261106215937-txfa84x.png": {
+    "complex-systems-and-decision-science/conflict-resolution-diagram/assets/ee204438572bb45980e2d39d57c86aa989d3c3c4f34e321e16e3833d5dca176c-20261106215937-txfa84x.png": {
       "remotePath": "assets/ee204438572bb45980e2d39d57c86aa989d3c3c4f34e321e16e3833d5dca176c-20261106215937-txfa84x.png",
       "sha256": "ee204438572bb45980e2d39d57c86aa989d3c3c4f34e321e16e3833d5dca176c"
     }
