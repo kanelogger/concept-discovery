@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "task_id": "0072-remove-public-card-picker",
-  "task_file": "tasks/0072-remove-public-card-picker.md",
+  "task_id": "0073-save-inversion-source",
+  "task_file": "tasks/0073-save-inversion-source.md",
   "phase": "complete",
   "updated_at": "2026-12-01",
-  "summary": "已撤下并删除正式站及本机挑选页，源站验收返回 404，主站登录与数据权限检查通过。"
+  "summary": "逆向思维网页已保存为 Markdown，并已对照原页核验正文、链接与检查清单。"
 }
