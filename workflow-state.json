@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "task_id": "0075-consolidate-inversion-web-source",
-  "task_file": "tasks/0075-consolidate-inversion-web-source.md",
+  "task_id": "0076-import-concept-source-skill",
+  "task_file": "tasks/0076-import-concept-source-skill.md",
   "phase": "complete",
   "updated_at": "2026-12-01",
-  "summary": "逆向思考卡片已整合为一个网页原文入口，旧快照迁出卡片目录并通过离线读回。"
+  "summary": "已新增网页原文收录技能，检查清单方法的隔离实测、快照复用及仓库 431 项测试通过。"
 }

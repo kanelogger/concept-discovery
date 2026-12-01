@@ -1,0 +1,3 @@
+interface:
+  display_name: "补充知识卡原文"
+  short_description: "将网页或 Markdown 收录到知识卡，合并重复来源并保留历史快照"

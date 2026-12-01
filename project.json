@@ -53,7 +53,8 @@
       "documentation": "docs/agent-environment/commands.md"
     },
     "project_skills": [
-      "skills/concept-discovery/SKILL.md"
+      "skills/concept-discovery/SKILL.md",
+      "skills/import-concept-source/SKILL.md"
     ],
     "connectors": [],
     "single_container_production": {
