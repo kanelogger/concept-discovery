@@ -7,7 +7,7 @@ aliases:
   - Conditional Probability & Base Rates
   - 基础比率与条件概率
 sources:
-  - assets/source-dd93fc7468451db0265e354214970d4e.md
+  - assets/source-437eaab9dd8d0661147bad8dc3c93f11.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第69章《条件概率与基础比率》。
 
+
+[Munger Models 网页原文](assets/source-437eaab9dd8d0661147bad8dc3c93f11.md)
 
 ## 相关模型
 

@@ -7,7 +7,7 @@ aliases:
   - Sample Size & Statistical Significance
   - 样本量与显著性检验
 sources:
-  - assets/source-76bbdd99565e7b69c690e1e90fd75018.md
+  - assets/source-c776582b1a542e3dd7b53232b8a2c307.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第70章《样本量与统计显著性》。
 
+
+[Munger Models 网页原文](assets/source-c776582b1a542e3dd7b53232b8a2c307.md)
 
 ## 相关模型
 

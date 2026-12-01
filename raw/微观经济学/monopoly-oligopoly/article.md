@@ -7,7 +7,7 @@ aliases:
   - Monopoly & Oligopoly
   - 垄断与寡头垄断
 sources:
-  - assets/source-96221bd821ac80146b9b3b46744700fd.md
+  - assets/source-ac74c70c925071c0df8b8d02c3d3c9e6.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第85章《垄断与寡头》。
 
+
+[Munger Models 网页原文](assets/source-ac74c70c925071c0df8b8d02c3d3c9e6.md)
 
 ## 相关模型
 

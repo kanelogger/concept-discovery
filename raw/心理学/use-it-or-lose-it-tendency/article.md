@@ -7,7 +7,7 @@ aliases:
   - Use-It-or-Lose-It Tendency
   - 用进废退倾向
 sources:
-  - assets/source-76b822bc6883b268699759f18f9a4e4e.md
+  - assets/source-0a049da584614473c17e1ef540c5ded3.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第51章《不用就忘倾向》。
 
+
+[Munger Models 网页原文](assets/source-0a049da584614473c17e1ef540c5ded3.md)
 
 ## 相关模型
 

@@ -7,7 +7,7 @@ aliases:
   - Liking/Loving Tendency
   - 喜爱偏见
 sources:
-  - assets/source-a95f6a19864b2766ae03a528553fc65a.md
+  - assets/source-99de7365e52df791462b7e968c5c7bf6.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第42章《喜欢与热爱倾向》。
 
+
+[Munger Models 网页原文](assets/source-99de7365e52df791462b7e968c5c7bf6.md)
 
 ## 相关模型
 

@@ -8,7 +8,7 @@ aliases:
   - 幂律
   - Power Law Distribution
 sources:
-  - assets/source-c88ce90f754003097afac0b5dc2fc9d8.md
+  - assets/source-2b9127a8bbbc4ecb1243d824ff5bb589.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第65章《幂律分布》。
 
+
+[Munger Models 网页原文](assets/source-2b9127a8bbbc4ecb1243d824ff5bb589.md)
 
 ## 相关模型
 

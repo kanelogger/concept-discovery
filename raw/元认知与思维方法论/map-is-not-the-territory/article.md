@@ -7,7 +7,7 @@ aliases:
   - Map is Not the Territory
   - 模型不是现实
 sources:
-  - assets/source-679fb866cf2cba3909f4136450a9b0f3.md
+  - assets/source-e20778c97b7d060907669dc443d36b8e.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第20章《地图不是疆域》。
 
+
+[Munger Models 网页原文](assets/source-e20778c97b7d060907669dc443d36b8e.md)
 
 ## 相关模型
 

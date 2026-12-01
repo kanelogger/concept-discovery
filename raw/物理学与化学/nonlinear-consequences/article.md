@@ -7,7 +7,7 @@ aliases:
   - Nonlinear Consequences
   - 非线性效应
 sources:
-  - assets/source-6f9e32aff4d97f3bcf518e1544a2cbb5.md
+  - assets/source-814bb10b619fcbcea8b0f00121b5f20a.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第106章《非线性后果》。
 
+
+[Munger Models 网页原文](assets/source-814bb10b619fcbcea8b0f00121b5f20a.md)
 
 ## 相关模型
 

@@ -8,7 +8,7 @@ aliases:
   - 正常事故理论
   - Normal Accident Theory
 sources:
-  - assets/source-9db8621e4bb23a78e94b02b6465d54d8.md
+  - assets/source-6d0767158afb4a31af7c5579d7b3174a.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第150章《正常事故》。
 
+
+[Munger Models 网页原文](assets/source-6d0767158afb4a31af7c5579d7b3174a.md)
 
 ## 相关模型
 

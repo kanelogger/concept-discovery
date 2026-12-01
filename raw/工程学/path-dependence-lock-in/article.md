@@ -8,7 +8,7 @@ aliases:
   - 锁定效应
   - 技术锁定
 sources:
-  - assets/source-58877cfc815157824ba0675e52471dee.md
+  - assets/source-a5817d2aeede83be771c0a63fecafd99.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第140章《路径依赖与锁定》。
 
+
+[Munger Models 网页原文](assets/source-a5817d2aeede83be771c0a63fecafd99.md)
 
 ## 相关模型
 

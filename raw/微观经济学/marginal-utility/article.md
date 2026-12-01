@@ -7,7 +7,7 @@ aliases:
   - Marginal Utility
   - 新增单位效用
 sources:
-  - assets/source-31a5fafa014cb1f725c93e43b7d1df9d.md
+  - assets/source-f57f290e337df5b676c39f35e06b02e5.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第95章《边际效用》。
 
+
+[Munger Models 网页原文](assets/source-f57f290e337df5b676c39f35e06b02e5.md)
 
 ## 相关模型
 

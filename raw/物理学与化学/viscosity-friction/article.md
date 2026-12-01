@@ -7,7 +7,7 @@ aliases:
   - Viscosity & Friction
   - 黏滞性与摩擦力
 sources:
-  - assets/source-9ec637942c75d7c16b431a69874fef23.md
+  - assets/source-5cd88b11abd13c6d30ad80b8d07df8b9.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第116章《粘滞性与摩擦力》。
 
+
+[Munger Models 网页原文](assets/source-5cd88b11abd13c6d30ad80b8d07df8b9.md)
 
 ## 相关模型
 

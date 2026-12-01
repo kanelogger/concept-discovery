@@ -7,7 +7,7 @@ aliases:
   - Systems Thinking
   - 整体性思维
 sources:
-  - assets/source-c74a6762ba195672e2c9d4b3eef3d5e3.md
+  - assets/source-0d813d811fe3f6aef25e432793ca1b55.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第148章《系统思维》。
 
+
+[Munger Models 网页原文](assets/source-0d813d811fe3f6aef25e432793ca1b55.md)
 
 ## 相关模型
 

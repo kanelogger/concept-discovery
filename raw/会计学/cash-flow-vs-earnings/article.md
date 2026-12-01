@@ -7,7 +7,7 @@ aliases:
   - Cash Flow vs. Earnings
   - 现金流与利润
 sources:
-  - assets/source-3bf0b2d61dc08b542721aca707181f0e.md
+  - assets/source-2ab2653fa7747476e868590bfc16c461.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第192章《现金流量vs利润》。
 
+
+[Munger Models 网页原文](assets/source-2ab2653fa7747476e868590bfc16c461.md)
 
 ## 相关模型
 

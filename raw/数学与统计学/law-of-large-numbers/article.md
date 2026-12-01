@@ -7,7 +7,7 @@ aliases:
   - Law of Large Numbers
   - 大数法则
 sources:
-  - assets/source-420c26f864f7026f429bcb38fd807ca4.md
+  - assets/source-48b8f7d82e0a272dd85ac805677e4fce.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第60章《大数定律》。
 
+
+[Munger Models 网页原文](assets/source-48b8f7d82e0a272dd85ac805677e4fce.md)
 
 ## 相关模型
 

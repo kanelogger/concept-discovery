@@ -7,7 +7,7 @@ aliases:
   - Goodwill & Impairment
   - 商誉减值
 sources:
-  - assets/source-cb82fef41ff562bf7fe0735c4a43f53a.md
+  - assets/source-adbfb4987d65caeb0aaa6554efc2bc0b.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第200章《商誉及其减值》。
 
+
+[Munger Models 网页原文](assets/source-adbfb4987d65caeb0aaa6554efc2bc0b.md)
 
 ## 相关模型
 

@@ -7,7 +7,7 @@ aliases:
   - Price Elasticity and Pricing Power
   - 需求价格弹性与定价权
 sources:
-  - assets/source-d6ce345f6c6cf0e4d14666fc21f2ae9d.md
+  - assets/source-48433b531506ecae3edbf794cf832711.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第86章《价格弹性与定价权》。
 
+
+[Munger Models 网页原文](assets/source-48433b531506ecae3edbf794cf832711.md)
 
 ## 相关模型
 

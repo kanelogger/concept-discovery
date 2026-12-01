@@ -7,7 +7,7 @@ aliases:
   - Lifelong Learning
   - 持续学习
 sources:
-  - assets/source-1b8a0db09b9e123d8c5612182fe1db30.md
+  - assets/source-8fabad09f6e66ca68577fbd71b20c9a2.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第230章《终身学习》。
 
+
+[Munger Models 网页原文](assets/source-8fabad09f6e66ca68577fbd71b20c9a2.md)
 
 ## 相关模型
 

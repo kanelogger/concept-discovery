@@ -7,7 +7,7 @@ aliases:
   - Antifragile Design
   - 反脆弱工程设计
 sources:
-  - assets/source-6fb2dcfefead0e34bfb92cf1e1d2d27d.md
+  - assets/source-3fc7e897c2702dde9aa73cc98ebedc72.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第154章《反脆弱设计》。
 
+
+[Munger Models 网页原文](assets/source-3fc7e897c2702dde9aa73cc98ebedc72.md)
 
 ## 相关模型
 

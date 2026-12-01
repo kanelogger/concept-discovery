@@ -9,7 +9,7 @@ tags:
   - 创新
   - 思维方法
 sources:
-  - assets/source-6447157187d4c56a3d3c28a8946477cd.md
+  - assets/source-d5b0daaf1db6f30606c1c86f7aac24bd.md
 ---
 
 ## 核心理解
@@ -59,6 +59,8 @@ sources:
 - [Untools — First principles](https://untools.co/first-principles/)
   
 
+
+[Munger Models 网页原文](assets/source-d5b0daaf1db6f30606c1c86f7aac24bd.md)
 
 # 回想：哪些是测得的事实，哪些只是惯例？
 

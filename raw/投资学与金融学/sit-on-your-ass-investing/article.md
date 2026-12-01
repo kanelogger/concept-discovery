@@ -7,7 +7,7 @@ aliases:
   - Sit-on-Your-Ass Investing
   - 买入持有策略
 sources:
-  - assets/source-56f660509520d6bca908eb147c69cf19.md
+  - assets/source-3f4295b4175c60a7c7bd9c57f1446b40.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第186章《坐等投资法》。
 
+
+[Munger Models 网页原文](assets/source-3f4295b4175c60a7c7bd9c57f1446b40.md)
 
 ## 相关模型
 

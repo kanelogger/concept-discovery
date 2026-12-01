@@ -7,7 +7,7 @@ aliases:
   - Envy/Jealousy Tendency
   - 嫉妒倾向
 sources:
-  - assets/source-e41500d94856bda1ac4579f8686b9512.md
+  - assets/source-c1e93b440fc1eef79aa9602e801005df.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第40章《艳羡与妒忌倾向》。
 
+
+[Munger Models 网页原文](assets/source-c1e93b440fc1eef79aa9602e801005df.md)
 
 ## 相关模型
 

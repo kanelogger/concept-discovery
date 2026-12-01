@@ -8,7 +8,7 @@ aliases:
   - DCF
   - 贴现现金流
 sources:
-  - assets/source-9056195ff7adc818f5e06a6f724de298.md
+  - assets/source-ea912c2bd64b51913968b112faf61a30.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第188章《现金流贴现法》。
 
+
+[Munger Models 网页原文](assets/source-ea912c2bd64b51913968b112faf61a30.md)
 
 ## 相关模型
 

@@ -10,7 +10,7 @@ tags:
   - 认知偏差
   - 风险评估
 sources:
-  - assets/source-aa99475ef215a670f504b6b2a3a51db0.md
+  - assets/source-c6133245e4eed86c78aeda8c6502ea9b.md
 ---
 
 ## 核心理解
@@ -58,6 +58,8 @@ sources:
 - [APA Dictionary — Availability heuristic](https://dictionary.apa.org/availability-heuristic)
   
 
+
+[Munger Models 网页原文](assets/source-c6133245e4eed86c78aeda8c6502ea9b.md)
 
 # 回想：想到的是频率还是醒目案例？
 

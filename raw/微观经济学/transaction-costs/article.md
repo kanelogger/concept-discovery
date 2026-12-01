@@ -7,7 +7,7 @@ aliases:
   - Transaction Costs
   - 交易费用
 sources:
-  - assets/source-56d838e9676c956ef5fd9d23a4cd5d33.md
+  - assets/source-939c956e840e2d1591a5906157b06a53.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第98章《交易成本》。
 
+
+[Munger Models 网页原文](assets/source-939c956e840e2d1591a5906157b06a53.md)
 
 ## 相关模型
 

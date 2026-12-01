@@ -8,7 +8,7 @@ aliases:
   - 相关性不等于因果性
   - Correlation ≠ Causation
 sources:
-  - assets/source-8056606d6ee3e5e62a6d85f105353d3b.md
+  - assets/source-4c40125e419a504b8b078e8b86020ea3.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第73章《相关不等于因果》。
 
+
+[Munger Models 网页原文](assets/source-4c40125e419a504b8b078e8b86020ea3.md)
 
 ## 相关模型
 

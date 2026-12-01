@@ -7,7 +7,7 @@ aliases:
   - Depreciation & Amortization
   - 折旧和摊销
 sources:
-  - assets/source-97d2d3c4371568979b3d1e838f3b3439.md
+  - assets/source-5bdacc510cd2cde5480c1251c13705ed.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第196章《折旧与摊销》。
 
+
+[Munger Models 网页原文](assets/source-5bdacc510cd2cde5480c1251c13705ed.md)
 
 ## 相关模型
 

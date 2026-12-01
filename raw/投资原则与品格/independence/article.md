@@ -7,7 +7,7 @@ aliases:
   - Independence
   - 独立判断
 sources:
-  - assets/source-2a8f65b3df3acae62b01e8e444ba08a8.md
+  - assets/source-3fdd4ad1a104705c81ede96fc4f27d11.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第231章《独立思考》。
 
+
+[Munger Models 网页原文](assets/source-3fdd4ad1a104705c81ede96fc4f27d11.md)
 
 ## 相关模型
 

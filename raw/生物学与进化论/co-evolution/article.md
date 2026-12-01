@@ -8,7 +8,7 @@ aliases:
   - 共同进化
   - Coevolution
 sources:
-  - assets/source-6b5e4262a68864f8975fcab560a76053.md
+  - assets/source-67cd0071768c5d394c8e2a010a06435b.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第126章《协同进化》。
 
+
+[Munger Models 网页原文](assets/source-67cd0071768c5d394c8e2a010a06435b.md)
 
 ## 相关模型
 

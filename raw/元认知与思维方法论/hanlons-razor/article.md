@@ -9,7 +9,7 @@ tags:
   - 判断模型
   - 思维原则
 sources:
-  - assets/source-501367dfdd0132794309c1b7aae6c125.md
+  - assets/source-0567ff1786a561a85093dd00ca3df91f.md
 ---
 
 ## 核心理解
@@ -57,6 +57,8 @@ sources:
 - [The Jargon File — Hanlon's Razor](https://www.catb.org/jargon/html/H/Hanlons-Razor.html)
   
 
+
+[Munger Models 网页原文](assets/source-0567ff1786a561a85093dd00ca3df91f.md)
 
 # 回想：有什么非恶意解释与事实相符？
 

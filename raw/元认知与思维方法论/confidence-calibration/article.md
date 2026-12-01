@@ -8,7 +8,7 @@ aliases:
   - 校准自信
   - 概率校准
 sources:
-  - assets/source-edeaf442f1185a8c1392ad1915971afd.md
+  - assets/source-c1bb7bfea2b363bef1a57499dfb5d07d.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第25章《置信度校准》。
 
+
+[Munger Models 网页原文](assets/source-c1bb7bfea2b363bef1a57499dfb5d07d.md)
 
 ## 相关模型
 

@@ -8,7 +8,7 @@ aliases:
   - 锤子综合症
   - 工具偏见
 sources:
-  - assets/source-b35c2935e5b08ff5ea930df953091529.md
+  - assets/source-26fa77c317b6b7a64c199c327caa210a.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第5章《铁锤人倾向》。
 
+
+[Munger Models 网页原文](assets/source-26fa77c317b6b7a64c199c327caa210a.md)
 
 ## 相关模型
 

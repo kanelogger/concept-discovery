@@ -7,7 +7,7 @@ aliases:
   - Empiricism
   - 经验论
 sources:
-  - assets/source-fc17645e1ea7f9170e54a89f1518aa22.md
+  - assets/source-e189ef528934642261b5b5b79e62cd7f.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第218章《经验主义》。
 
+
+[Munger Models 网页原文](assets/source-e189ef528934642261b5b5b79e62cd7f.md)
 
 ## 相关模型
 

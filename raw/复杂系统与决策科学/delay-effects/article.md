@@ -8,7 +8,7 @@ aliases:
   - 滞后效应
   - 系统延迟
 sources:
-  - assets/source-a5ba55c6c51e6ded40d24e881b3be488.md
+  - assets/source-a158d05fb97e208b23fa6a210b75f8a4.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第158章《延迟效应》。
 
+
+[Munger Models 网页原文](assets/source-a158d05fb97e208b23fa6a210b75f8a4.md)
 
 ## 相关模型
 

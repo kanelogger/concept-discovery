@@ -7,7 +7,7 @@ aliases:
   - Negligence vs. Strict Liability
   - 过失责任与严格责任
 sources:
-  - assets/source-8f9c4e8683d9e85727051d368a8ba7c6.md
+  - assets/source-ca7eb5f2793074d3c908bf60a43d2c84.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第212章《过失与严格责任》。
 
+
+[Munger Models 网页原文](assets/source-ca7eb5f2793074d3c908bf60a43d2c84.md)
 
 ## 相关模型
 

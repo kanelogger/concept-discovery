@@ -7,7 +7,7 @@ aliases:
   - Intrinsic Value
   - 内在价值估算
 sources:
-  - assets/source-4a74c1239a6d24a1e2bed148c09c8d64.md
+  - assets/source-e5139aeacd0b1330d05a9cc2f9b7a0e8.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第189章《内在价值》。
 
+
+[Munger Models 网页原文](assets/source-e5139aeacd0b1330d05a9cc2f9b7a0e8.md)
 
 ## 相关模型
 

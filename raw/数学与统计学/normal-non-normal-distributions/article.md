@@ -7,7 +7,7 @@ aliases:
   - Normal & Non-Normal Distributions
   - 正态分布与非正态分布
 sources:
-  - assets/source-25993cc6de9b58afa36247a34456a621.md
+  - assets/source-a742bfb1a27e55f7c2ae27980ed8d7e1.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第67章《正态与非正态分布》。
 
+
+[Munger Models 网页原文](assets/source-a742bfb1a27e55f7c2ae27980ed8d7e1.md)
 
 ## 相关模型
 

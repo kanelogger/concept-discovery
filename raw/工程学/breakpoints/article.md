@@ -7,7 +7,7 @@ aliases:
   - Breakpoints
   - 工程断裂点
 sources:
-  - assets/source-d0dfae68bb77b50bb9b3755ac9f82538.md
+  - assets/source-f22a7605eb9727329c2ac5feee3dfabb.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第139章《断裂点》。
 
+
+[Munger Models 网页原文](assets/source-f22a7605eb9727329c2ac5feee3dfabb.md)
 
 ## 相关模型
 

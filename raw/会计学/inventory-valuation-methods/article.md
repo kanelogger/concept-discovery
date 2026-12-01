@@ -7,7 +7,7 @@ aliases:
   - Inventory Valuation Methods
   - 库存计价
 sources:
-  - assets/source-b3bbdc28172a424c82dd0f1867c0a4bc.md
+  - assets/source-27bb7170aff4291d73fa91c86ced4fe4.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第201章《存货计价方法》。
 
+
+[Munger Models 网页原文](assets/source-27bb7170aff4291d73fa91c86ced4fe4.md)
 
 ## 相关模型
 

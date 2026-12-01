@@ -9,7 +9,7 @@ tags:
   - 统计偏差
   - 认知偏差
 sources:
-  - assets/source-905e5a4fa01acb8fa936edf6e64567c5.md
+  - assets/source-3820489ab059730c9f4fa5be4805db92.md
 ---
 
 ## 核心理解
@@ -57,6 +57,8 @@ sources:
 - [Mangel & Samaniego (1984), Abraham Wald's Work on Aircraft Survivability](https://www.tandfonline.com/doi/abs/10.1080/01621459.1984.10478038)
   
 
+
+[Munger Models 网页原文](assets/source-3820489ab059730c9f4fa5be4805db92.md)
 
 # 回想：哪些对象没有机会留下记录？
 

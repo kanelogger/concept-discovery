@@ -8,7 +8,7 @@ aliases:
   - 网络科学
   - 网络理论（数学层面）
 sources:
-  - assets/source-9b8e7b8c1bcbc3d86e0b68b83ea8b24c.md
+  - assets/source-ddf58cfeb15f3d4b2649b03ce9fc89d6.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第71章《网络理论》。
 
+
+[Munger Models 网页原文](assets/source-ddf58cfeb15f3d4b2649b03ce9fc89d6.md)
 
 ## 相关模型
 

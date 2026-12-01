@@ -7,7 +7,7 @@ aliases:
   - Convergent Evolution
   - 趋同演化
 sources:
-  - assets/source-6c303a94ca019775e7e2470296b15e15.md
+  - assets/source-7f3a40a70fbbc8d97c63c0da1964ee35.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第132章《趋同进化》。
 
+
+[Munger Models 网页原文](assets/source-7f3a40a70fbbc8d97c63c0da1964ee35.md)
 
 ## 相关模型
 

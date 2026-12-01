@@ -7,7 +7,7 @@ aliases:
   - Burden of Proof
   - 证明责任与证明标准
 sources:
-  - assets/source-451bb897fca73cbb5e43572f7fd22be8.md
+  - assets/source-e63df02161ccbb5ebddc098c19eef279.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第208章《举证责任与证据标准》。
 
+
+[Munger Models 网页原文](assets/source-e63df02161ccbb5ebddc098c19eef279.md)
 
 ## 相关模型
 

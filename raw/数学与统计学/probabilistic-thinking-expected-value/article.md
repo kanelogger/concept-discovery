@@ -8,7 +8,7 @@ aliases:
   - 概率决策
   - 概率思维
 sources:
-  - assets/source-fd60ef458b42e0ddcda8eb04c505d85b.md
+  - assets/source-5f962318ff313b1a2e0627a3b8315de6.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第58章《概率思维与期望值》。
 
+
+[Munger Models 网页原文](assets/source-5f962318ff313b1a2e0627a3b8315de6.md)
 
 ## 相关模型
 

@@ -7,7 +7,7 @@ aliases:
   - Influence-from-Mere-Association Tendency
   - 联想偏误
 sources:
-  - assets/source-b15a1c287316a450c29adc2eb1209914.md
+  - assets/source-e4a8fd2ab9cff5b26528b94f37811595.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第32章《受简单联想影响的倾向》。
 
+
+[Munger Models 网页原文](assets/source-e4a8fd2ab9cff5b26528b94f37811595.md)
 
 ## 相关模型
 

@@ -7,7 +7,7 @@ aliases:
   - Authority-Misinfluence Tendency
   - 权威偏见
 sources:
-  - assets/source-cd5614f5d5d9d1d5546ddc103dd71101.md
+  - assets/source-2162a3561efa7e1eb01284db56400db4.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第33章《权威错误影响倾向》。
 
+
+[Munger Models 网页原文](assets/source-2162a3561efa7e1eb01284db56400db4.md)
 
 ## 相关模型
 

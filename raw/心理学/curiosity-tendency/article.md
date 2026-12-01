@@ -7,7 +7,7 @@ aliases:
   - Curiosity Tendency
   - 好奇心偏好
 sources:
-  - assets/source-672257b6f11b3f010ebde33549b57c9d.md
+  - assets/source-0bd9170e5c2aa6cdeff0f945b8edc529.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第37章《好奇心倾向》。
 
+
+[Munger Models 网页原文](assets/source-0bd9170e5c2aa6cdeff0f945b8edc529.md)
 
 ## 相关模型
 

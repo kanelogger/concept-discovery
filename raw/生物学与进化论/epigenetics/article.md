@@ -8,7 +8,7 @@ aliases:
   - 表观遗传
   - 后生遗传学
 sources:
-  - assets/source-db6b300b7d5f8f0a8a8fdd8ad0a8e81a.md
+  - assets/source-3294f92cacae62614c082a90b8c1589a.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第137章《表观遗传学》。
 
+
+[Munger Models 网页原文](assets/source-3294f92cacae62614c082a90b8c1589a.md)
 
 ## 相关模型
 

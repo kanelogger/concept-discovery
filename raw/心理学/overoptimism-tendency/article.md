@@ -7,7 +7,7 @@ aliases:
   - Overoptimism Tendency
   - 乐观偏差
 sources:
-  - assets/source-3a595cc8aa6d16b66bc76c0c0c2b5618.md
+  - assets/source-0a3d45f1b53086e599f0b716a43df9f0.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第36章《过度乐观倾向》。
 
+
+[Munger Models 网页原文](assets/source-0a3d45f1b53086e599f0b716a43df9f0.md)
 
 ## 相关模型
 

@@ -8,7 +8,7 @@ aliases:
   - 幸存者偏差（历史学）
   - 历史中的生存者偏差
 sources:
-  - assets/source-799b98a85fe3098bae46891441f834d4.md
+  - assets/source-22936ecdddca05dc4311abf6bda35d32.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第227章《生存者偏差（历史视角）》。
 
+
+[Munger Models 网页原文](assets/source-22936ecdddca05dc4311abf6bda35d32.md)
 
 ## 相关模型
 

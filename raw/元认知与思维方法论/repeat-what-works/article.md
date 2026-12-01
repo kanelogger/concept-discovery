@@ -7,7 +7,7 @@ aliases:
   - Repeat What Works
   - 有效行为的重复
 sources:
-  - assets/source-2af03cdde872097b7eab2de5d02a1184.md
+  - assets/source-1996a2740236a35404ca8d837f69f1f9.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第24章《重复有效的行为》。
 
+
+[Munger Models 网页原文](assets/source-1996a2740236a35404ca8d837f69f1f9.md)
 
 ## 相关模型
 

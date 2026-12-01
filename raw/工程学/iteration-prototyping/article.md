@@ -7,7 +7,7 @@ aliases:
   - Iteration & Prototyping
   - 原型迭代
 sources:
-  - assets/source-a59540105303890f45188a3e059c2ead.md
+  - assets/source-e2e7ab63c68c9872db59c5745e21ca6b.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第153章《迭代与原型》。
 
+
+[Munger Models 网页原文](assets/source-e2e7ab63c68c9872db59c5745e21ca6b.md)
 
 ## 相关模型
 

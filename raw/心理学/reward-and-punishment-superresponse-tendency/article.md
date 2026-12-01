@@ -7,7 +7,7 @@ aliases:
   - Reward and Punishment Superresponse Tendency
   - 激励超级反应
 sources:
-  - assets/source-56fe5364daac6e43de127d187079c0c5.md
+  - assets/source-5276c7272fa879719ac4994e077b28c1.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第29章《奖励和惩罚超级反应倾向》。
 
+
+[Munger Models 网页原文](assets/source-5276c7272fa879719ac4994e077b28c1.md)
 
 ## 相关模型
 

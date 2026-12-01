@@ -7,7 +7,7 @@ aliases:
   - Quality Control
   - 过程质量控制
 sources:
-  - assets/source-fdace52213230a8785dc8d3c4a7510b6.md
+  - assets/source-6f21432d8e9a3c0008fc6ac9f7091bb5.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第143章《质量控制》。
 
+
+[Munger Models 网页原文](assets/source-6f21432d8e9a3c0008fc6ac9f7091bb5.md)
 
 ## 相关模型
 

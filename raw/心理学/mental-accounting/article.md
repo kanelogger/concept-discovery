@@ -8,7 +8,7 @@ aliases:
   - 心理记账
   - 心理分账
 sources:
-  - assets/source-2d0eb6679c051e4edd4616b7ed46db73.md
+  - assets/source-82a9faeb339c9cee5fd985490650ffb0.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第48章《心理账户》。
 
+
+[Munger Models 网页原文](assets/source-82a9faeb339c9cee5fd985490650ffb0.md)
 
 ## 相关模型
 

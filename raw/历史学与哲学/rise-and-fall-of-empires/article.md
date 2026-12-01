@@ -7,7 +7,7 @@ aliases:
   - Rise and Fall of Empires
   - 帝国周期
 sources:
-  - assets/source-9053240455ae3c3f0f2ff4bd4aa49a2a.md
+  - assets/source-f16a67aa217abad113d13211146ef7a0.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第226章《帝国兴衰周期》。
 
+
+[Munger Models 网页原文](assets/source-f16a67aa217abad113d13211146ef7a0.md)
 
 ## 相关模型
 

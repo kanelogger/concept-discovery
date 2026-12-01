@@ -7,7 +7,7 @@ aliases:
   - Design for Maintainability
   - 面向维护的设计
 sources:
-  - assets/source-8c4f64011fcb48b7e75a246112bde5ee.md
+  - assets/source-d74d06f411515921f51d4e2f4491c137.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第152章《可维护性设计》。
 
+
+[Munger Models 网页原文](assets/source-d74d06f411515921f51d4e2f4491c137.md)
 
 ## 相关模型
 

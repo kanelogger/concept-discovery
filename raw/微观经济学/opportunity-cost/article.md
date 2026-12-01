@@ -10,7 +10,7 @@ tags:
   - 经济学
   - 决策
 sources:
-  - assets/source-cdeb4545a9d57d7951beba8f3612154e.md
+  - assets/source-c14792aac2bb15c89c9e183353913041.md
 ---
 
 ## 核心理解
@@ -58,6 +58,8 @@ sources:
 - [OpenStax — Principles of Microeconomics 2e, Chapter 2 summary](https://openstax.org/books/principles-microeconomics-2e/pages/2-key-concepts-and-summary)
   
 
+
+[Munger Models 网页原文](assets/source-c14792aac2bb15c89c9e183353913041.md)
 
 # 回想：同样资源还能用于什么？
 

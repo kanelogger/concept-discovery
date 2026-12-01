@@ -7,7 +7,7 @@ aliases:
   - Disliking/Hating Tendency
   - 厌恶偏见
 sources:
-  - assets/source-4b68bc6849076b630d1092ef8e3841cf.md
+  - assets/source-1e0a6db36b79cc3436bbc7895ef5dd79.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第45章《讨厌与憎恨倾向》。
 
+
+[Munger Models 网页原文](assets/source-1e0a6db36b79cc3436bbc7895ef5dd79.md)
 
 ## 相关模型
 

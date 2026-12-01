@@ -7,7 +7,7 @@ aliases:
   - Sunk Cost vs. Marginal Cost
   - 沉没成本与边际成本
 sources:
-  - assets/source-d64e223cdb384505b36ffb2f2350343f.md
+  - assets/source-3741f8028ab7abf33630a60e2bda4da7.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第195章《沉没成本vs边际成本》。
 
+
+[Munger Models 网页原文](assets/source-3741f8028ab7abf33630a60e2bda4da7.md)
 
 ## 相关模型
 

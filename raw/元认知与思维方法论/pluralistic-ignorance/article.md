@@ -9,7 +9,7 @@ aliases:
   - 从众谬误
   - Bandwagon Fallacy
 sources:
-  - assets/source-1bf39231d077b8e368d27221ba1e14f9.md
+  - assets/source-abf9c46d839b69964a79d7ae5ad9ab21.md
 ---
 
 ## 核心理解
@@ -33,6 +33,8 @@ sources:
 
 邦比快跑《Munger Models》，第22章《多数无知与从众谬误》。
 
+
+[Munger Models 网页原文](assets/source-abf9c46d839b69964a79d7ae5ad9ab21.md)
 
 ## 相关模型
 

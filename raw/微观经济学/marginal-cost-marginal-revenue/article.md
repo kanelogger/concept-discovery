@@ -7,7 +7,7 @@ aliases:
   - Marginal Cost & Marginal Revenue
   - 边际收益与边际成本
 sources:
-  - assets/source-6ea58d068af81a4bc30382603aa8dbde.md
+  - assets/source-36cb9f99d74f9e7eb1a803804a1910b9.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第94章《边际成本与边际收益》。
 
+
+[Munger Models 网页原文](assets/source-36cb9f99d74f9e7eb1a803804a1910b9.md)
 
 ## 相关模型
 

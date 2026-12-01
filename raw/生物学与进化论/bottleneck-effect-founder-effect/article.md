@@ -7,7 +7,7 @@ aliases:
   - Bottleneck Effect & Founder Effect
   - 遗传瓶颈与奠基者效应
 sources:
-  - assets/source-247dd74fa968545e73f6eb28e74c3738.md
+  - assets/source-e4e169714c816296242b95be03fdf99d.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第129章《瓶颈效应与创始人效应》。
 
+
+[Munger Models 网页原文](assets/source-e4e169714c816296242b95be03fdf99d.md)
 
 ## 相关模型
 

@@ -7,7 +7,7 @@ aliases:
   - Circle of Competence
   - 投资能力圈
 sources:
-  - assets/source-a1e59c90a6dd2128b82e423af4c306a2.md
+  - assets/source-cceee4ece818908f6f92f9498e0772a9.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第183章《能力圈》。
 
+
+[Munger Models 网页原文](assets/source-cceee4ece818908f6f92f9498e0772a9.md)
 
 ## 相关模型
 

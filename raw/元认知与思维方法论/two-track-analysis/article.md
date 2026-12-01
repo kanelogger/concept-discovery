@@ -8,7 +8,7 @@ aliases:
   - 双轨分析法
   - 理性与心理双轨
 sources:
-  - assets/source-b1e5f91a61233675ab17fca5ef607380.md
+  - assets/source-842dae284f190db49aa3347f4a4df937.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第19章《双轨分析》。
 
+
+[Munger Models 网页原文](assets/source-842dae284f190db49aa3347f4a4df937.md)
 
 ## 相关模型
 

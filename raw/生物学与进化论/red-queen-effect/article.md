@@ -8,7 +8,7 @@ aliases:
   - 红皇后假说
   - Red Queen Hypothesis
 sources:
-  - assets/source-3658a08495037066205fe7ce34804734.md
+  - assets/source-7f7ed86b96d84c88b051404b4d57eb68.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第120章《红皇后效应》。
 
+
+[Munger Models 网页原文](assets/source-7f7ed86b96d84c88b051404b4d57eb68.md)
 
 ## 相关模型
 

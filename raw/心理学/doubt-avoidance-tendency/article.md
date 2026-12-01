@@ -7,7 +7,7 @@ aliases:
   - Doubt-Avoidance Tendency
   - 消除怀疑倾向
 sources:
-  - assets/source-83c3e8745a772f412b482b3c3b3899c4.md
+  - assets/source-d5a584b8e0943242b379787e3529b729.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第34章《避免怀疑倾向》。
 
+
+[Munger Models 网页原文](assets/source-d5a584b8e0943242b379787e3529b729.md)
 
 ## 相关模型
 

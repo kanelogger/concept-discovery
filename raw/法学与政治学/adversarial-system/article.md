@@ -7,7 +7,7 @@ aliases:
   - Adversarial System
   - 对抗式审理与辩证检验
 sources:
-  - assets/source-cbf7274acc5f189c072c794d38eb2f33.md
+  - assets/source-d23c3676b01670aa9565d26bc6fff70f.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第203章《对抗制与辩证过程》。
 
+
+[Munger Models 网页原文](assets/source-d23c3676b01670aa9565d26bc6fff70f.md)
 
 ## 相关模型
 

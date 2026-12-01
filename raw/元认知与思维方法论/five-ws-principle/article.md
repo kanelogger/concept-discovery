@@ -7,7 +7,7 @@ aliases:
   - Five W's Principle
   - 何人何事何因何时何地
 sources:
-  - assets/source-d3732a7ecc7b7771e7faf6f7e77c94b2.md
+  - assets/source-92e3340a56fb42ac6061fa44cbbb77b5.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第21章《五何原则》。
 
+
+[Munger Models 网页原文](assets/source-92e3340a56fb42ac6061fa44cbbb77b5.md)
 
 ## 相关模型
 

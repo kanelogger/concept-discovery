@@ -7,7 +7,7 @@ aliases:
   - Reversibility & Irreversibility
   - 单向门与双向门
 sources:
-  - assets/source-6b92aa1f7a722de98dd9484a133528b3.md
+  - assets/source-793ccca427fe78de858d2c25e0515c6f.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第104章《可逆性与不可逆性》。
 
+
+[Munger Models 网页原文](assets/source-793ccca427fe78de858d2c25e0515c6f.md)
 
 ## 相关模型
 

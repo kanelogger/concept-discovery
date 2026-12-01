@@ -7,7 +7,7 @@ aliases:
   - Avoiding Stupidity over Seeking Brilliance
   - 不犯大错
 sources:
-  - assets/source-8901f4e72e20c7abf615d166cd879193.md
+  - assets/source-38de8ed43e0bf364c623dc48a57bbcc4.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第8章《避蠢优于求智》。
 
+
+[Munger Models 网页原文](assets/source-38de8ed43e0bf364c623dc48a57bbcc4.md)
 
 ## 相关模型
 

@@ -7,7 +7,7 @@ aliases:
   - Catalysts
   - 催化作用
 sources:
-  - assets/source-da8230da50cfa10dd1b92a673049c21d.md
+  - assets/source-d58500b486d61c1d75d6aa4b700c30cd.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第107章《催化剂》。
 
+
+[Munger Models 网页原文](assets/source-d58500b486d61c1d75d6aa4b700c30cd.md)
 
 ## 相关模型
 

@@ -8,7 +8,7 @@ aliases:
   - 均值回归
   - 向均值回归
 sources:
-  - assets/source-f59b352bf249bbda9d3913d976ece1a7.md
+  - assets/source-437cf74d6066273f9e376b0d3da40d7e.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第61章《回归均值》。
 
+
+[Munger Models 网页原文](assets/source-437cf74d6066273f9e376b0d3da40d7e.md)
 
 ## 相关模型
 

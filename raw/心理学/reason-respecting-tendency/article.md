@@ -7,7 +7,7 @@ aliases:
   - Reason-Respecting Tendency
   - 理由偏好
 sources:
-  - assets/source-03a4edb044eb44c8501338cdfd18918c.md
+  - assets/source-82b99d21974f1a97fd05655e2626661f.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第50章《重视理由倾向》。
 
+
+[Munger Models 网页原文](assets/source-82b99d21974f1a97fd05655e2626661f.md)
 
 ## 相关模型
 

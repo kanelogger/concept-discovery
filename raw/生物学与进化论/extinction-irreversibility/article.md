@@ -7,7 +7,7 @@ aliases:
   - Extinction & Irreversibility
   - 灭绝风险与不可逆性
 sources:
-  - assets/source-54d92ca99ac6c310f565a8fd583aea64.md
+  - assets/source-f816706c6595225f9488d44615490ee5.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第135章《灭绝与不可逆性》。
 
+
+[Munger Models 网页原文](assets/source-f816706c6595225f9488d44615490ee5.md)
 
 ## 相关模型
 

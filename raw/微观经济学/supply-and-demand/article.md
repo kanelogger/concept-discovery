@@ -7,7 +7,7 @@ aliases:
   - Supply and Demand
   - 供需法则
 sources:
-  - assets/source-32def20adfda1882ce7be69cc7cc6bec.md
+  - assets/source-9be6dd7cc6284376468c220b31858306.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第84章《供给与需求》。
 
+
+[Munger Models 网页原文](assets/source-9be6dd7cc6284376468c220b31858306.md)
 
 ## 相关模型
 

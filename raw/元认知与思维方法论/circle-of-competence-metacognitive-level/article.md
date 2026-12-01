@@ -8,7 +8,7 @@ aliases:
   - 能力圈元认知
   - 认知边界觉察
 sources:
-  - assets/source-e089978d5054e34fdea1ad806dde7e12.md
+  - assets/source-ac944cd8f9b0ed8bf4b08c92ff9fb2d9.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第15章《能力圈（元认知层面）》。
 
+
+[Munger Models 网页原文](assets/source-ac944cd8f9b0ed8bf4b08c92ff9fb2d9.md)
 
 ## 相关模型
 

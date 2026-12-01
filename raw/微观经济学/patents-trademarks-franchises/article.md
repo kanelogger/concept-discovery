@@ -7,7 +7,7 @@ aliases:
   - Patents, Trademarks & Franchises
   - 专利商标与特许经营
 sources:
-  - assets/source-868040aedc9b69038acdd927b19a6d81.md
+  - assets/source-b63e16c24588b13c1897d3c388046b4c.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第88章《专利权、商标权与特许经营权》。
 
+
+[Munger Models 网页原文](assets/source-b63e16c24588b13c1897d3c388046b4c.md)
 
 ## 相关模型
 

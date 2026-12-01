@@ -7,7 +7,7 @@ aliases:
   - Twaddle Tendency
   - 空谈倾向
 sources:
-  - assets/source-9acb01668be46291771573c07aeadab9.md
+  - assets/source-384e2a85a867da905f8ab6c1b666cc49.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第56章《废话倾向》。
 
+
+[Munger Models 网页原文](assets/source-384e2a85a867da905f8ab6c1b666cc49.md)
 
 ## 相关模型
 

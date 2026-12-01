@@ -7,7 +7,7 @@ aliases:
   - Prisoner's Dilemma
   - 囚犯困境
 sources:
-  - assets/source-02138ce9645ad07b4525804d739887e9.md
+  - assets/source-50366864bcaa8aec5cdcaf38f5bbabd8.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第99章《囚徒困境》。
 
+
+[Munger Models 网页原文](assets/source-50366864bcaa8aec5cdcaf38f5bbabd8.md)
 
 ## 相关模型
 

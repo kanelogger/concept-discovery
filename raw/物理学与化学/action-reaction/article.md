@@ -8,7 +8,7 @@ aliases:
   - 牛顿第三定律
   - Newton's Third Law
 sources:
-  - assets/source-aaa12ade5c7db009487b66a5232e5353.md
+  - assets/source-70ae1a0f0c4954beae3b511836ff6e21.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第108章《作用力与反作用力》。
 
+
+[Munger Models 网页原文](assets/source-70ae1a0f0c4954beae3b511836ff6e21.md)
 
 ## 相关模型
 

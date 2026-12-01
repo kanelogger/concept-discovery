@@ -7,7 +7,7 @@ aliases:
   - Lindy Effect
   - 林迪法则
 sources:
-  - assets/source-219e710ff11a3e743e50db05ebe4c450.md
+  - assets/source-9dd82e3e4b1fb57db22f8914cd799219.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第178章《林迪效应》。
 
+
+[Munger Models 网页原文](assets/source-9dd82e3e4b1fb57db22f8914cd799219.md)
 
 ## 相关模型
 

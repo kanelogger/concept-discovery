@@ -7,7 +7,7 @@ aliases:
   - Accounting as Language & Its Limits
   - 会计语言的局限
 sources:
-  - assets/source-3dd5944da7b9d375a42e34b7379522dc.md
+  - assets/source-0a1c4197ca038c2b8de951c939d9e77b.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第191章《会计作为商业语言及其局限》。
 
+
+[Munger Models 网页原文](assets/source-0a1c4197ca038c2b8de951c939d9e77b.md)
 
 ## 相关模型
 

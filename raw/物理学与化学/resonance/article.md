@@ -7,7 +7,7 @@ aliases:
   - Resonance
   - 共振效应
 sources:
-  - assets/source-7fe816c4699f8e484f027e25b3dfe3ad.md
+  - assets/source-353e511cb3cb3b72c9ccb8a5d84b16f1.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第109章《共振》。
 
+
+[Munger Models 网页原文](assets/source-353e511cb3cb3b72c9ccb8a5d84b16f1.md)
 
 ## 相关模型
 

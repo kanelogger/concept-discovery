@@ -7,7 +7,7 @@ aliases:
   - Critical Mass & Phase Transitions in Systems
   - 系统相变与临界规模
 sources:
-  - assets/source-25a36b2f4ca89b2105c033d982b4dafa.md
+  - assets/source-18080a430b7334cba59cb25a145faecc.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第159章《临界质量与相变》。
 
+
+[Munger Models 网页原文](assets/source-18080a430b7334cba59cb25a145faecc.md)
 
 ## 相关模型
 

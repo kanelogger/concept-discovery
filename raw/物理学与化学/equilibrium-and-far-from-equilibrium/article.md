@@ -7,7 +7,7 @@ aliases:
   - Equilibrium and Far-from-Equilibrium
   - 平衡与远离平衡态
 sources:
-  - assets/source-0246d3b9a69862974173a8966132e929.md
+  - assets/source-056f25f72ab5abb13445f6d9a7801af3.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第114章《均衡与远离均衡态》。
 
+
+[Munger Models 网页原文](assets/source-056f25f72ab5abb13445f6d9a7801af3.md)
 
 ## 相关模型
 

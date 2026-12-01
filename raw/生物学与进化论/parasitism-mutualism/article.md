@@ -7,7 +7,7 @@ aliases:
   - Parasitism & Mutualism
   - 寄生与互利共生
 sources:
-  - assets/source-7f77eb333a4547fd8e7cf23de2ff8650.md
+  - assets/source-f89d1d1a7009391354a5bacd83f52c5b.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第128章《寄生与共生》。
 
+
+[Munger Models 网页原文](assets/source-f89d1d1a7009391354a5bacd83f52c5b.md)
 
 ## 相关模型
 

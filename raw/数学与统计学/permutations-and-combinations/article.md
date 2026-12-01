@@ -7,7 +7,7 @@ aliases:
   - Permutations and Combinations
   - 排列组合
 sources:
-  - assets/source-685c2ad7915ada5f89a109c292e25d5b.md
+  - assets/source-80a6ca6a031fbcf8b7978b0978863c70.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第66章《排列组合原理》。
 
+
+[Munger Models 网页原文](assets/source-80a6ca6a031fbcf8b7978b0978863c70.md)
 
 ## 相关模型
 

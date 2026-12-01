@@ -7,7 +7,7 @@ aliases:
   - Immune System & Antifragility
   - 免疫记忆与抗脆弱性
 sources:
-  - assets/source-d41a940ac57bc963687819b5221ff22d.md
+  - assets/source-88220b2cc122915726e68fedc85e13bf.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第130章《免疫系统与抗脆弱性》。
 
+
+[Munger Models 网页原文](assets/source-88220b2cc122915726e68fedc85e13bf.md)
 
 ## 相关模型
 

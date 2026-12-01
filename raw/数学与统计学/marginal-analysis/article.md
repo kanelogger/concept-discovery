@@ -8,7 +8,7 @@ aliases:
   - 边际思维
   - 增量分析
 sources:
-  - assets/source-4c489d9b13f2fedee1f0486cbb2c500c.md
+  - assets/source-39009b296d4b528d4cc93892982d1985.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第75章《边际分析》。
 
+
+[Munger Models 网页原文](assets/source-39009b296d4b528d4cc93892982d1985.md)
 
 ## 相关模型
 

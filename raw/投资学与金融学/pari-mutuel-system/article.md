@@ -7,7 +7,7 @@ aliases:
   - Pari-mutuel System
   - 彩池投注思维
 sources:
-  - assets/source-96115c220c5ce843a5e67fe0f3559e96.md
+  - assets/source-80e6ce6b100595e3abb44cbd586e19b1.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第185章《彩池投注系统》。
 
+
+[Munger Models 网页原文](assets/source-80e6ce6b100595e3abb44cbd586e19b1.md)
 
 ## 相关模型
 

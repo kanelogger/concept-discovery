@@ -8,7 +8,7 @@ aliases:
   - 分权与制衡
   - Checks and Balances
 sources:
-  - assets/source-eeaa83dfe521c73aad8d7d1d81437bb1.md
+  - assets/source-f23160f0d1391ff6249d17f5ca60274d.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第206章《权力分立与制衡》。
 
+
+[Munger Models 网页原文](assets/source-f23160f0d1391ff6249d17f5ca60274d.md)
 
 ## 相关模型
 

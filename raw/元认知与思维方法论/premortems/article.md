@@ -8,7 +8,7 @@ aliases:
   - 事前验尸
   - 预演失败
 sources:
-  - assets/source-7db6f89433bf89bd960c5070d854677f.md
+  - assets/source-5a13d951a1b3935562dd1b64963e90b3.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第17章《极端情景模拟》。
 
+
+[Munger Models 网页原文](assets/source-5a13d951a1b3935562dd1b64963e90b3.md)
 
 ## 相关模型
 

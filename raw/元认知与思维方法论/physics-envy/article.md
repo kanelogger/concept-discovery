@@ -7,7 +7,7 @@ aliases:
   - Physics Envy
   - 硬科学崇拜
 sources:
-  - assets/source-6c5c596eecc23f49817f5293b9cf8c1a.md
+  - assets/source-75c9ef358973be58538044bbd4601ead.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第14章《物理学妒忌》。
 
+
+[Munger Models 网页原文](assets/source-75c9ef358973be58538044bbd4601ead.md)
 
 ## 相关模型
 

@@ -8,7 +8,7 @@ aliases:
   - 风险优先原则
   - 先测风险
 sources:
-  - assets/source-2d1091af1545b7607961008dd19d1928.md
+  - assets/source-841e502ac65aac353ba42509d26412ac.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第229章《风险优先》。
 
+
+[Munger Models 网页原文](assets/source-841e502ac65aac353ba42509d26412ac.md)
 
 ## 相关模型
 

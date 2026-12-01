@@ -7,7 +7,7 @@ aliases:
   - Superposition and Emergence
   - 线性叠加与涌现
 sources:
-  - assets/source-dfdd950acc9ad944e5f10c0b552fcda2.md
+  - assets/source-67a975d8372ebd0ebecc4386f9a113f3.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第111章《叠加原理与涌现》。
 
+
+[Munger Models 网页原文](assets/source-67a975d8372ebd0ebecc4386f9a113f3.md)
 
 ## 相关模型
 

@@ -7,7 +7,7 @@ aliases:
   - Bayes' Theorem
   - 贝叶斯公式
 sources:
-  - assets/source-5ee9587cd6cf162d75187b54d1e1f70b.md
+  - assets/source-25069d11b04515c7f43d59b169c751ac.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第59章《贝叶斯定理》。
 
+
+[Munger Models 网页原文](assets/source-25069d11b04515c7f43d59b169c751ac.md)
 
 ## 相关模型
 

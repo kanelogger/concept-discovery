@@ -7,7 +7,7 @@ aliases:
   - Thought Experiments
   - 思维实验
 sources:
-  - assets/source-762f6d6250ff8054d9ffffe6ea79abd4.md
+  - assets/source-b6785b9112a07cfb343680e7d006892e.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第16章《思想实验》。
 
+
+[Munger Models 网页原文](assets/source-b6785b9112a07cfb343680e7d006892e.md)
 
 ## 相关模型
 

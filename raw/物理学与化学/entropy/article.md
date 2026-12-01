@@ -7,7 +7,7 @@ aliases:
   - Entropy
   - 热力学熵
 sources:
-  - assets/source-4e078e2fbdff81ae72ae15501f9531f7.md
+  - assets/source-30f74684b13ca62746f6366b950d333f.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第103章《熵》。
 
+
+[Munger Models 网页原文](assets/source-30f74684b13ca62746f6366b950d333f.md)
 
 ## 相关模型
 

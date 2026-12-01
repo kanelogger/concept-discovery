@@ -8,7 +8,7 @@ aliases:
   - 沉没成本效应
   - 协和飞机谬误
 sources:
-  - assets/source-fcbe807481447759a5648c9f726fad53.md
+  - assets/source-a4054b5f3f78fc916ceb896e0ae397ef.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第38章《沉没成本谬误》。
 
+
+[Munger Models 网页原文](assets/source-a4054b5f3f78fc916ceb896e0ae397ef.md)
 
 ## 相关模型
 

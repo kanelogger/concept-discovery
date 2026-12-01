@@ -8,7 +8,7 @@ aliases:
   - 自催化反应
   - 自催化
 sources:
-  - assets/source-b5d4ad91ce31fecdbd49ab241042935e.md
+  - assets/source-caa4a3a859e621bb7c9d83b1300d586a.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第102章《自我催化模型》。
 
+
+[Munger Models 网页原文](assets/source-caa4a3a859e621bb7c9d83b1300d586a.md)
 
 ## 相关模型
 

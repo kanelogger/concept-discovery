@@ -8,7 +8,7 @@ aliases:
   - SPOF
   - 单一故障点
 sources:
-  - assets/source-19fd36a04d542fb452c42afb76de5ca5.md
+  - assets/source-3b04b5608668e787dc78f7ac937ec1bb.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第145章《单点故障》。
 
+
+[Munger Models 网页原文](assets/source-3b04b5608668e787dc78f7ac937ec1bb.md)
 
 ## 相关模型
 

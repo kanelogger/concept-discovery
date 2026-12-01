@@ -7,7 +7,7 @@ aliases:
   - Excessive Self-Regard Tendency
   - 过度自我评价
 sources:
-  - assets/source-a9eb656c624cdeac3167a62933adc8c3.md
+  - assets/source-b3988e3ef5b5f3cd779af0f227a1815d.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第30章《自视过高的倾向》。
 
+
+[Munger Models 网页原文](assets/source-b3988e3ef5b5f3cd779af0f227a1815d.md)
 
 ## 相关模型
 

@@ -7,7 +7,7 @@ aliases:
   - Contrast-Misreaction Tendency
   - 对比误判倾向
 sources:
-  - assets/source-04f4ccc40b1cba8d5a361674e017fc37.md
+  - assets/source-19b4206250354eee625a460d183b125f.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第43章《对比错误反应倾向》。
 
+
+[Munger Models 网页原文](assets/source-19b4206250354eee625a460d183b125f.md)
 
 ## 相关模型
 

@@ -8,7 +8,7 @@ aliases:
   - 叙事偏见
   - 故事化谬误
 sources:
-  - assets/source-36c5ab09da4e72c35f4b9422adef36b3.md
+  - assets/source-4696a7ebb1b92b82b35e43888fe02b66.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第44章《叙事谬误》。
 
+
+[Munger Models 网页原文](assets/source-4696a7ebb1b92b82b35e43888fe02b66.md)
 
 ## 相关模型
 

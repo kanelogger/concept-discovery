@@ -8,7 +8,7 @@ aliases:
   - 合同法入门
   - 契约法基础
 sources:
-  - assets/source-5d11c100d3ccd2d18d282f5533cbb6a7.md
+  - assets/source-5bdeb21bc3808def06e471fa91dd621b.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第211章《合同法基本原则》。
 
+
+[Munger Models 网页原文](assets/source-5bdeb21bc3808def06e471fa91dd621b.md)
 
 ## 相关模型
 

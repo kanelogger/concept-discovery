@@ -7,7 +7,7 @@ aliases:
   - Lessons of History
   - 以史为镜
 sources:
-  - assets/source-693ec4a16d676a2d922baf8ce852937c.md
+  - assets/source-e832087b022d9b89234796a91561d15a.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第216章《以史为鉴》。
 
+
+[Munger Models 网页原文](assets/source-e832087b022d9b89234796a91561d15a.md)
 
 ## 相关模型
 

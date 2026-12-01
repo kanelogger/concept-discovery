@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "task_id": "0077-import-checklist-method-source",
-  "task_file": "tasks/0077-import-checklist-method-source.md",
+  "task_id": "0078-complete-munger-model-sources",
+  "task_file": "tasks/0078-complete-munger-model-sources.md",
   "phase": "complete",
   "updated_at": "2026-12-01",
-  "summary": "检查清单方法已收录为一份当前网页原文，原稿、单一入口和旧快照读回均通过离线核验。"
+  "summary": "已核对 259 张原稿，209 张补全、2 张复用，46 张未找到网页、2 张验收卡保留。214 份原快照完整读回。"
 }

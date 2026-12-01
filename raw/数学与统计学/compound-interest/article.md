@@ -8,7 +8,7 @@ aliases:
   - 复利
   - 复利原理
 sources:
-  - assets/source-097a727cef25ea5b06f8614e6acf4fb7.md
+  - assets/source-eee21b265f6f91cf782e213637409bc4.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第57章《复利效应》。
 
+
+[Munger Models 网页原文](assets/source-eee21b265f6f91cf782e213637409bc4.md)
 
 ## 相关模型
 

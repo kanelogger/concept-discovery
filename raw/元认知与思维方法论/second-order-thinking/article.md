@@ -13,7 +13,7 @@ tags:
   - 因果推演
   - 思维方法
 sources:
-  - assets/source-6d70811311bcb399ea5429d38336ff66.md
+  - assets/source-3a1e7236472c512a7321fe9ddfea5b20.md
 ---
 
 ## 核心理解
@@ -157,6 +157,8 @@ sources:
 - [Howard Marks (2022), I Beg to Differ](https://www.oaktreecapital.com/docs/default-source/memos/i-beg-to-differ.pdf)
   
 
+
+[Munger Models 网页原文](assets/source-3a1e7236472c512a7321fe9ddfea5b20.md)
 
 # 回想：直接受影响者接下来会怎样回应？
 

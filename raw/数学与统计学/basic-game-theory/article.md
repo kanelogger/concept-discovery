@@ -8,7 +8,7 @@ aliases:
   - Game Theory
   - 博弈论
 sources:
-  - assets/source-c098f45954e0eaa336b92a8320b05df5.md
+  - assets/source-c8ce96c3737e358fdea69ab887453c2d.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第72章《博弈论基础》。
 
+
+[Munger Models 网页原文](assets/source-c8ce96c3737e358fdea69ab887453c2d.md)
 
 ## 相关模型
 

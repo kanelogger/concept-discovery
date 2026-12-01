@@ -8,7 +8,7 @@ aliases:
   - 正反馈与负反馈
   - 反馈回路
 sources:
-  - assets/source-7e0865430ce6b1fa903879ce1124112a.md
+  - assets/source-3d20d4cffa0b2137467a2f4de61f2bb3.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第100章《反馈环》。
 
+
+[Munger Models 网页原文](assets/source-3d20d4cffa0b2137467a2f4de61f2bb3.md)
 
 ## 相关模型
 

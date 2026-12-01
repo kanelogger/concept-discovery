@@ -8,7 +8,7 @@ aliases:
   - 搜索成本
   - 信息搜寻成本
 sources:
-  - assets/source-5ea7efa702ee329bc336886ddc1aab0c.md
+  - assets/source-143ab977dbffedd3131b4c7b0c1524f9.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第97章《搜寻成本》。
 
+
+[Munger Models 网页原文](assets/source-143ab977dbffedd3131b4c7b0c1524f9.md)
 
 ## 相关模型
 

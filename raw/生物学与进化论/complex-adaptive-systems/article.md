@@ -8,7 +8,7 @@ aliases:
   - CAS
   - 复杂自适应系统
 sources:
-  - assets/source-b40d2f8af90fcd8c07a54f4f5321dadc.md
+  - assets/source-84b53a6fbe02a2e391a4549f30810717.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第123章《复杂适应系统》。
 
+
+[Munger Models 网页原文](assets/source-84b53a6fbe02a2e391a4549f30810717.md)
 
 ## 相关模型
 

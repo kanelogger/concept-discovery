@@ -7,7 +7,7 @@ aliases:
   - Incentive Structure & Agency Problem
   - 代理问题与激励错位
 sources:
-  - assets/source-6c3ef1452dece6ebab880b6bc0df0e07.md
+  - assets/source-9756fddca95312147982e1fa168aae8c.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第202章《激励结构与代理问题》。
 
+
+[Munger Models 网页原文](assets/source-9756fddca95312147982e1fa168aae8c.md)
 
 ## 相关模型
 

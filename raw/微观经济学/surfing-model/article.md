@@ -7,7 +7,7 @@ aliases:
   - Surfing Model
   - 冲浪效应
 sources:
-  - assets/source-553091a722e1fa599fb972c6687bbe02.md
+  - assets/source-20cf80d63a98004f1efd15c6b0ae0298.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第92章《冲浪模型》。
 
+
+[Munger Models 网页原文](assets/source-20cf80d63a98004f1efd15c6b0ae0298.md)
 
 ## 相关模型
 

@@ -8,7 +8,7 @@ aliases:
   - Stare Decisis
   - 遵循先例
 sources:
-  - assets/source-fac9af1754ca3e8873eccbb6e3c2b212.md
+  - assets/source-7dc06f58278691fa75ac9905b3fbf209.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第210章《先例原则》。
 
+
+[Munger Models 网页原文](assets/source-7dc06f58278691fa75ac9905b3fbf209.md)
 
 ## 相关模型
 

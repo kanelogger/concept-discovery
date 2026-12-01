@@ -8,7 +8,7 @@ aliases:
   - 寻租
   - 非生产性寻利
 sources:
-  - assets/source-4bd931e4971aeb4724df8ec0667f3c4b.md
+  - assets/source-0e8cacca6d273bf6d74d76d41a2cf33a.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第93章《寻租行为》。
 
+
+[Munger Models 网页原文](assets/source-0e8cacca6d273bf6d74d76d41a2cf33a.md)
 
 ## 相关模型
 

@@ -8,7 +8,7 @@ aliases:
   - 斯多葛哲学
   - 斯多亚主义
 sources:
-  - assets/source-26032f386cf428e30077334712aee596.md
+  - assets/source-ea3533316a738af254be0c211d38ac9d.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第217章《斯多葛主义》。
 
+
+[Munger Models 网页原文](assets/source-ea3533316a738af254be0c211d38ac9d.md)
 
 ## 相关模型
 

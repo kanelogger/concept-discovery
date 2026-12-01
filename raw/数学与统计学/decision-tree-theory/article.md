@@ -9,7 +9,7 @@ tags:
   - 决策方法
   - 运筹学
 sources:
-  - assets/source-df51a76ee8bd60965750a996441f0b28.md
+  - assets/source-3edcf77a854a19e399b3d38e37efa371.md
 ---
 
 ## 核心理解
@@ -57,6 +57,8 @@ sources:
 - [The Open University — Decision trees and expected value](https://www.open.edu/openlearn/mod/oucontent/view.php?id=106421&section=4.1)
   
 
+
+[Munger Models 网页原文](assets/source-3edcf77a854a19e399b3d38e37efa371.md)
 
 # 回想：哪个分支是决策，哪个是外部事件？
 

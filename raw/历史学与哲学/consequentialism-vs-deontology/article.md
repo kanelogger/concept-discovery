@@ -8,7 +8,7 @@ aliases:
   - 后果主义与义务论
   - 结果主义与义务论
 sources:
-  - assets/source-eb4eba7982d328d1db386c7449a3b00a.md
+  - assets/source-fb5821f234cb753fdd7fb3818867e809.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第223章《后果主义vs义务论》。
 
+
+[Munger Models 网页原文](assets/source-fb5821f234cb753fdd7fb3818867e809.md)
 
 ## 相关模型
 

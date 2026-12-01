@@ -8,7 +8,7 @@ aliases:
   - 一致性偏见
   - 抗拒改变倾向
 sources:
-  - assets/source-1ef16dc6533a278c8e1aacf57491c757.md
+  - assets/source-88634431d3e0776e5d4c6caf6ced74ae.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第26章《避免不一致性倾向》。
 
+
+[Munger Models 网页原文](assets/source-88634431d3e0776e5d4c6caf6ced74ae.md)
 
 ## 相关模型
 

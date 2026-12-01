@@ -8,7 +8,7 @@ aliases:
   - 外部效应
   - 外部成本与收益
 sources:
-  - assets/source-f7ba5bfe224dfd2cd729d1cc1fcb2ce6.md
+  - assets/source-b740b7cd3ce506b2b2101e0149bbc92f.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第82章《外部性》。
 
+
+[Munger Models 网页原文](assets/source-b740b7cd3ce506b2b2101e0149bbc92f.md)
 
 ## 相关模型
 

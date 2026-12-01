@@ -7,7 +7,7 @@ aliases:
   - Limits of Extrapolation & Nonlinearity
   - 线性外推的陷阱
 sources:
-  - assets/source-c865a2a98d954f5fde21f91ffeea498d.md
+  - assets/source-c525cabe7f3ae0ec3da98510c91cbfc3.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第74章《趋势外推的局限》。
 
+
+[Munger Models 网页原文](assets/source-c525cabe7f3ae0ec3da98510c91cbfc3.md)
 
 ## 相关模型
 

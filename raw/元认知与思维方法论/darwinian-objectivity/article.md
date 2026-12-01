@@ -7,7 +7,7 @@ aliases:
   - Darwinian Objectivity
   - 反驳自己的习惯
 sources:
-  - assets/source-30016c9b62e378e13f09c7f7a1561121.md
+  - assets/source-26400334cba6f1812dbb117d7f61025d.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第10章《达尔文式客观态度》。
 
+
+[Munger Models 网页原文](assets/source-26400334cba6f1812dbb117d7f61025d.md)
 
 ## 相关模型
 

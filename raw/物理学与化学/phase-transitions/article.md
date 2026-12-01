@@ -7,7 +7,7 @@ aliases:
   - Phase Transitions
   - 临界现象与相变
 sources:
-  - assets/source-c6a9120585ff42bb7edd883051f6fcf2.md
+  - assets/source-571cd085935862b49c92c29109d98ac1.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第105章《相变与临界现象》。
 
+
+[Munger Models 网页原文](assets/source-571cd085935862b49c92c29109d98ac1.md)
 
 ## 相关模型
 

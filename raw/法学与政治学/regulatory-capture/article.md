@@ -8,7 +8,7 @@ aliases:
   - 监管俘虏
   - 规制俘获
 sources:
-  - assets/source-fed77c6214d412dea57c35f94b039144.md
+  - assets/source-ac3ba53bb667f8770ea331d789293f2a.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第207章《监管俘获》。
 
+
+[Munger Models 网页原文](assets/source-ac3ba53bb667f8770ea331d789293f2a.md)
 
 ## 相关模型
 

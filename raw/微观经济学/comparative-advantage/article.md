@@ -8,7 +8,7 @@ aliases:
   - 李嘉图比较优势
   - 相对优势原则
 sources:
-  - assets/source-2a8629b559445afd47a3b72acd587a89.md
+  - assets/source-a150b4370b529125c7fb436a4a2de5b2.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第96章《比较优势》。
 
+
+[Munger Models 网页原文](assets/source-a150b4370b529125c7fb436a4a2de5b2.md)
 
 ## 相关模型
 

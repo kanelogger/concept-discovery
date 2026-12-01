@@ -8,7 +8,7 @@ aliases:
   - 太难堆决策法
   - 太难篮
 sources:
-  - assets/source-bc1d23d3945bcbb356d394dd17df1fde.md
+  - assets/source-93927b817757e219add2abf8ac9a457e.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第190章《太难堆》。
 
+
+[Munger Models 网页原文](assets/source-93927b817757e219add2abf8ac9a457e.md)
 
 ## 相关模型
 

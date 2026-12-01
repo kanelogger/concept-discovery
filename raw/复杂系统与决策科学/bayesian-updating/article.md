@@ -7,7 +7,7 @@ aliases:
   - Bayesian Updating
   - 贝叶斯信念更新
 sources:
-  - assets/source-b5336740f329593a150d7136ed9e6831.md
+  - assets/source-6b2329da98f107a846a93afe8a3cfe0d.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第162章《贝叶斯更新》。
 
+
+[Munger Models 网页原文](assets/source-6b2329da98f107a846a93afe8a3cfe0d.md)
 
 ## 相关模型
 

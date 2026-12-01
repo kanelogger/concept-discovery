@@ -7,7 +7,7 @@ aliases:
   - Kantian Fairness Tendency
   - 公平倾向
 sources:
-  - assets/source-2bc416c4a31e519febc9934d6b69db59.md
+  - assets/source-520ef202f2e7622b3ced1b80aa53e87d.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第52章《康德式公平倾向》。
 
+
+[Munger Models 网页原文](assets/source-520ef202f2e7622b3ced1b80aa53e87d.md)
 
 ## 相关模型
 

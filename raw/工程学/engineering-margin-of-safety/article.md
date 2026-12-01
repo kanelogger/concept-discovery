@@ -7,7 +7,7 @@ aliases:
   - Engineering Margin of Safety
   - 工程安全边际
 sources:
-  - assets/source-80b16c8b9230c565cce8c34913fb35f5.md
+  - assets/source-1dbee3a04e6c2d5ccbe63ccbfd582cbd.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第144章《安全边际（工程源头）》。
 
+
+[Munger Models 网页原文](assets/source-1dbee3a04e6c2d5ccbe63ccbfd582cbd.md)
 
 ## 相关模型
 

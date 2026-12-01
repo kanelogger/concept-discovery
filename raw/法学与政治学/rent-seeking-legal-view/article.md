@@ -7,7 +7,7 @@ aliases:
   - Rent-Seeking - Legal View
   - 法律寻租
 sources:
-  - assets/source-c8cb7f6ef85397916c58cd8a7770eb92.md
+  - assets/source-3f82004e670df2000760221d5f0760ee.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第213章《寻租行为法学视角》。
 
+
+[Munger Models 网页原文](assets/source-3f82004e670df2000760221d5f0760ee.md)
 
 ## 相关模型
 

@@ -7,7 +7,7 @@ aliases:
   - Historical Contingency & Path Dependence
   - 历史路径依赖与偶然性
 sources:
-  - assets/source-f061736e8e4ecd4c7532c87df808f2d0.md
+  - assets/source-d4879012622759b4ebec0f80f3010e78.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第222章《历史偶然性与路径依赖》。
 
+
+[Munger Models 网页原文](assets/source-d4879012622759b4ebec0f80f3010e78.md)
 
 ## 相关模型
 

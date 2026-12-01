@@ -8,7 +8,7 @@ aliases:
   - Anchoring Effect
   - 锚定效应
 sources:
-  - assets/source-66a3ca3198f0aeb3aed58247af65a6d6.md
+  - assets/source-3f1a5b16eca191fdfa01b51ca36bc34a.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第49章《锚定偏差》。
 
+
+[Munger Models 网页原文](assets/source-3f1a5b16eca191fdfa01b51ca36bc34a.md)
 
 ## 相关模型
 

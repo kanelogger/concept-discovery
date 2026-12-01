@@ -7,7 +7,7 @@ aliases:
   - Socratic Method
   - 苏格拉底方法
 sources:
-  - assets/source-9ac29fea1d91a2a95bd80d3a29cb0bbd.md
+  - assets/source-25fd21a83d5054ae2af08b06d7193b47.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第221章《苏格拉底式追问》。
 
+
+[Munger Models 网页原文](assets/source-25fd21a83d5054ae2af08b06d7193b47.md)
 
 ## 相关模型
 

@@ -7,7 +7,7 @@ aliases:
   - Economies of Scale
   - 规模经济
 sources:
-  - assets/source-6cfb88a00257c74dff9c91e499a3696f.md
+  - assets/source-3bf6d7e4547761ba90351f64fb502eb6.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第78章《规模优势》。
 
+
+[Munger Models 网页原文](assets/source-3bf6d7e4547761ba90351f64fb502eb6.md)
 
 ## 相关模型
 

@@ -7,7 +7,7 @@ aliases:
   - Conservation of Energy
   - 能量守恒定律
 sources:
-  - assets/source-cfdc26631fc48c6ae41ca28f3e932721.md
+  - assets/source-f2c36d40e766334645248e22ede6019c.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第112章《能量守恒》。
 
+
+[Munger Models 网页原文](assets/source-f2c36d40e766334645248e22ede6019c.md)
 
 ## 相关模型
 

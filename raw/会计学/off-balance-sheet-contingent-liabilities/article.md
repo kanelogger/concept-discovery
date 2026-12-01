@@ -7,7 +7,7 @@ aliases:
   - Off-Balance-Sheet & Contingent Liabilities
   - 表外与或有负债
 sources:
-  - assets/source-f276f9a0b4c031f3acafb1586e3fc544.md
+  - assets/source-07807e753b041f808aeb3c69584f7c91.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第194章《表外负债与或有负债》。
 
+
+[Munger Models 网页原文](assets/source-07807e753b041f808aeb3c69584f7c91.md)
 
 ## 相关模型
 

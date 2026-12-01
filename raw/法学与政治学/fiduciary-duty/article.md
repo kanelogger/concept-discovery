@@ -8,7 +8,7 @@ aliases:
   - 受托人义务
   - 信义义务
 sources:
-  - assets/source-af0ee32679abfd3c92b8629fe8b4f361.md
+  - assets/source-d4f1d03c707686f0e579d25e8617f6d9.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第204章《信托责任》。
 
+
+[Munger Models 网页原文](assets/source-d4f1d03c707686f0e579d25e8617f6d9.md)
 
 ## 相关模型
 

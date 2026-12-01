@@ -9,7 +9,7 @@ tags:
   - 思维原则
   - 简约性
 sources:
-  - assets/source-e0f14819bc1cea3ab215386c6458cc18.md
+  - assets/source-60b22fd9a5bad91391fef30d5754dbf3.md
 ---
 
 ## 核心理解
@@ -57,6 +57,8 @@ sources:
 - [Stanford Encyclopedia of Philosophy — Simplicity](https://plato.stanford.edu/entries/simplicity/)
   
 
+
+[Munger Models 网页原文](assets/source-60b22fd9a5bad91391fef30d5754dbf3.md)
 
 # 回想：两个解释覆盖的是同一组事实吗？
 

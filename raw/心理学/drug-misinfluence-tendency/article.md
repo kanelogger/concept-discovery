@@ -7,7 +7,7 @@ aliases:
   - Drug-Misinfluence Tendency
   - 药物错误影响倾向
 sources:
-  - assets/source-978d3df33623efbd0600b921f10b054a.md
+  - assets/source-4cd14d31c060593e2954874a94e4745c.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第54章《化学物质错误影响倾向》。
 
+
+[Munger Models 网页原文](assets/source-4cd14d31c060593e2954874a94e4745c.md)
 
 ## 相关模型
 

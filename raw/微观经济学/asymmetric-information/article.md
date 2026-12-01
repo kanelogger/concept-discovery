@@ -7,7 +7,7 @@ aliases:
   - Asymmetric Information
   - 信息不对称问题
 sources:
-  - assets/source-d69537eb66a966c44490e2ed72b73dba.md
+  - assets/source-3d84e74e52bc2389fe5f79939462a4fd.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第87章《信息不对称》。
 
+
+[Munger Models 网页原文](assets/source-3d84e74e52bc2389fe5f79939462a4fd.md)
 
 ## 相关模型
 

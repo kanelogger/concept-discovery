@@ -8,7 +8,7 @@ aliases:
   - 差别定价
   - 差异化定价
 sources:
-  - assets/source-01f8c792d92377b0c8dc44c2a75146a4.md
+  - assets/source-2542be00cb18554cef998d29a7b11659.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第91章《价格歧视》。
 
+
+[Munger Models 网页原文](assets/source-2542be00cb18554cef998d29a7b11659.md)
 
 ## 相关模型
 

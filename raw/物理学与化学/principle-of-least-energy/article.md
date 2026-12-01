@@ -7,7 +7,7 @@ aliases:
   - Principle of Least Energy
   - 能量极小原理
 sources:
-  - assets/source-6bba58a383861e1a90bf34f2db50320f.md
+  - assets/source-2f7339132379bb6e581a502693736f17.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第115章《最小能量原理》。
 
+
+[Munger Models 网页原文](assets/source-2f7339132379bb6e581a502693736f17.md)
 
 ## 相关模型
 

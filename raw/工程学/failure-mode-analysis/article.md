@@ -8,7 +8,7 @@ aliases:
   - FMEA
   - 故障模式与影响分析
 sources:
-  - assets/source-c241c758052a0237735abe83a098cadb.md
+  - assets/source-771f0b188eaf9ffacb0cb790eaec54d4.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第147章《故障模式分析》。
 
+
+[Munger Models 网页原文](assets/source-771f0b188eaf9ffacb0cb790eaec54d4.md)
 
 ## 相关模型
 

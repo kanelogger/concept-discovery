@@ -7,7 +7,7 @@ aliases:
   - Complex Systems
   - 复杂性系统
 sources:
-  - assets/source-cfb700c4ef9979a64be08affd9765b60.md
+  - assets/source-8798de318caccf25ac73522f88601110.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第160章《复杂系统》。
 
+
+[Munger Models 网页原文](assets/source-8798de318caccf25ac73522f88601110.md)
 
 ## 相关模型
 

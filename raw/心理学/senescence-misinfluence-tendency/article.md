@@ -7,7 +7,7 @@ aliases:
   - Senescence-Misinfluence Tendency
   - 年龄变化与判断
 sources:
-  - assets/source-93158e65b28be28c33aed9fa2f3aa430.md
+  - assets/source-e1464f588a169634df27bbfbc28f9e39.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第53章《衰老错误影响倾向》。
 
+
+[Munger Models 网页原文](assets/source-e1464f588a169634df27bbfbc28f9e39.md)
 
 ## 相关模型
 

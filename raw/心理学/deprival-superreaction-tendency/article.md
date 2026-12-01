@@ -8,7 +8,7 @@ aliases:
   - 被剥夺超反应
   - 损失厌恶超级反应
 sources:
-  - assets/source-6e3a51eb3624898228dd741bb31c771f.md
+  - assets/source-d65bdaf72a8f633ad552847e1ecdee39.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第31章《被剥夺超级反应倾向》。
 
+
+[Munger Models 网页原文](assets/source-d65bdaf72a8f633ad552847e1ecdee39.md)
 
 ## 相关模型
 

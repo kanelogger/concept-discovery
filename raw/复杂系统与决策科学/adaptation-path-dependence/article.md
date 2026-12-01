@@ -7,7 +7,7 @@ aliases:
   - Adaptation & Path Dependence
   - 路径依赖（系统层面）
 sources:
-  - assets/source-dc0bf3c6d66c2bd3da18419cea54063c.md
+  - assets/source-50c6af40f0bc4dd35ebbe912e0e4efd6.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第161章《适应性与路径依赖》。
 
+
+[Munger Models 网页原文](assets/source-50c6af40f0bc4dd35ebbe912e0e4efd6.md)
 
 ## 相关模型
 

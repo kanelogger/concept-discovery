@@ -7,7 +7,7 @@ aliases:
   - Opportunity Cost in Accounting
   - 会计中的机会成本
 sources:
-  - assets/source-7d7c0731a6dba684e48ba544831522ef.md
+  - assets/source-7115e4a42d7ba75c2c3ab0e4a2691de1.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第198章《机会成本会计视角》。
 
+
+[Munger Models 网页原文](assets/source-7115e4a42d7ba75c2c3ab0e4a2691de1.md)
 
 ## 相关模型
 

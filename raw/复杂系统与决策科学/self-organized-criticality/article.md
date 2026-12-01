@@ -8,7 +8,7 @@ aliases:
   - SOC
   - 自组织临界
 sources:
-  - assets/source-8210e110cf7524b8423a748affd93f92.md
+  - assets/source-4c139eb1545febbe354a937a9f4c29a1.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第157章《自组织临界性》。
 
+
+[Munger Models 网页原文](assets/source-4c139eb1545febbe354a937a9f4c29a1.md)
 
 ## 相关模型
 

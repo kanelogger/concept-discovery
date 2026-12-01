@@ -7,7 +7,7 @@ aliases:
   - Biological Redundancy
   - 生物功能冗余
 sources:
-  - assets/source-564ebdcf0d2228d9b01229d5797f5549.md
+  - assets/source-6e854253ccec6d9e938aa31ff427710d.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第131章《生物冗余设计》。
 
+
+[Munger Models 网页原文](assets/source-6e854253ccec6d9e938aa31ff427710d.md)
 
 ## 相关模型
 

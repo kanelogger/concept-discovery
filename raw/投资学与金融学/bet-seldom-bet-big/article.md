@@ -7,7 +7,7 @@ aliases:
   - Bet Seldom, Bet Big
   - 等待机会重注
 sources:
-  - assets/source-321f32172124aa1267341691c9d1387d.md
+  - assets/source-4b38a39421d47f37b3e689f62bbf66b7.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第187章《少下注下大注》。
 
+
+[Munger Models 网页原文](assets/source-4b38a39421d47f37b3e689f62bbf66b7.md)
 
 ## 相关模型
 

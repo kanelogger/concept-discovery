@@ -8,7 +8,7 @@ aliases:
   - Toppling Moment
   - 倾翻力矩
 sources:
-  - assets/source-b8b3a127fc0de042087567aa49fe8573.md
+  - assets/source-47ab72370686465bda50fa50a1492c2d.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第117章《倾覆力矩》。
 
+
+[Munger Models 网页原文](assets/source-47ab72370686465bda50fa50a1492c2d.md)
 
 ## 相关模型
 

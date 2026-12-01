@@ -8,7 +8,7 @@ aliases:
   - 法律道德风险
   - 制度性道德风险
 sources:
-  - assets/source-f9969b5870133d885cef9c8a4e6ace18.md
+  - assets/source-8a1e3ab872a0fec55b4f01b6805f66da.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第214章《道德风险法学视角》。
 
+
+[Munger Models 网页原文](assets/source-8a1e3ab872a0fec55b4f01b6805f66da.md)
 
 ## 相关模型
 

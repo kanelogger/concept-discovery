@@ -7,7 +7,7 @@ aliases:
   - Pragmatism
   - 实用主义哲学
 sources:
-  - assets/source-58f00ad523b20130161e9bbbcef211b4.md
+  - assets/source-aa6840305f21c3e328e0aca64977928d.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第220章《实用主义》。
 
+
+[Munger Models 网页原文](assets/source-aa6840305f21c3e328e0aca64977928d.md)
 
 ## 相关模型
 

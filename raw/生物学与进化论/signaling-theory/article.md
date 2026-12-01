@@ -7,7 +7,7 @@ aliases:
   - Signaling Theory
   - 信号传递理论
 sources:
-  - assets/source-ef3f5750af0154f66f647d173febc9f5.md
+  - assets/source-eab1d28ad224c62155c88f05e2e8b285.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第127章《信号理论》。
 
+
+[Munger Models 网页原文](assets/source-eab1d28ad224c62155c88f05e2e8b285.md)
 
 ## 相关模型
 

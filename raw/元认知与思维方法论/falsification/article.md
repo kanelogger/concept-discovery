@@ -8,7 +8,7 @@ aliases:
   - Disconfirmation
   - 证伪思维
 sources:
-  - assets/source-56a7b649198519ca261f6f0803e7a0a6.md
+  - assets/source-2dc7de280a6b5dc4a9f25d229c6477c2.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第12章《否证思维》。
 
+
+[Munger Models 网页原文](assets/source-2dc7de280a6b5dc4a9f25d229c6477c2.md)
 
 ## 相关模型
 

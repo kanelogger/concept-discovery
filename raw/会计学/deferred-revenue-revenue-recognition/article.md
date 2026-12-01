@@ -7,7 +7,7 @@ aliases:
   - Deferred Revenue & Revenue Recognition
   - 递延收入与收入确认原则
 sources:
-  - assets/source-0f2ae5d79b1dd8337a4d476fa59f50c7.md
+  - assets/source-7269cc30d1b2d3130f35f2580df3b0a8.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第199章《递延收入与收入确认》。
 
+
+[Munger Models 网页原文](assets/source-7269cc30d1b2d3130f35f2580df3b0a8.md)
 
 ## 相关模型
 

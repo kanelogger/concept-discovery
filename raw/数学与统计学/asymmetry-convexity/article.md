@@ -7,7 +7,7 @@ aliases:
   - Asymmetry & Convexity
   - 不对称回报与凸性
 sources:
-  - assets/source-7ea9f7dc299ca205a0b693410042920f.md
+  - assets/source-b3618ffa77bf7b63032bd3a0a30f3f5b.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第64章《不对称性与凸性》。
 
+
+[Munger Models 网页原文](assets/source-b3618ffa77bf7b63032bd3a0a30f3f5b.md)
 
 ## 相关模型
 

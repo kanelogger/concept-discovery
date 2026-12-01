@@ -8,7 +8,7 @@ aliases:
   - 涌现
   - 涌现现象
 sources:
-  - assets/source-abf997597caa6b58131e5454a12cb95f.md
+  - assets/source-daa1f8a5aea976b30cd8ada08c56eb22.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第156章《涌现性》。
 
+
+[Munger Models 网页原文](assets/source-daa1f8a5aea976b30cd8ada08c56eb22.md)
 
 ## 相关模型
 

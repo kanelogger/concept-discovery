@@ -11,7 +11,7 @@ tags:
   - 科学哲学
   - 思维原则
 sources:
-  - assets/source-c7c857ed20958f1e13733da3abea2912.md
+  - assets/source-7c347abba02bd541182e53d73e267dd0.md
 ---
 
 ## 核心理解
@@ -59,6 +59,8 @@ sources:
 - [Stephen Thornton — Karl Popper, Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/popper/)
   
 
+
+[Munger Models 网页原文](assets/source-7c347abba02bd541182e53d73e267dd0.md)
 
 # 回想：哪种观察与主张不相容？
 

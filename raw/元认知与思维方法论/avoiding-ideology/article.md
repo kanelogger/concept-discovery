@@ -7,7 +7,7 @@ aliases:
   - Avoiding Ideology
   - 避免教条主义
 sources:
-  - assets/source-bb206fa84dcea4ccf0a6be10221a3312.md
+  - assets/source-5c5326a7415801d3b1ae4d664c8335dd.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第3章《避免意识形态偏见》。
 
+
+[Munger Models 网页原文](assets/source-5c5326a7415801d3b1ae4d664c8335dd.md)
 
 ## 相关模型
 

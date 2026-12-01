@@ -7,7 +7,7 @@ aliases:
   - Momentum and Inertia
   - 动量和惯性
 sources:
-  - assets/source-0a8fecadd8fda19174c9a53f3aed5f3a.md
+  - assets/source-164a09b6a0e7f8b6edbc9b55ef9cf1e5.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第110章《动量与惯性》。
 
+
+[Munger Models 网页原文](assets/source-164a09b6a0e7f8b6edbc9b55ef9cf1e5.md)
 
 ## 相关模型
 

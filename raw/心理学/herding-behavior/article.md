@@ -8,7 +8,7 @@ aliases:
   - 从众行为
   - 羊群效应
 sources:
-  - assets/source-b265a041495edf4f34564f8ff1704586.md
+  - assets/source-a521d4b4d9c55b4c797282263eca2a00.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第55章《羊群行为》。
 
+
+[Munger Models 网页原文](assets/source-a521d4b4d9c55b4c797282263eca2a00.md)
 
 ## 相关模型
 

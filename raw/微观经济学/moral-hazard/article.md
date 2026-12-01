@@ -7,7 +7,7 @@ aliases:
   - Moral Hazard
   - 道德危险
 sources:
-  - assets/source-06e90e72eb8181d46040eb80ae11d1fa.md
+  - assets/source-f649962cd2c29faccba0661d414deb14.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第81章《道德风险》。
 
+
+[Munger Models 网页原文](assets/source-f649962cd2c29faccba0661d414deb14.md)
 
 ## 相关模型
 

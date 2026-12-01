@@ -7,7 +7,7 @@ aliases:
   - Patience & Discipline
   - 等待好球
 sources:
-  - assets/source-5d7445c94447c3b753c39955d49cab8b.md
+  - assets/source-8813bad79ee8a7ab50782cdc98ad75c7.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第232章《耐心与纪律》。
 
+
+[Munger Models 网页原文](assets/source-8813bad79ee8a7ab50782cdc98ad75c7.md)
 
 ## 相关模型
 

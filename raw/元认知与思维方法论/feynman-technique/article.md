@@ -8,7 +8,7 @@ aliases:
   - 费曼学习法
   - 以教代学
 sources:
-  - assets/source-666a7cfa9fcb34d5cf94b6cab23d0805.md
+  - assets/source-97441b4d205f478e7771407f15ca9f19.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第18章《费曼技巧》。
 
+
+[Munger Models 网页原文](assets/source-97441b4d205f478e7771407f15ca9f19.md)
 
 ## 相关模型
 

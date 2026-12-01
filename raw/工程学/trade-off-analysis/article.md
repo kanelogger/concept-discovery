@@ -8,7 +8,7 @@ aliases:
   - 工程取舍
   - 权衡设计
 sources:
-  - assets/source-41dcb4f888bb119d52904dedd9d43330.md
+  - assets/source-a948321bfe63be74e253999a60a46b47.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第151章《权衡分析》。
 
+
+[Munger Models 网页原文](assets/source-a948321bfe63be74e253999a60a46b47.md)
 
 ## 相关模型
 

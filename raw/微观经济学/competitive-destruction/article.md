@@ -8,7 +8,7 @@ aliases:
   - 创造性破坏
   - Creative Destruction
 sources:
-  - assets/source-371ff66e5b91b7c782a5ea0eaa70c864.md
+  - assets/source-ed7c4abd4e3fe0fc764bd90c3f706c4b.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第79章《竞争性毁灭》。
 
+
+[Munger Models 网页原文](assets/source-ed7c4abd4e3fe0fc764bd90c3f706c4b.md)
 
 ## 相关模型
 

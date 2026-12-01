@@ -10,7 +10,7 @@ aliases:
 also_in:
   - 投资原则与品格
 sources:
-  - assets/source-58cce7993373607ef52adfb5994ad7f7.md
+  - assets/source-76a6fd8d4a8ba0c0c0fbaf91629e8408.md
   - assets/source-be9f13226cffde9068fac103fdc8fc35.md
 ---
 
@@ -35,6 +35,8 @@ sources:
 
 邦比快跑《Munger Models》，第215章《认知谦逊》、第228章《知识谦逊》。
 
+
+[Munger Models 网页原文](assets/source-76a6fd8d4a8ba0c0c0fbaf91629e8408.md)
 
 ## 相关模型
 

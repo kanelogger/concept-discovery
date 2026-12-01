@@ -7,7 +7,7 @@ aliases:
   - Reciprocation Tendency
   - 互惠倾向
 sources:
-  - assets/source-0632ef93e1818ffafecafffcc0ea4f3a.md
+  - assets/source-ab78f3471434bf03e309f0d464a7c737.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第41章《回馈倾向》。
 
+
+[Munger Models 网页原文](assets/source-ab78f3471434bf03e309f0d464a7c737.md)
 
 ## 相关模型
 

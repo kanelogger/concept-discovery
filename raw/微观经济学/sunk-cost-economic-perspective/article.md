@@ -10,7 +10,7 @@ tags:
   - 决策
   - 思维模型
 sources:
-  - assets/source-f2444715acf7569cf787ce7bfeafa139.md
+  - assets/source-2a2961e9ecca14b1a544599cfea3d687.md
 ---
 
 ## 核心理解
@@ -58,6 +58,8 @@ sources:
 - [OpenStax — Identify Relevant Information for Decision-Making](https://openstax.org/books/principles-managerial-accounting/pages/10-1-identify-relevant-information-for-decision-making)
   
 
+
+[Munger Models 网页原文](assets/source-2a2961e9ecca14b1a544599cfea3d687.md)
 
 # 回想：这项成本会随当前选择改变吗？
 

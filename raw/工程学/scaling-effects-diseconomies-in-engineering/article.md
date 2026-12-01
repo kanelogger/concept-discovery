@@ -7,7 +7,7 @@ aliases:
   - Scaling Effects & Diseconomies in Engineering
   - 工程规模效应
 sources:
-  - assets/source-20290865add3ecae3a42d49f163c1fc7.md
+  - assets/source-c98a3afa986b5c2795fa33ad439e8073.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第141章《规模效应与反效应》。
 
+
+[Munger Models 网页原文](assets/source-c98a3afa986b5c2795fa33ad439e8073.md)
 
 ## 相关模型
 

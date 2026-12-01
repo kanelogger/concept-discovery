@@ -7,7 +7,7 @@ aliases:
   - Intellectual Property Law
   - IP法
 sources:
-  - assets/source-90d031ce93006bd32678e5fb310d2b8a.md
+  - assets/source-576a48cb5216c672fce0b79ac791205a.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第209章《知识产权法》。
 
+
+[Munger Models 网页原文](assets/source-576a48cb5216c672fce0b79ac791205a.md)
 
 ## 相关模型
 

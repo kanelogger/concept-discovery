@@ -8,7 +8,7 @@ aliases:
   - 间断平衡
   - 点断平衡
 sources:
-  - assets/source-094297a0a9c0e1cd79a7222dfa515a04.md
+  - assets/source-c15656075c2a7fc1bff343b3417c68f8.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第134章《间断均衡》。
 
+
+[Munger Models 网页原文](assets/source-c15656075c2a7fc1bff343b3417c68f8.md)
 
 ## 相关模型
 

@@ -7,7 +7,7 @@ aliases:
   - Agency Costs
   - 委托代理成本
 sources:
-  - assets/source-333955fe7a1b6d71b62896bd34c71d07.md
+  - assets/source-30af6b66fcfdc44d9ca6601f5d053c61.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第83章《代理成本》。
 
+
+[Munger Models 网页原文](assets/source-30af6b66fcfdc44d9ca6601f5d053c61.md)
 
 ## 相关模型
 

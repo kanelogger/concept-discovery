@@ -7,7 +7,7 @@ aliases:
   - Fault Tolerance and Graceful Degradation
   - 容错与降级
 sources:
-  - assets/source-bfc3b0b0aa9da1bb563a066315440038.md
+  - assets/source-096f7aca9fefbabedd9e45e8c4c79a21.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第146章《容错设计与优雅降级》。
 
+
+[Munger Models 网页原文](assets/source-096f7aca9fefbabedd9e45e8c4c79a21.md)
 
 ## 相关模型
 

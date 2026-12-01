@@ -8,7 +8,7 @@ aliases:
   - 富兰克林方法
   - 美德清单
 sources:
-  - assets/source-f8d71aab6615f31efd7f8d59af1753d3.md
+  - assets/source-376421be2023332567b17c0bb893b969.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第219章《富兰克林的自我修炼》。
 
+
+[Munger Models 网页原文](assets/source-376421be2023332567b17c0bb893b969.md)
 
 ## 相关模型
 

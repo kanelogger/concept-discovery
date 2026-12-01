@@ -8,7 +8,7 @@ aliases:
   - 生物适应
   - 环境适应
 sources:
-  - assets/source-0e08cc55e5d94940221878338ca93e84.md
+  - assets/source-582cce22903674e48f41c107ebbf0169.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第121章《适应性》。
 
+
+[Munger Models 网页原文](assets/source-582cce22903674e48f41c107ebbf0169.md)
 
 ## 相关模型
 

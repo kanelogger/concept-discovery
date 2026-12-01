@@ -7,7 +7,7 @@ aliases:
   - Simple, Pain-Avoiding Psychological Denial
   - 心理否认
 sources:
-  - assets/source-3abe1983cea8b9cb0e3f04af44d844e2.md
+  - assets/source-b520ec7b1d56208bf75569b9fa538b30.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第35章《避免痛苦的心理否认》。
 
+
+[Munger Models 网页原文](assets/source-b520ec7b1d56208bf75569b9fa538b30.md)
 
 ## 相关模型
 

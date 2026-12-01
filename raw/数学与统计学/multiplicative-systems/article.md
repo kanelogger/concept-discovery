@@ -8,7 +8,7 @@ aliases:
   - 链式概率
   - 乘法思维
 sources:
-  - assets/source-334b770962bfebff24442adbdceeb362.md
+  - assets/source-a1ae0db6193730a606f972dfd51534b9.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第62章《乘法系统思维》。
 
+
+[Munger Models 网页原文](assets/source-a1ae0db6193730a606f972dfd51534b9.md)
 
 ## 相关模型
 

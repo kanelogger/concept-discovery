@@ -7,7 +7,7 @@ aliases:
   - Evolutionary Epistemology
   - 知识进化论
 sources:
-  - assets/source-a8f790b796a03aa385c1a5631b3330b0.md
+  - assets/source-2af11d32ef2cbf78ab3d6e0e70834538.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第225章《进化认识论》。
 
+
+[Munger Models 网页原文](assets/source-2af11d32ef2cbf78ab3d6e0e70834538.md)
 
 ## 相关模型
 

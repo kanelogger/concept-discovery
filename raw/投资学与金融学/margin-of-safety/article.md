@@ -10,7 +10,7 @@ tags:
   - 可靠性
   - 思维模型
 sources:
-  - assets/source-2a05bc49c5ad351c591020d81d11c906.md
+  - assets/source-8f291cf363e3cfb0f1fa6a8280e1dc11.md
 ---
 
 ## 核心理解
@@ -60,6 +60,8 @@ sources:
 - [Warren Buffett — Berkshire Hathaway 1990 shareholder letter](https://www.berkshirehathaway.com/letters/1990.html)
   
 
+
+[Munger Models 网页原文](assets/source-8f291cf363e3cfb0f1fa6a8280e1dc11.md)
 
 # 回想：需要吸收哪类误差或不利变化？
 

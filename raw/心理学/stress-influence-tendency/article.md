@@ -7,7 +7,7 @@ aliases:
   - Stress-Influence Tendency
   - 压力对判断的影响
 sources:
-  - assets/source-0c36d27a1587466618578aaffd122a0c.md
+  - assets/source-1591e2b1bd09e273d657ed1f751bc186.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第46章《压力影响倾向》。
 
+
+[Munger Models 网页原文](assets/source-1591e2b1bd09e273d657ed1f751bc186.md)
 
 ## 相关模型
 

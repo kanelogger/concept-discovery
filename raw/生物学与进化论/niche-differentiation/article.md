@@ -7,7 +7,7 @@ aliases:
   - Niche Differentiation
   - 生态位分化
 sources:
-  - assets/source-2bd9f28d93b20e7c03dacc0ba34b3376.md
+  - assets/source-83636ac542c5eedd3d332d4ac3eaa4ed.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第122章《利基分化》。
 
+
+[Munger Models 网页原文](assets/source-83636ac542c5eedd3d332d4ac3eaa4ed.md)
 
 ## 相关模型
 

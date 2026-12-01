@@ -7,7 +7,7 @@ aliases:
   - Social-Proof Tendency
   - 社会证明
 sources:
-  - assets/source-d7da58fb161649a7addb98c0b45f1160.md
+  - assets/source-718a5e88c1857abc80ddc3f54b38ad2d.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第27章《社会认同倾向》。
 
+
+[Munger Models 网页原文](assets/source-718a5e88c1857abc80ddc3f54b38ad2d.md)
 
 ## 相关模型
 

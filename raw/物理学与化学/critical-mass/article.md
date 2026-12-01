@@ -7,7 +7,7 @@ aliases:
   - Critical Mass
   - 临界规模
 sources:
-  - assets/source-8fff090889c564c6387a54d8994879f4.md
+  - assets/source-a9cb8b92cb1966520f48d5c6b01b3989.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第101章《临界质量》。
 
+
+[Munger Models 网页原文](assets/source-a9cb8b92cb1966520f48d5c6b01b3989.md)
 
 ## 相关模型
 

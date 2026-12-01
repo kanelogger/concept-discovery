@@ -7,7 +7,7 @@ aliases:
   - Lollapalooza Tendency
   - Lollapalooza效应
 sources:
-  - assets/source-285996e79829e91bbf946edd4e2fc83c.md
+  - assets/source-05adff9f6e0a1ea84b2f962efceb0286.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第28章《Lollapalooza倾向》。
 
+
+[Munger Models 网页原文](assets/source-05adff9f6e0a1ea84b2f962efceb0286.md)
 
 ## 相关模型
 

@@ -7,7 +7,7 @@ aliases:
   - Enlightenment Rationalism
   - 启蒙理性
 sources:
-  - assets/source-9a52979ffe9d34617147360608955d41.md
+  - assets/source-47222d387cb7c8fe9611c33881671780.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第224章《启蒙运动的理性传统》。
 
+
+[Munger Models 网页原文](assets/source-47222d387cb7c8fe9611c33881671780.md)
 
 ## 相关模型
 

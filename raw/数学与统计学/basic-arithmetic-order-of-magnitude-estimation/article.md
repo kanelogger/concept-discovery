@@ -8,7 +8,7 @@ aliases:
   - 费米估算
   - 数量级估算
 sources:
-  - assets/source-258af5b9347148a2430def08d6607630.md
+  - assets/source-0eef84eb8433b04843a66957d13da6c3.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第68章《基本算术与数量级估算》。
 
+
+[Munger Models 网页原文](assets/source-0eef84eb8433b04843a66957d13da6c3.md)
 
 ## 相关模型
 

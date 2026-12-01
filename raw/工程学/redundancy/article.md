@@ -12,7 +12,7 @@ tags:
   - 可靠性
   - 思维模型
 sources:
-  - assets/source-d77da37ed7aa6219f552f73217c2519d.md
+  - assets/source-0ca74820c17bf51b145002505ffcef8a.md
 ---
 
 ## 核心理解
@@ -60,6 +60,8 @@ sources:
 - [CISA — #StopRansomware Guide](https://www.cisa.gov/stopransomware/ransomware-guide)
   
 
+
+[Munger Models 网页原文](assets/source-0ca74820c17bf51b145002505ffcef8a.md)
 
 # 回想：多个副本会不会同时受到同一故障影响？
 

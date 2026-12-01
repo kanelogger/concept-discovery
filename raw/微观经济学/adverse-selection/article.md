@@ -8,7 +8,7 @@ aliases:
   - 反向选择
   - 逆选择
 sources:
-  - assets/source-3488a732413eebe0e1ae9b64b2fb0dd6.md
+  - assets/source-0ee46b5370db85e97efeb192710001ee.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第89章《逆向选择》。
 
+
+[Munger Models 网页原文](assets/source-0ee46b5370db85e97efeb192710001ee.md)
 
 ## 相关模型
 

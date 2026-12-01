@@ -7,7 +7,7 @@ aliases:
   - Incentives - Economic View
   - 经济激励机制
 sources:
-  - assets/source-40a7ef9750f63309010834d98ff9745e.md
+  - assets/source-ff40d8a24eff43cdf416eae0db9c99b5.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第77章《激励机制》。
 
+
+[Munger Models 网页原文](assets/source-ff40d8a24eff43cdf416eae0db9c99b5.md)
 
 ## 相关模型
 

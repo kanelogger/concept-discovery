@@ -8,7 +8,7 @@ aliases:
   - 共同进化军备竞赛
   - Coevolutionary Arms Race
 sources:
-  - assets/source-765751750a1a5555b4e35f777eee6068.md
+  - assets/source-01c6ed7dff72813c9bb1e84c0d51feff.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第124章《进化军备竞赛》。
 
+
+[Munger Models 网页原文](assets/source-01c6ed7dff72813c9bb1e84c0d51feff.md)
 
 ## 相关模型
 

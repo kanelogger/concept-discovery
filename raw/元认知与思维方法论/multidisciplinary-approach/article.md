@@ -7,7 +7,7 @@ aliases:
   - Multidisciplinary Approach
   - 跨学科方法
 sources:
-  - assets/source-352443dfba66a9cf20943c9f4c3bc954.md
+  - assets/source-7f6e99cdbefbe692e11b862a6e8f6292.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第4章《跨学科思维》。
 
+
+[Munger Models 网页原文](assets/source-7f6e99cdbefbe692e11b862a6e8f6292.md)
 
 ## 相关模型
 

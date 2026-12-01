@@ -8,7 +8,7 @@ aliases:
   - 辐射进化
   - 适应辐射
 sources:
-  - assets/source-33d53cf757ae25bfebd217ae58aa25b1.md
+  - assets/source-a50f68278dbb7811944d96311de163bb.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第133章《适应性辐射》。
 
+
+[Munger Models 网页原文](assets/source-a50f68278dbb7811944d96311de163bb.md)
 
 ## 相关模型
 

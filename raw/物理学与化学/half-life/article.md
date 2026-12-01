@@ -7,7 +7,7 @@ aliases:
   - Half-Life
   - 半减期
 sources:
-  - assets/source-19757bc6af6259309d507e4e6a3ebe0a.md
+  - assets/source-e23e171fc9319e6664480057f1bbc8ef.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第113章《半衰期》。
 
+
+[Munger Models 网页原文](assets/source-e23e171fc9319e6664480057f1bbc8ef.md)
 
 ## 相关模型
 

@@ -8,7 +8,7 @@ aliases:
   - 期望值计算
   - 数学期望
 sources:
-  - assets/source-e80352717c730abe93a262d843421be4.md
+  - assets/source-c96d992b14d7e373bf57b6baf26b8ec5.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第76章《算术期望值》。
 
+
+[Munger Models 网页原文](assets/source-c96d992b14d7e373bf57b6baf26b8ec5.md)
 
 ## 相关模型
 

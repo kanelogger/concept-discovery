@@ -7,7 +7,7 @@ aliases:
   - Double-Entry Bookkeeping
   - 复式簿记
 sources:
-  - assets/source-3c7cc566af7fe482c2e67ade41cc9354.md
+  - assets/source-5d87f9578102311f5e74db22dc143577.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第193章《复式记账法》。
 
+
+[Munger Models 网页原文](assets/source-5d87f9578102311f5e74db22dc143577.md)
 
 ## 相关模型
 

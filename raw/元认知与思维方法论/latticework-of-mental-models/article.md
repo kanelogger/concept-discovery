@@ -8,7 +8,7 @@ aliases:
   - 思维模型格栅
   - 普世智慧框架
 sources:
-  - assets/source-3b06cf68d12eb10e7faf64e144cd5c2e.md
+  - assets/source-b71edee5bd0efcb848da855b449870cc.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第9章《多元思维模型框架》。
 
+
+[Munger Models 网页原文](assets/source-b71edee5bd0efcb848da855b449870cc.md)
 
 ## 相关模型
 

@@ -7,7 +7,7 @@ aliases:
   - Automation & Checklists
   - 操作自动化与检查清单
 sources:
-  - assets/source-64a554602f6002f0b59133bd1233dd59.md
+  - assets/source-c4b483846c529cadca32fc21ccdc7360.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第149章《自动化与检查清单》。
 
+
+[Munger Models 网页原文](assets/source-c4b483846c529cadca32fc21ccdc7360.md)
 
 ## 相关模型
 

@@ -7,7 +7,7 @@ aliases:
   - Exponential Growth
   - 种群指数增长
 sources:
-  - assets/source-12bcbdae18bee4957d6e0a74b66a1d39.md
+  - assets/source-4b5d121f208a4149f311802f899a0cca.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第136章《指数增长与种群动力学》。
 
+
+[Munger Models 网页原文](assets/source-4b5d121f208a4149f311802f899a0cca.md)
 
 ## 相关模型
 

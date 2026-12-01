@@ -7,7 +7,7 @@ aliases:
   - Tragedy of the Commons
   - 公共资源悲剧
 sources:
-  - assets/source-5ea5db41996b0ae6d2ece6141c0b64f0.md
+  - assets/source-e07afdaedce70f8776a92cfd4fa9f70e.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第205章《公地悲剧》。
 
+
+[Munger Models 网页原文](assets/source-e07afdaedce70f8776a92cfd4fa9f70e.md)
 
 ## 相关模型
 

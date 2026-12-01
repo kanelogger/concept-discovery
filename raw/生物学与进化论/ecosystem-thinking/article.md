@@ -7,7 +7,7 @@ aliases:
   - Ecosystem Thinking
   - 生态系统模型
 sources:
-  - assets/source-ac177a29a304bbda4191e01f044488c7.md
+  - assets/source-adc84f020998526e47c03cfa87e27b19.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第119章《生态系统思维》。
 
+
+[Munger Models 网页原文](assets/source-adc84f020998526e47c03cfa87e27b19.md)
 
 ## 相关模型
 

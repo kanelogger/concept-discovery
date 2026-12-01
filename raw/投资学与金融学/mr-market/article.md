@@ -8,7 +8,7 @@ aliases:
   - 市场先生比喻
   - 格雷厄姆市场寓言
 sources:
-  - assets/source-01fd2cc26250177ffe50e20405b6fe32.md
+  - assets/source-30aa633d913873ff4071f1592261c0e6.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第184章《市场先生》。
 
+
+[Munger Models 网页原文](assets/source-30aa633d913873ff4071f1592261c0e6.md)
 
 ## 相关模型
 

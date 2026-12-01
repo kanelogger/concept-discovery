@@ -7,7 +7,7 @@ aliases:
   - Audit & Independent Verification
   - 审计与独立核验
 sources:
-  - assets/source-b4171005d01d0e04df5d5a373b952a76.md
+  - assets/source-6c6d4a2c3471f7de5b25f50fd7c28cf1.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第197章《审计与独立验证》。
 
+
+[Munger Models 网页原文](assets/source-6c6d4a2c3471f7de5b25f50fd7c28cf1.md)
 
 ## 相关模型
 

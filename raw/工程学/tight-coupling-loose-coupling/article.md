@@ -8,7 +8,7 @@ aliases:
   - 紧耦合与松耦合系统
   - Tight vs. Loose Coupling
 sources:
-  - assets/source-576dd646ed7cd0e8daf7de3090fdaa87.md
+  - assets/source-71de539a9fb2af12ff38019540718b45.md
 ---
 
 ## 核心理解
@@ -32,6 +32,8 @@ sources:
 
 邦比快跑《Munger Models》，第142章《紧耦合与松耦合》。
 
+
+[Munger Models 网页原文](assets/source-71de539a9fb2af12ff38019540718b45.md)
 
 ## 相关模型
 

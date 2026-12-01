@@ -7,7 +7,7 @@ aliases:
   - Fragility & Antifragility
   - 脆弱与反脆弱
 sources:
-  - assets/source-d8f7684edab6fae345c23f16536a6edf.md
+  - assets/source-fedd0924454786c720b88d1d30101e97.md
 ---
 
 ## 核心理解
@@ -31,6 +31,8 @@ sources:
 
 邦比快跑《Munger Models》，第155章《脆弱性与反脆弱性》。
 
+
+[Munger Models 网页原文](assets/source-fedd0924454786c720b88d1d30101e97.md)
 
 ## 相关模型
 
