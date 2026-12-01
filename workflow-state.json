@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "task_id": "0073-save-inversion-source",
-  "task_file": "tasks/0073-save-inversion-source.md",
+  "task_id": "0074-add-inversion-web-source",
+  "task_file": "tasks/0074-add-inversion-web-source.md",
   "phase": "complete",
   "updated_at": "2026-12-01",
-  "summary": "逆向思维网页已保存为 Markdown，并已对照原页核验正文、链接与检查清单。"
+  "summary": "逆向思考卡片已收录 Munger Models 网页原文为第 2 版，旧快照和新旧链接均已通过离线核验。"
 }

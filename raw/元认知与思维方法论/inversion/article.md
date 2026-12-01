@@ -15,6 +15,7 @@ tags:
   - 风险分析
 sources:
   - assets/source-a4d015a01df1c7d077b8b095964d1312.md
+  - assets/source-4aafd0533ebdba021ee5bada52166fef.md
 ---
 
 ## 核心理解
@@ -235,6 +236,7 @@ Untools — Inversion — https://www\.untools\.co/inversion/
 
 邦比快跑《Munger Models》，第1章《逆向思维》。
 
+[Munger Models 网页原文](assets/source-4aafd0533ebdba021ee5bada52166fef.md)
 
 ## 相关模型
 
