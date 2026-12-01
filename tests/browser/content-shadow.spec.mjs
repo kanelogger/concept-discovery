@@ -106,6 +106,43 @@ test("SQLite list searches card bodies and distinguishes the new bookmark from t
   await expect(cards).toHaveText([title]);
 });
 
+test.describe("phone card list", () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test("fits the viewport while filtering, opening a card and returning", async ({ page, shadowUrl }) => {
+    await page.goto(shadowUrl + "/cards");
+    const table = page.getByRole("table", { name: "知识卡列表" });
+    await expect(table.getByRole("row")).toHaveCount(4);
+    const widths = await page.evaluate(() => [
+      document.documentElement.scrollWidth,
+      document.getElementById("workspace").scrollWidth,
+    ]);
+    expect(Math.max(...widths)).toBeLessThanOrEqual(390);
+    const date = page.getByLabel("更新日期");
+    const tag = page.getByRole("button", { name: "标签 全部标签" });
+    for (const control of [date, tag, page.getByRole("button", { name: "重置" }), table.getByRole("columnheader", { name: "更新时间" })]) {
+      await expect(control).toBeInViewport({ ratio: 1 });
+    }
+    await tag.click();
+    await page.locator("#tag-options button").nth(1).click();
+    await date.fill("2026-11-26");
+    await page.getByRole("searchbox", { name: "关键词" }).fill(keyword);
+    const card = table.getByRole("link", { name: title, exact: true });
+    await expect(page.locator("#card-list .card-title-link")).toHaveCount(1);
+    await card.click();
+    await expect(page.locator("#document-title")).toHaveText(title);
+    await page.getByRole("button", { name: "返回列表" }).click();
+    await expect(date).toHaveValue("2026-11-26");
+    await expect(page.getByRole("searchbox")).toHaveValue(keyword);
+    await expect(card).toBeVisible();
+    await page.getByRole("button", { name: "重置" }).click();
+    await expect(table.getByRole("row")).toHaveCount(4);
+    const currentPage = page.getByRole("button", { name: "第 1 页" });
+    await currentPage.scrollIntoViewIfNeeded();
+    await expect(currentPage).toBeInViewport({ ratio: 1 });
+  });
+});
+
 test("SQLite graph opens its linked slug in a new tab and the atlas restores its selected card", async ({ page, shadowUrl }) => {
   await page.goto(shadowUrl + "/graph");
   await expect(page.locator('.graph-edge[data-source="guide"][data-target="new"]')).toHaveCount(1);

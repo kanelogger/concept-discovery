@@ -1,8 +1,10 @@
 {
   "schema_version": 1,
-  "task_id": "0082-standalone-raw-reader",
-  "task_file": "tasks/0082-standalone-raw-reader.md",
-  "phase": "complete",
+  "task_id": "0083-tencent-mobile-release",
+  "task_file": "tasks/0083-tencent-mobile-release.md",
+  "phase": "blocked",
   "updated_at": "2026-12-02",
-  "summary": "原稿可直接构建 SQLite 并独立启动本机阅读；已核对 257 张卡、1950 条关系、旧书签、跨库历史与单容器服务。"
+  "summary": "257 张卡及窄屏列表已发布到腾讯云，正式源站两次读回通过。公网手机验收等待域名备案放行。",
+  "blockers": ["腾讯云备案订单仍在管局审核中，公网 HTTP 跳转拦截页，HTTPS 握手中断。"],
+  "next_actions": ["域名放行后在手机浏览器使用原站主账号登录 /cards，核对搜索、正文和插图。"]
 }

@@ -140,3 +140,25 @@
 .pagination button:hover:enabled { background: var(--hover); }
 .pagination button[aria-current="page"] { font-weight: 600; background: var(--paper); border-color: var(--accent); }
 .pagination button:disabled { opacity: .4; cursor: default; }
+
+@media (max-width: 48rem) {
+  .list-page { padding: 24px 16px 40px; }
+  .list-page h1.page-heading { margin-block-end: 18px; }
+  .list-filters { grid-template-columns: minmax(0, 1fr) minmax(8rem, 1fr) auto; gap: 12px 8px; padding: 12px; }
+  .list-filters .keyword-field { grid-column: 1 / -1; }
+  .list-filters label { margin-block-end: 4px; }
+  .list-filters :is(input, .tag-trigger, .search-submit, #clear-search) { height: 42px; }
+  .keyword-control .search-submit { width: 42px; }
+  .list-filters input { font-size: 16px; }
+  .pagination { flex-wrap: wrap; justify-content: center; gap: 4px; }
+  .pagination button { min-height: 40px; }
+}
+
+@media (max-width: 36rem) {
+  /* The title already links to the card. Give the remaining columns room to wrap. */
+  #card-list colgroup, #card-list tr > :last-child { display: none; }
+  #card-list th:first-child { width: 36%; }
+  #card-list th:nth-child(3) { width: 5.8rem; }
+  #card-list :is(th, td) { padding: 10px 8px; }
+  .row-tags { gap: 4px; }
+}

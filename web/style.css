@@ -168,9 +168,9 @@ a.brand {
 .document-toolbar { min-height: 58px; }
 .document-message { margin-bottom: 24px; overflow-wrap: anywhere; }
 
-body:has(.app--reading) { min-width: 0; }
+body:has(.app--reading, .list-page) { min-width: 0; }
 @media (max-width: 36rem) {
-  .app--reading .app-header { height: auto; min-height: 60px; flex-wrap: wrap; line-height: normal; padding-block: 8px; }
-  .app--reading .app-nav { flex-wrap: wrap; max-inline-size: 100%; }
+  :is(.app--reading, .app:has(.list-page)) .app-header { height: auto; min-height: 60px; flex-wrap: wrap; line-height: normal; padding-block: 8px; }
+  :is(.app--reading, .app:has(.list-page)) .app-nav { flex-wrap: wrap; max-inline-size: 100%; }
   .app-header [aria-current]::after { inset-block-end: 0; }
 }
