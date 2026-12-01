@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "task_id": "0071-public-card-picker",
-  "task_file": "tasks/0071-public-card-picker.md",
+  "task_id": "0072-remove-public-card-picker",
+  "task_file": "tasks/0072-remove-public-card-picker.md",
   "phase": "complete",
-  "updated_at": "2026-11-30",
-  "summary": "免登录挑选页已通过正式 HTTPS 路由发布，确认主站及数据入口仍要求授权。"
+  "updated_at": "2026-12-01",
+  "summary": "已撤下并删除正式站及本机挑选页，源站验收返回 404，主站登录与数据权限检查通过。"
 }

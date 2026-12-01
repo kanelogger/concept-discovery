@@ -2,6 +2,8 @@
 
 Status: ready-for-human
 
+该入口已于 2026-12-01 撤下。见[撤下记录](0072-remove-public-card-picker.md)。
+
 ## 目标与范围
 
 将站主已经使用的本机挑选页作为单一快照部署到正式站的 `/card-picker`，保留每页 5 张、筛选、跨页勾选和复制。根据本次站主请求，精确路径允许匿名读取快照的卡片标题、摘要、学科、标签、别名、卡片 ID 和原稿相对路径。页面不发布原稿、正文、附件或已勾选状态。
@@ -24,6 +26,6 @@ Status: ready-for-human
 
 ## 交接
 
-服务器私有暂存目录已清理。仅保留生产页面与其路由片段，以及发布前的代理配置备份 `/etc/nginx/conf.d/.concept-card-picker-backup.TBN3y5YM`。
+部署完成时已清理服务器私有暂存目录，当时保留生产页面、路由片段与发布前的代理配置备份 `/etc/nginx/conf.d/.concept-card-picker-backup.TBN3y5YM`。
 
-挑选状态按浏览器来源独立保存，本地文件的勾选不会迁移到 HTTPS。后续归档或永久删除时，将快照纳入处置范围。维护和撤下方法见[正式发布手册](../docs/agent-environment/content-release.md#免登录待删卡片挑选页)。
+挑选状态按浏览器来源独立保存，本地文件的勾选不会迁移到 HTTPS。后续归档或永久删除时，将快照纳入处置范围。页面及上述线上副本的最终处置见[撤下记录](0072-remove-public-card-picker.md)。
