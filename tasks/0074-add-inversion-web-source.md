@@ -4,11 +4,11 @@ Status: ready-for-human
 
 ## 目标与范围
 
-将[已保存的 Munger Models 网页](../docs/assets/inversion.md)补到[逆向思考卡片](../raw/元认知与思维方法论/inversion/article.md)的原稿目录。
+将已保存的 Munger Models 网页（`7e37bcd:docs/assets/inversion.md`）补到[逆向思考卡片](../raw/元认知与思维方法论/inversion/article.md)的原稿目录。
 
 ## 决策
 
-两份原文的开头和主要小节对应同一篇文章。沿用旧来源的标识与作者记录，将[网页原文](../raw/元认知与思维方法论/inversion/assets/source-4aafd0533ebdba021ee5bada52166fef.md)收录为第 2 版，使用抓取文件中的标题、URL 和获取时间。第 1 版及其链接继续保留。
+两份原文的开头和主要小节对应同一篇文章。沿用旧来源的标识与作者记录，将网页原文（`7e37bcd:raw/元认知与思维方法论/inversion/assets/source-4aafd0533ebdba021ee5bada52166fef.md`）收录为第 2 版，使用抓取文件中的标题、URL 和获取时间。第 1 版及其链接继续保留。
 
 ## 验证
 

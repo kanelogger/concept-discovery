@@ -33,6 +33,7 @@ Docker 不可用时，可为 `npm run test:lifecycle` 显式设置 `CONCEPT_SIYU
 | `npm run raw -- check` | 离线检查 YAML、标识、卡间引用、来源、补充阅读和附件。 |
 | `npm run raw -- sync --dry-run` | 列出目标库中待更新的对象、缺失原稿和修订冲突。 |
 | `npm run raw -- sync` | 冻结输入，执行变更，读回并保存当前实例的基线。中断后重新执行同一命令，继续已冻结的操作。 |
+| `npm run raw -- retire-sources <清单> --sha256 <摘要> --dry-run` | 核对同库的退役清单、来源快照、导入收据、绑定和活动文档引用。移除 `--dry-run` 执行。中断后用同一清单和摘要续跑。 |
 | `npm run raw -- archive <英文标识>` | 按绑定的文档 ID 和修订号显式软归档。命令返回恢复用的操作 ID。 |
 | `npm run raw -- archives` | 核对 Git 原稿、目标实例的归档绑定、回执和写后文档。用 `--git-only` 离线列出原稿已标记的归档卡。 |
 | `npm run raw -- status <操作ID>` | 在所选实例核对一份已有回执的状态及可用修订信息。 |
@@ -60,6 +61,8 @@ Docker 不可用时，可为 `npm run test:lifecycle` 显式设置 `CONCEPT_SIYU
 如果冻结批次里的恢复也发生中断，错误消息会给出这次恢复的操作 ID。用 `status` 核对它，再以**原批次操作 ID 和原写后修订**重跑之前的 `recover` 命令。这样会继续同一份恢复请求。成功后重新结算批次。
 
 初次导出有既有芒格模型映射时，`export` 可一起传 `--ledger <旧账本目录> --models <离线模型目录>`，通过既有文档及快照 ID 确定归属。导出遇到失效的内部引用会报告位置；已核实的单个附件拼写错误可通过 `--asset-corrections <JSON 文件>` 显式提供映射。
+
+退役来源前，备份完整私有根，先使需要保留的内容能在卡片内读回。清单与摘要随该次迁移的私有证据保管。清单声明 `version: 1`、目标库 `identity` 和批准退出的快照 `ids`。其中 `local.before` 是迁移前来源、提案与事件的 ID 到记录摘要映射，`local.records` 保存本机目标来源的来源族、版本和摘要，`local.receipts` 与 `local.bindings` 分别固定目标导入收据和同步绑定。资料库的退役记录随 `raw-sync/` 冷备。恢复较早的库时，先核对其配套原稿和退役记录再开放写入。
 
 ## 离线构建只读内容包
 

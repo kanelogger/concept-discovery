@@ -6,6 +6,7 @@ import { documentRevision, markdownEquivalent, markdownChunks } from "../lib/doc
 import { loadRawTree, compileRawCard } from "../lib/raw-format.mjs";
 import { sourceSnapshotId, sourceSnapshotCharLimit, sourceSnapshotByteLimit } from "../lib/wiki-store.mjs";
 import { orderedReadings, readingOrderAttr } from "../lib/raw-reading-order.mjs";
+import { readRetiredSources, rejectRetiredSource } from "../lib/source-retirement.mjs";
 
 const digest = value => hash(canonical(value));
 const groups = ["cards","readings","assets","sources","relations"];
@@ -123,6 +124,32 @@ function selectors(group, b) {
 function checkPlan(plan) {
   if (plan.version !== 1 || plan.id !== digest(dataOf(plan))) fail("invalid_input","冻结的同步计划已变化。");
 }
+
+function checkRetiredPlan(plan, stateDir) {
+  const retired = readRetiredSources(stateDir,plan.identity);
+  if (!retired) return;
+  const ids = [plan.next.sources,plan.previous?.sources].flatMap(group=>Object.values(group ?? {}).map(row=>row.id));
+  ids.push(...plan.actions.filter(a=>a.kind==="sources").map(a=>a.input.record?.id));
+  rejectRetiredSource(retired,ids);
+}
+
+export async function retireRawSources({identity, stateDir, manifest, manifestSha256, dryRun, rpc}) {
+  const execute=async()=>{
+    const state=stored(stateDir,identity);
+    if (!state || readPendingRawSync(stateDir,identity))
+      fail("content_conflict","来源退役需要已绑定的库，且同步批次已结算。");
+    const change=await rpc("raw-retire-sources",{identity,manifest,manifestSha256,dryRun:Boolean(dryRun),stateHash:digest(state)});
+    if (!dryRun && digest(state.sources)!==digest(change.sources)) {
+      const next={...state,sources:change.sources};
+      delete next.lastPlan;
+      delete next.lastSettlement;
+      publish(join(statePath(stateDir,identity),"state.json"),next);
+    }
+    return {targets:change.targets,snapshots:change.snapshots,receipts:change.receipts,
+      bindings:Object.keys(state.sources).length-Object.keys(change.sources).length};
+  };
+  return dryRun ? execute() : withLocalWriter(stateDir,identity,execute);
+}
 function sameContent(current, intended) {
   return current?.title === intended.title && markdownEquivalent(current.markdown,intended.markdown);
 }
@@ -155,6 +182,7 @@ export function planRawSync({rawRoot,stateDir,inventory,bindings,previousUpdates
   const origin = baseline(bindings ?? (tree.files.has(".sync.json") ? JSON.parse(tree.files.get(".sync.json")) : null));
   const identity = inventory.identity;
   if (!identity) fail("invalid_input","需要已核实的知识库身份。");
+  const retired=readRetiredSources(stateDir,identity);
   const prior = stored(stateDir,identity);
   const base = prior ?? (origin?.identity === identity ? origin : blank(identity));
   const next = blank(identity);
@@ -212,6 +240,7 @@ export function planRawSync({rawRoot,stateDir,inventory,bindings,previousUpdates
     const old = get("sources",path);
     if (old && !live.sources.has(old.id)) conflict("sources",path,"绑定的原文快照不存在。");
     const record = sourceRecord(tree,path,stamp,old,bindingMap(origin,"sources",path));
+    rejectRetiredSource(retired,[old?.id,record.id]);
     // An existing identical independent snapshot supplies its original timestamp.
     const existing = live.sources.get(record.id);
     const original = tree.sourceMetadata.get(path) ?? bindingMap(origin,"sources",path);
@@ -372,6 +401,7 @@ export async function applyRawSync(args) {
   return withLocalWriter(stateDir,plan.identity,()=>applyFrozen(args));
 }
 async function applyFrozen({plan,stateDir,rpc}) {
+  checkRetiredPlan(plan,stateDir);
   const base = statePath(stateDir,plan.identity), pendingPath = join(base,"pending.json");
   mkdirSync(base,{recursive:true,mode:0o700});
   const state = stored(stateDir,plan.identity);
@@ -566,6 +596,7 @@ export async function selectRawSyncPlan({rawRoot, stateDir, rpc}) {
   if (frozen) {
     checkPlan(frozen);
     if (frozen.identity !== identity) fail("outside_scope", "冻结计划属于其他知识库。");
+    checkRetiredPlan(frozen,stateDir);
     return {plan: frozen, pending: true};
   }
   const inventory = await rpc("inventory", {withBlocks: false});
@@ -576,6 +607,7 @@ export async function selectRawSyncPlan({rawRoot, stateDir, rpc}) {
 /** Retain unrelated bindings while applying an explicitly reviewed sub-plan. */
 export function restrictRawSyncPlan(plan,stateDir,allows,{initialBindings}={}) {
   checkPlan(plan);
+  checkRetiredPlan(plan,stateDir);
   const state = stored(stateDir,plan.identity);
   if ((!state && initialBindings===undefined) || digest(state) !== plan.stateHash ||
       (initialBindings && initialBindings.identity!==plan.identity))
@@ -603,6 +635,26 @@ export function restrictRawSyncPlan(plan,stateDir,allows,{initialBindings}={}) {
   delete scoped.id;
   scoped.id = digest(scoped);
   return scoped;
+}
+
+/** Bind independently reviewed native signatures into the frozen write request. */
+export function bindRawDocumentSignatures(plan, evidence) {
+  checkPlan(plan);
+  const next=structuredClone(plan);
+  for (const action of next.actions) {
+    const {method,kind:group,key,input}=action;
+    const expected=evidence.get(input.id);
+    if (method!=="raw-document" || !expected || expected.revision!==input.expected_revision ||
+        !/^[a-f0-9]{64}$/.test(expected.signature))
+      fail("content_conflict","缺少与写入版本一致的卡片签名："+key);
+    delete input.op_id;
+    input.expected_signature=expected.signature;
+    if (expected.preserveLayout) input.preserveLayout=true;
+    input.op_id="raw-"+digest({method,identity:plan.identity,group,key,input});
+  }
+  delete next.id;
+  next.id=digest(next);
+  return next;
 }
 
 export async function recoverRawOperation({stateDir,identity,backupOp,revision,signature,rpc}) {
@@ -672,6 +724,8 @@ export async function settleRawSync(args) {
     const plan=read(pendingPath);
     if (!plan) return {pending:false,applied:[],unstarted:[]};
     checkPlan(plan);
+    if (plan.identity!==identity) fail("outside_scope","冻结计划属于其他知识库。");
+    checkRetiredPlan(plan,stateDir);
     const state=stored(stateDir,identity);
     function finish(published,outcomes = {}) {
       const conflicts = (plan.assetMoves ?? [])

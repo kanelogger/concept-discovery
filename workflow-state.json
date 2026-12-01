@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "task_id": "0078-complete-munger-model-sources",
-  "task_file": "tasks/0078-complete-munger-model-sources.md",
+  "task_id": "0079-consolidate-munger-model-cards",
+  "task_file": "tasks/0079-consolidate-munger-model-cards.md",
   "phase": "complete",
   "updated_at": "2026-12-01",
-  "summary": "已核对 259 张原稿，209 张补全、2 张复用，46 张未找到网页、2 张验收卡保留。214 份原快照完整读回。"
+  "summary": "211 张知识卡已整合为单文件，默认本机库已升级。核对 257 张卡、1,950 对关系及 222 份本机资料退役，离线包和冷备恢复均已验证。"
 }

@@ -1,12 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import fs, { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync, statSync } from "node:fs";
+import fs, { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync, statSync, realpathSync } from "node:fs";
 import { syncBuiltinESMExports } from "node:module";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { selectRawSyncPlan, planRawSync, applyRawSync, archiveRawCard, listRawArchives, settleRawSync, rebaseRawCard, sealRawBindings, readPendingRawSync, restrictRawSyncPlan, inspectPurgeBindings } from "../../scripts/raw-sync.mjs";
+import { selectRawSyncPlan, planRawSync, applyRawSync, archiveRawCard, listRawArchives, settleRawSync, rebaseRawCard, sealRawBindings, readPendingRawSync, restrictRawSyncPlan, inspectPurgeBindings, retireRawSources } from "../../scripts/raw-sync.mjs";
+import { createWikiStore, sourceSnapshotId } from "../../lib/wiki-store.mjs";
+import { libraryStatePath, retiredSourcePath } from "../../lib/source-retirement.mjs";
+import { retireSourceFiles, retirementInventory } from "../../lib/raw-source-retirement.mjs";
 import { loadRawTree } from "../../lib/raw-format.mjs";
-import { canonical,hash } from "../../lib/siyuan.mjs";
+import { canonical,hash,Siyuan } from "../../lib/siyuan.mjs";
+import { rawWrite } from "../../lib/raw-write.mjs";
 
 test("绑定目录不可访问时保留错误，只有不存在的待办才返回空", t => {
   const root = mkdtempSync(join(tmpdir(),"cd-binding-permission-"));
@@ -30,7 +34,7 @@ test("绑定目录不可访问时保留错误，只有不存在的待办才返�
 });
 
 function fixture(t) {
-  const dir=mkdtempSync(join(tmpdir(),"cd-raw-sync-")), rawRoot=join(dir,"raw"), stateDir=join(dir,"state");
+  const dir=realpathSync(mkdtempSync(join(tmpdir(),"cd-raw-sync-"))), rawRoot=join(dir,"raw"), stateDir=join(dir,"state");
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
   function put(path,body) {
     const parts=path.split("/"), file=parts.pop(), folder=join(rawRoot,...parts);
@@ -84,6 +88,126 @@ function fixture(t) {
   }
   return {rawRoot,stateDir,inventory,put,actions,rpc,plan:()=>planRawSync({rawRoot,stateDir,inventory})};
 }
+
+test("退役来源中断可续跑，正常写回和结算保留独立登记，旧计划无法恢复来源",async t=>{
+  const f=fixture(t), {identity}=f.inventory;
+  await applyRawSync({...f,plan:f.plan()});
+  const oldOriginal=f.plan();
+  const [source]=f.inventory.sources;
+  assert.equal(oldOriginal.actions.length,0);
+  const root=join(f.stateDir,'..'), wikiRoot=join(root,'wiki');
+  const wiki=createWikiStore(wikiRoot,identity);
+  wiki.restoreSource(source);
+  const unrelated={...source,title:'无卡片引用的资料',sourceId:'src_'+'e'.repeat(32)};
+  unrelated.id=sourceSnapshotId(unrelated);
+  wiki.restoreSource(unrelated);
+  const stateFolder=libraryStatePath(f.stateDir,identity), statePath=join(stateFolder,'state.json');
+  const stateBefore=JSON.parse(readFileSync(statePath));
+  const [key,binding]=Object.entries(stateBefore.sources)[0];
+  const imports=join(libraryStatePath(wikiRoot,identity),'imports');
+  mkdirSync(imports);
+  const name='f'.repeat(64)+'.json', receipt=JSON.stringify({id:source.id,sourceId:source.sourceId,version:source.version,createdAt:source.createdAt});
+  const receiptPath=join(imports,name);
+  writeFileSync(receiptPath,receipt);
+  const manifest={version:1,identity,ids:[source.id],local:{before:retirementInventory(wiki),
+    records:{[source.id]:{sourceId:source.sourceId,hash:source.hash,version:source.version,createdAt:source.createdAt,digest:hash(canonical(source))}},
+    receipts:{[name]:{id:source.id,sha256:hash(receipt)}},bindings:{[key]:{id:source.id,digest:hash(canonical(binding))}}}};
+  const opts={identity,stateDir:f.stateDir,manifest,manifestSha256:hash(canonical(manifest)),
+    rpc:(method,input)=>{
+      assert.equal(method,'raw-retire-sources');
+      const state=JSON.parse(readFileSync(statePath));
+      assert.equal(input.stateHash,hash(canonical(state)));
+      return retireSourceFiles({...input,stateDir:f.stateDir,state});
+    }};
+  const marker=retiredSourcePath(f.stateDir,identity);
+  const unrelatedFile=join(libraryStatePath(wikiRoot,identity),'sources',unrelated.id+'.json');
+  const unrelatedBytes=readFileSync(unrelatedFile);
+  rmSync(unrelatedFile);
+  await assert.rejects(retireRawSources({...opts,dryRun:true}), /库存不符/);
+  assert.equal(fs.existsSync(marker),false);
+  writeFileSync(unrelatedFile,unrelatedBytes);
+  assert.equal((await retireRawSources({...opts,dryRun:true})).snapshots,1);
+  const unlinkSync=fs.unlinkSync;
+  try {
+    fs.unlinkSync=path=>{if(path===receiptPath) throw Error('模拟快照删除后的中断');unlinkSync(path);};
+    syncBuiltinESMExports();
+    await assert.rejects(retireRawSources(opts),/中断/);
+  } finally {
+    fs.unlinkSync=unlinkSync; syncBuiltinESMExports();
+  }
+  const markerBefore=readFileSync(marker);
+  assert.deepEqual(await retireRawSources(opts),{targets:1,snapshots:0,receipts:1,bindings:1});
+  assert.deepEqual(await retireRawSources(opts),{targets:1,snapshots:0,receipts:0,bindings:0});
+  assert.deepEqual(wiki.listSources(),[unrelated]);
+  f.inventory.sources.splice(0,1);
+  assert.throws(()=>f.plan(),/已退役/);
+  assert.throws(()=>restrictRawSyncPlan(oldOriginal,f.stateDir,()=>true),/已退役/);
+  await assert.rejects(applyRawSync({...f,plan:oldOriginal}),/已退役/);
+  const pendingPath=join(stateFolder,'pending.json');
+  writeFileSync(pendingPath,JSON.stringify(oldOriginal));
+  await assert.rejects(selectRawSyncPlan(f),/已退役/);
+  await assert.rejects(settleRawSync(f),/已退役/);
+  rmSync(pendingPath);
+  const rawCard='学科/a/article.md', a=readFileSync(join(f.rawRoot,rawCard),'utf8');
+  f.put(rawCard,a.replace('sources: [assets/s.md]\n',''));
+  const ordinary=f.plan();
+  await applyRawSync({...f,plan:ordinary});
+  assert.equal(JSON.parse(readFileSync(statePath)).lastPlan,ordinary.id);
+  assert.deepEqual(readFileSync(marker),markerBefore);
+  const path='学科/b/article.md', b=readFileSync(join(f.rawRoot,path),'utf8');
+  f.put(path,b+'\n\n新的保留内容。');
+  const scoped=restrictRawSyncPlan(f.plan(),f.stateDir,(kind,slug)=>kind==='cards'&&slug==='b');
+  await applyRawSync({...f,plan:scoped});
+  assert.equal(JSON.parse(readFileSync(statePath)).lastPlan,scoped.id);
+  assert.deepEqual(readFileSync(marker),markerBefore);
+  f.put(path,b+'\n\n另一段保留内容。');
+  const interrupted=f.plan();
+  await assert.rejects(applyRawSync({...f,plan:interrupted,rpc:async(method,input)=>{
+    const result=await f.rpc(method,input);
+    if (method==='raw-document') throw Error('丢失完成回执');
+    return result;
+  }}),/丢失完成回执/);
+  assert.deepEqual((await settleRawSync(f)).applied.map(row=>row.key),['b']);
+  assert.equal(JSON.parse(readFileSync(statePath)).lastSettlement,interrupted.id);
+  assert.deepEqual(readFileSync(marker),markerBefore);
+});
+
+test("退役在内核写锁下检查归档补读，拦截并发的来源写入",async t=>{
+  const root=realpathSync(mkdtempSync(join(tmpdir(),"cd-retire-native-")));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const identity='synthetic-native';
+  const stateDir=join(root,'raw-sync'), stateFolder=libraryStatePath(stateDir,identity);
+  mkdirSync(stateFolder,{recursive:true});
+  const state={version:1,identity,sources:{}};
+  writeFileSync(join(stateFolder,'state.json'),JSON.stringify(state));
+  const api=new Siyuan({url:'http://127.0.0.1:1',token:'synthetic',dataDir:join(root,'operations'),
+    libraryRootId:'knowledge',notebookId:'notebook'});
+  api.identity=async()=>identity;
+  api.sql=async sql=>{
+    assert.match(sql,/substr\(path,1,length\('\/knowledge\/'\)\)/);
+    return sql.includes("id > 'archive-reading'") ? [] : [{id:'archive-card'},{id:'archive-reading'}];
+  };
+  const id='src_'+'a'.repeat(32);
+  const reading=Promise.withResolvers(), release=Promise.withResolvers();
+  api.markdown=async nativeId=>{
+    if (nativeId==='archive-card') return '已归档卡。';
+    reading.resolve();
+    await release.promise;
+    return '保留原文 [资料](/wiki?source='+id.replace('_','%5F')+')';
+  };
+  const pending=rawWrite(api,'raw-retire-sources',{identity,manifest:{ids:[id]},
+    manifestSha256:'a'.repeat(64),stateHash:hash(canonical(state))});
+  await reading.promise;
+  try {
+    await assert.rejects(rawWrite(api,'raw-source',{identity,op_id:'overlap',record:{id}}),{code:'write_locked'});
+  } finally {
+    release.resolve();
+  }
+  await assert.rejects(pending,/保留文档仍引用待退役资料：archive-reading/);
+  assert.equal(fs.existsSync(retiredSourcePath(stateDir,identity)),false);
+  writeFileSync(retiredSourcePath(stateDir,identity),JSON.stringify({version:1,identity,manifestSha256:'a'.repeat(64),ids:[id]}));
+  await assert.rejects(rawWrite(api,'raw-source',{identity,op_id:'obsolete',record:{id}}),/已退役/);
+});
 
 test("空库用冻结资源与双向目标创建文档、补充阅读、原文及附件；失去回执后复用计划",async t=>{
   const f=fixture(t), plan=f.plan();

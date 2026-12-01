@@ -4,7 +4,7 @@ Status: ready-for-human
 
 ## 目标与范围
 
-使用 kane-url-to-markdown 将 [Munger Models 的逆向思维页面](https://mungermodels.com/models/inversion)保存为 [inversion.md](../docs/assets/inversion.md)。
+使用 kane-url-to-markdown 将 [Munger Models 的逆向思维页面](https://mungermodels.com/models/inversion)保存为 inversion.md（`7e37bcd:docs/assets/inversion.md`）。
 
 ## 验证
 

@@ -3,11 +3,13 @@ import { readFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { connectRaw } from './raw-connection.mjs';
+import { hash } from '../lib/siyuan.mjs';
 
 const usage = `npm run raw -- check                         校验原稿、引用和本地材料
 npm run raw -- sync --dry-run                预览与当前库的差异
 npm run raw -- sync                          导入并核对；中断后重新运行原命令
 npm run raw -- sync --settle                 核实未完成批次的回执，保留已写项并列出待处理项
+npm run raw -- retire-sources <冻结清单> --sha256 <文件摘要> [--dry-run]  预览、执行或继续来源退役
 npm run raw -- rebase <英文标识> --revision <完整修订号>  接受核对过的数据库版本作为下次写入基线
 npm run raw -- archive <英文标识>             显式归档一张已绑定的卡
 npm run raw -- archives                      核对原稿、实例绑定与归档回执
@@ -29,13 +31,16 @@ async function main() {
   const { positionals, values } = parseArgs({ allowPositionals:true, options:{
     'raw-root':{type:'string'}, 'private-root':{type:'string'}, 'dry-run':{type:'boolean'}, settle:{type:'boolean'}, revision:{type:'string'},
     ledger:{type:'string'}, models:{type:'string'}, 'asset-corrections':{type:'string'},
-    'git-only':{type:'boolean'}, json:{type:'boolean'}, help:{type:'boolean', short:'h'}
+    'git-only':{type:'boolean'}, json:{type:'boolean'}, sha256:{type:'string'}, help:{type:'boolean', short:'h'}
   } });
   if (values.help || !positionals.length) { console.log(usage); return; }
   const [command, rawId] = positionals;
-  if (!['check','sync','archive','archives','export','rebase','recover','status'].includes(command) || positionals.length !== (['archive','export','rebase','recover','status'].includes(command) ? 2 : 1) ||
+  if (!['check','sync','archive','archives','export','rebase','recover','status','retire-sources'].includes(command) ||
+      positionals.length !== (['archive','export','rebase','recover','status','retire-sources'].includes(command) ? 2 : 1) ||
+      (command==='retire-sources' ? !/^[a-f0-9]{64}$/.test(values.sha256 ?? '') : values.sha256!==undefined) ||
       (values['git-only'] && command !== 'archives') ||
-      ((values['dry-run'] || values.settle) && command !== 'sync') || (values.settle && values['dry-run']) ||
+      (values['dry-run'] && !['sync','retire-sources'].includes(command)) ||
+      (values.settle && (command!=='sync' || values['dry-run'])) ||
       (['rebase','recover'].includes(command) !== Boolean(values.revision)) || (Boolean(values.models) !== Boolean(values.ledger)) ||
       ((values.ledger || values['asset-corrections']) && command !== 'export')) throw new Error(usage);
   const rawRoot = resolve(values['raw-root'] ?? join(repo,'raw'));
@@ -47,7 +52,8 @@ async function main() {
       readings:tree.readingPaths.size, assets:tree.assets.size, valid:true });
     return;
   }
-  const { selectRawSyncPlan, applyRawSync, archiveRawCard, listRawArchives, settleRawSync, rebaseRawCard, recoverRawOperation } = await import('./raw-sync.mjs');
+  const { selectRawSyncPlan, applyRawSync, archiveRawCard, listRawArchives, retireRawSources,
+    settleRawSync, rebaseRawCard, recoverRawOperation } = await import('./raw-sync.mjs');
   if (command === 'archives' && values['git-only']) {
     print(await listRawArchives({rawRoot}));
     return;
@@ -55,6 +61,14 @@ async function main() {
   const conn = connectRaw(resolve(values['private-root'] ?? join(repo,'.local/knowledge')));
   try {
     const stateDir = join(conn.root,'raw-sync');
+    if (command==='retire-sources') {
+      const bytes=readFileSync(resolve(rawId));
+      if (hash(bytes)!==values.sha256) throw new Error('退役清单文件摘要不符。');
+      const identity=await conn.rpc('raw-target');
+      print(await retireRawSources({identity,stateDir,manifest:JSON.parse(bytes),manifestSha256:values.sha256,
+        dryRun:values['dry-run'],rpc:conn.rpc}));
+      return;
+    }
     if (command === 'status' || command === 'recover') {
       const identity = await conn.rpc('raw-target');
       print(command === 'status' ? await conn.rpc('raw-status',{identity,op_id:rawId}) :

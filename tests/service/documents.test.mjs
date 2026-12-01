@@ -172,6 +172,18 @@ test("ambiguous native-container reordering fails before producing mutation step
   assert.throws(() => diffBlocks(before, markdownChunks("Second\n\nFirst")), { code: "unsupported_structure" });
 });
 
+test("a signed layout-preserving plan treats a later duplicate as new material", () => {
+  const before = [{...unit("a","Repeated"),parent:"doc"}, {...unit("b","Under"),parent:"layout"},
+    {...unit("c","Original"),parent:"layout"}];
+  const after=markdownChunks("Revised\n\nUnder\n\nOriginal\n\nRepeated");
+  assert.throws(()=>diffBlocks(before,after),{code:"unsupported_structure"});
+  const plan=diffBlocks(before,after,{preserveLayout:true});
+  assert.deepEqual(plan.assigned.slice(0,3),["a","b","c"]);
+  assert.deepEqual(plan.changes.map(({action,markdown})=>({action,markdown})),[
+    {action:"update",markdown:"Revised"},{action:"insert",markdown:"Repeated"},
+  ]);
+});
+
 async function interruptedRecovery(run) {
   const directory = mkdtempSync(join(tmpdir(), "cd-recover-interruption-"));
   const api = new Siyuan({ url: "http://127.0.0.1:6806", token: "fixture", dataDir: directory });
