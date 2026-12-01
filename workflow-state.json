@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "task_id": "0074-add-inversion-web-source",
-  "task_file": "tasks/0074-add-inversion-web-source.md",
+  "task_id": "0075-consolidate-inversion-web-source",
+  "task_file": "tasks/0075-consolidate-inversion-web-source.md",
   "phase": "complete",
   "updated_at": "2026-12-01",
-  "summary": "逆向思考卡片已收录 Munger Models 网页原文为第 2 版，旧快照和新旧链接均已通过离线核验。"
+  "summary": "逆向思考卡片已整合为一个网页原文入口，旧快照迁出卡片目录并通过离线读回。"
 }
