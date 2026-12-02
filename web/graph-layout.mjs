@@ -85,16 +85,16 @@ export function buildGraphLayout(data) {
   const nodes = (data?.nodes || []).map(n => ({ ...n, category: n.categories?.[0] || '未分类', count: 0 }));
   const byId = new Map(nodes.map(n => [n.id, n]));
   const adjacent = new Map(nodes.map(n => [n.id, []]));
-  const sources = new Map(nodes.map(n => [n.id, new Set()]));
+  const incomingSources = new Map(nodes.map(n => [n.id, new Set()]));
   const edges = (data?.edges || []).filter(e => e.source !== e.target && byId.has(e.source) && byId.has(e.target));
   for (const edge of edges) {
     adjacent.get(edge.source).push(edge);
     adjacent.get(edge.target).push(edge);
-    sources.get(edge.target).add(edge.source);
+    incomingSources.get(edge.target).add(edge.source);
   }
   let maxCount = 0;
   for (const node of nodes) {
-    node.count = sources.get(node.id).size;
+    node.count = incomingSources.get(node.id).size;
     maxCount = Math.max(maxCount, node.count);
   }
   // Reference counts span many articles. On a small citation scale, keep the same
@@ -108,18 +108,17 @@ export function buildGraphLayout(data) {
     node.big = node.count >= bigThreshold;
   }
   const categories = [...new Set(nodes.map(n => n.category))].sort(collator.compare);
-  return { nodes, edges, byId, adjacent, categories, coreThreshold, labelThreshold };
+  const hasEdge = (source, target) => incomingSources.get(target)?.has(source) ?? false;
+  return { nodes, edges, byId, adjacent, hasEdge, categories, coreThreshold, labelThreshold };
 }
 
 // D3 mutates its inputs. The reader and browser history keep stable string endpoints.
 export function createGraphSimulation(layout, width, height) {
   const nodes = layout.nodes.map(n => ({ ...n }));
   const byId = new Map(nodes.map(n => [n.id, n]));
-  const directions = new Map(nodes.map(n => [n.id, new Set()]));
-  for (const edge of layout.edges) directions.get(edge.source).add(edge.target);
   const links = layout.edges.map(edge => ({ edge, source: byId.get(edge.source), target: byId.get(edge.target),
     sameCategory: byId.get(edge.source).category === byId.get(edge.target).category,
-    reciprocal: directions.get(edge.target).has(edge.source), weight: edge.occurrences?.length || 1 }));
+    reciprocal: layout.hasEdge(edge.target, edge.source), weight: edge.occurrences?.length || 1 }));
   const groups = new Map(layout.categories.map((category, index) => {
     const angle = index / layout.categories.length * Math.PI * 2 - Math.PI / 2;
     return [category, { category, x: Math.cos(angle), y: Math.sin(angle), members: [],
@@ -150,7 +149,7 @@ export function createGraphSimulation(layout, width, height) {
   function restore(saved) {
     if (!saved || saved.width !== width || saved.height !== height || saved.nodes.length !== nodes.length ||
       saved.edges.length !== links.length || !saved.nodes.every(n => byId.get(n.id)?.category === n.category) ||
-      !saved.edges.every(([source, target]) => directions.get(source)?.has(target))) return false;
+      !saved.edges.every(([source, target]) => layout.hasEdge(source, target))) return false;
     for (const { id, x, y, vx, vy } of saved.nodes) Object.assign(byId.get(id), { x, y, vx, vy });
     sim.alpha(saved.alpha);
     return true;

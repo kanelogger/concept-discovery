@@ -62,6 +62,7 @@ test('D3 groups follow the measured ring, run the reference forces and never mut
   assert.equal(sim.force('charge').distanceMax(), 230);
   assert.equal(sim.force('collide').iterations(), 2);
   const linkForce = sim.force('link');
+  assert.deepEqual(links.map(link => link.reciprocal), [false, false]);
   assert.deepEqual(links.map(linkForce.distance()), [44, 170]);
   assert.deepEqual(links.map(linkForce.strength()), [0.4, 0.015]);
   assert.equal(sim.alphaDecay(), 0.026);

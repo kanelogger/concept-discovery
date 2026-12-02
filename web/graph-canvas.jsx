@@ -348,7 +348,7 @@ function createCanvas(element, tooltip, markerId, layout, positions, props) {
     return n ? { x: n.x, y: n.y, k: 1.5 } : null;
   }
   return {
-    getCamera: readCamera, cameraForNode,
+    getCamera: readCamera,
     dismissFocus(id, selectedEdge) {
       // Closing a dialog can itself focus the trigger, before our scheduled handback.
       returningFocus = true;
@@ -427,7 +427,6 @@ export const GraphCanvas = forwardRef(function GraphCanvas(props, ref) {
   useImperativeHandle(ref, () => ({
     getCamera: () => controller.current?.getCamera(),
     dismissFocus: (id, edge) => controller.current?.dismissFocus(id, edge),
-    cameraForNode: id => controller.current?.cameraForNode(id),
     focusNode: id => controller.current?.focusNode(id),
     reset: () => controller.current?.reset(),
   }), []);

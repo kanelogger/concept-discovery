@@ -1,10 +1,8 @@
 {
   "schema_version": 1,
-  "task_id": "0083-tencent-mobile-release",
-  "task_file": "tasks/0083-tencent-mobile-release.md",
-  "phase": "blocked",
+  "task_id": "0084-simplify-codebase",
+  "task_file": "tasks/0084-simplify-codebase.md",
+  "phase": "complete",
   "updated_at": "2026-12-02",
-  "summary": "257 张卡及窄屏列表已发布到腾讯云，正式源站两次读回通过。公网手机验收等待域名备案放行。",
-  "blockers": ["腾讯云备案订单仍在管局审核中，公网 HTTP 跳转拦截页，HTTPS 握手中断。"],
-  "next_actions": ["域名放行后在手机浏览器使用原站主账号登录 /cards，核对搜索、正文和插图。"]
+  "summary": "图谱布局和模拟共用一份引用索引，移除未使用的镜头方法转发。全仓检查、浏览器验证及独立审阅通过。"
 }
