@@ -1,6 +1,6 @@
 # 心理学
 
-人类判断的偏差与倾向（芒格 25 误判心理学）
+人类判断的偏差与倾向（芒格 25 误判心理学），以及人格与人际关系。
 
 ## 阅读顺序
 
@@ -48,3 +48,4 @@
 42. [规划谬误](<planning-fallacy/article.md>)
 43. [社会期许偏差](<social-desirability-bias/article.md>)
 44. [零风险偏差](<zero-risk-bias/article.md>)
+45. [自恋型人格障碍（NPD）](<narcissistic-personality-disorder/article.md>)

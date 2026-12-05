@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "task_id": "0084-simplify-codebase",
-  "task_file": "tasks/0084-simplify-codebase.md",
+  "task_id": "0085-add-npd-card",
+  "task_file": "tasks/0085-add-npd-card.md",
   "phase": "complete",
-  "updated_at": "2026-12-02",
-  "summary": "图谱布局和模拟共用一份引用索引，移除未使用的镜头方法转发。全仓检查、浏览器验证及独立审阅通过。"
+  "updated_at": "2026-12-05",
+  "summary": "新增心理学知识卡《自恋型人格障碍（NPD）》及九项术语释义，原稿校验、离线搜索与正文读回通过。"
 }
