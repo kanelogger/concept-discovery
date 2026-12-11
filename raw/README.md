@@ -10,11 +10,11 @@
 
 ## 从哪里开始
 
-学科导读覆盖 258 张知识卡。跨学科卡可在多份导读中出现。各卡的图片放在相应目录的 `assets/` 中。
+学科导读覆盖 259 张知识卡。跨学科卡可在多份导读中出现。各卡的图片放在相应目录的 `assets/` 中。
 
 | 学科 | 收录 |
 | --- | ---: |
-| [元认知与思维方法论](<metacognition-and-thinking-methods/README.md>) | 39 |
+| [元认知与思维方法论](<metacognition-and-thinking-methods/README.md>) | 40 |
 | [心理学](<psychology/README.md>) | 45 |
 | [数学与统计学](<mathematics-and-statistics/README.md>) | 21 |
 | [微观经济学](<microeconomics/README.md>) | 23 |
@@ -26,7 +26,7 @@
 | [投资学与金融学](<investing-and-finance/README.md>) | 9 |
 | [会计学](<accounting/README.md>) | 11 |
 | [法学与政治学](<law-and-politics/README.md>) | 13 |
-| [历史学与哲学](<history-and-philosophy/README.md>) | 13 |
+| [历史学与哲学](<history-and-philosophy/README.md>) | 14 |
 | [投资原则与品格](<investment-principles-and-character/README.md>) | 5 |
 
 ## 新建一张卡

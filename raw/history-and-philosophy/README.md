@@ -17,3 +17,4 @@
 11. [进化认识论](<evolutionary-epistemology/article.md>)
 12. [帝国兴衰周期](<rise-and-fall-of-empires/article.md>)
 13. [生存者偏差（历史视角）](<survivorship-bias-historical-perspective/article.md>)
+14. [自明性](<../metacognition-and-thinking-methods/self-evidence/article.md>)

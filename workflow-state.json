@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "task_id": "0086-remove-unused-code",
-  "task_file": "tasks/0086-remove-unused-code.md",
+  "task_id": "0087-add-self-evidence-card",
+  "task_file": "tasks/0087-add-self-evidence-card.md",
   "phase": "complete",
   "updated_at": "2026-12-11",
-  "summary": "清理已退役的思源、生命周期守护进程、Git删除账本与过渡期编译遗留代码，并简化现役模块与测试。"
+  "summary": "新增「自明性」知识卡，同步元认知与思维方法论及历史学与哲学两级导读并通过原稿与临时内容包校验。"
 }

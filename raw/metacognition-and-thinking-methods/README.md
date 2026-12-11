@@ -43,3 +43,4 @@
 37. [萨根标准](<sagans-standard/article.md>)
 38. [六顶思考帽](<six-thinking-hats/article.md>)
 39. [茨维基盒](<zwicky-box/article.md>)
+40. [自明性](<self-evidence/article.md>)
