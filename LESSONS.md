@@ -6,9 +6,9 @@
 
 同一份 Markdown 可能已经发布到两个知识库，两个库给同一张卡分配的公开 ID、段落书签和历史关系可以不同。更新已有站点时，从独立核准的目标库上一版逐项读回这些记录；原稿负责当前正文。用同名卡、不同 ID 和不同历史的两份真实 SQLite 比对，再以正式版独有卡检验补读、图片与外部书签能否继续打开。[独立运行验收](tasks/0082-standalone-raw-reader.md)
 
-历史库存要能识别整条记录消失。只检查单条摘要、版本连续性或外键时，删除某个独立来源的全部版本仍可能通过。冻结时从既有库单独记录每类已发记录的 ID 和摘要，后续编译再与上一版库存对照。核对旧书签还须保留所指文档、块锚点及补读父卡；仅比较卡 ID 会漏掉“仍能打开、却跳错位置”的回归。[离线发布包回归](tests/tooling/build-content.test.mjs)
+历史库存要能识别整条记录消失。只检查单条摘要、版本连续性或外键时，删除某个独立来源的全部版本仍可能通过。冻结时从既有库单独记录每类已发记录的 ID 和摘要，后续编译再与上一版库存对照。核对旧书签还须保留所指文档、块锚点及补读父卡；仅比较卡 ID 会漏掉“仍能打开、却跳错位置”的回归。[离线发布包回归](https://github.com/kanelogger/concept-discovery/blob/5e678dbef226eb2f3a182362b72274242839efeb/tests/tooling/build-content.test.mjs)
 
-冻结活动库时，对每份公开投影分别做末轮读回。父卡列表中最大的更新时间可能保持不变，补读自身的更新时间却已改变。对容器副本取证时，也须让读取进程与已核实的应用共享回环网络，并从该副本只读挂载读取令牌。[冻结前后投影和副本身份回归](tests/tooling/freeze-content-inputs.test.mjs)
+冻结活动库时，对每份公开投影分别做末轮读回。父卡列表中最大的更新时间可能保持不变，补读自身的更新时间却已改变。对容器副本取证时，也须让读取进程与已核实的应用共享回环网络，并从该副本只读挂载读取令牌。[冻结前后投影和副本身份回归](https://github.com/kanelogger/concept-discovery/blob/5e678dbef226eb2f3a182362b72274242839efeb/tests/tooling/freeze-content-inputs.test.mjs)
 
 重复抓取同一网页时，新的获取时间会改变 Markdown 文件哈希。用同一出处的正文和归属字段判断是否需要新快照，复用时保存已有获取时间。若写入在卡片引用更新前中断，只有正文和旁注均与计划一致时才复用已落盘文件。[收录原文回归](tests/tooling/import-concept-source.test.mjs)
 
@@ -20,7 +20,7 @@
 
 - **触发条件与影响**　测试验证单卡草稿保存后保留了既有正文或理解；直接拿创建请求的 Markdown 与持久化结果比较，会将思源正常规范化空行误判为正文丢失。
 - **纠正方法与适用范围**　应用完成初次保存后读回正文，以生成前确实持久化的 Markdown 作为比较基线。对允许规范化的格式比较正文语义，对必须保留的人工原句继续精确检查，保存结果由独立读回确认。
-- **证据**　[任务 0016 的失败与修正](https://github.com/kanelogger/concept-discovery/blob/a8ae5848d2310081dad5007b75a4616354210446/tasks/0016-lightweight-wiki.md#失败与修正)记录了误报、读回及回归结果，[桌面浏览器回归](tests/browser/critical.spec.mjs)保留保存前后正文检查。
+- **证据**　[任务 0016 的失败与修正](https://github.com/kanelogger/concept-discovery/blob/a8ae5848d2310081dad5007b75a4616354210446/tasks/0016-lightweight-wiki.md#失败与修正)记录了误报、读回及回归结果，[桌面浏览器回归](https://github.com/kanelogger/concept-discovery/blob/5e678dbef226eb2f3a182362b72274242839efeb/tests/browser/critical.spec.mjs)保留保存前后正文检查。
 
 ## 接入检查从仓库实际入口核对来源
 
@@ -53,7 +53,7 @@
 
 - **触发条件与影响**　将思源冷备恢复到另一套宿主目录时，只修改内核地址。应用从恢复库读取卡片成功，维护进程仍可能沿持久化的绝对路径访问原库的文件和回执。
 - **纠正方法与适用范围**　切换流量前同时核对内核地址、工作区和操作目录。恢复到新目录的验收应确保维护进程直接读取恢复侧文件，并通过原库目录隔离验证。
-- **证据**　[隔离思源冷备恢复回归](tests/service/card-lifecycle-integration.mjs)。
+- **证据**　[隔离思源冷备恢复回归](https://github.com/kanelogger/concept-discovery/blob/5e678dbef226eb2f3a182362b72274242839efeb/tests/service/card-lifecycle-integration.mjs)。
 
 <!-- kane-agent-harness:begin lessons/lessons -->
 ## 通用问题清单
@@ -181,30 +181,30 @@
 
 ## 查询回执与写者共用实例锁
 
-状态命令核实时也会发布回执。先判断锁文件是否存在，再异步读回内容，会让查询与写者同时更新同一操作。状态核对、结算及首次写前探测需在同一把实例锁内重读回执。锁忙时查询返回已落盘状态，结算保留尚不可判断的操作。用两个客户端交错核对，等待较早的调用返回后再验证最终回执与实际写入次数。[回执并发回归](tests/service/receipt-lock.test.mjs)
+状态命令核实时也会发布回执。先判断锁文件是否存在，再异步读回内容，会让查询与写者同时更新同一操作。状态核对、结算及首次写前探测需在同一把实例锁内重读回执。锁忙时查询返回已落盘状态，结算保留尚不可判断的操作。用两个客户端交错核对，等待较早的调用返回后再验证最终回执与实际写入次数。[回执并发回归](https://github.com/kanelogger/concept-discovery/blob/5e678dbef226eb2f3a182362b72274242839efeb/tests/service/receipt-lock.test.mjs)
 
 
 ## 中断转换的写后证据必须由写入方记录
 
-回执查询能确认文档的标题和可见正文，但这两个值相同的不同修订仍可能有不同的原生块或元数据。确认中断操作时应使用原写入持锁期间落盘的修订和可用的原生签名。回归可在丢失最后一个响应后只修改一项原生属性，让可见内容保持相同，再从查询、结算、重试和恢复分别验证该修改仍在。[真实内核回归](tests/service/raw-admin-integration.mjs)
+回执查询能确认文档的标题和可见正文，但这两个值相同的不同修订仍可能有不同的原生块或元数据。确认中断操作时应使用原写入持锁期间落盘的修订和可用的原生签名。回归可在丢失最后一个响应后只修改一项原生属性，让可见内容保持相同，再从查询、结算、重试和恢复分别验证该修改仍在。[真实内核回归](https://github.com/kanelogger/concept-discovery/blob/5e678dbef226eb2f3a182362b72274242839efeb/tests/service/raw-admin-integration.mjs)
 
-整篇保存与转换遵循同一条规则。思源子块的 `av-names` 等原生属性可在根 Kramdown 和文档修订均不变时独立变化。测试只改根属性会漏掉这类覆盖。将旧回执标为待核后，还要测试当前文档已回到写前原状和原操作本来就是空操作两种重放，逐字比较原回执。写前检查点只供同一冻结操作续跑，不能用来证明写后结果。[保存、恢复和重放反例](tests/service/receipt-lock.test.mjs)
+整篇保存与转换遵循同一条规则。思源子块的 `av-names` 等原生属性可在根 Kramdown 和文档修订均不变时独立变化。测试只改根属性会漏掉这类覆盖。将旧回执标为待核后，还要测试当前文档已回到写前原状和原操作本来就是空操作两种重放，逐字比较原回执。写前检查点只供同一冻结操作续跑，不能用来证明写后结果。[保存、恢复和重放反例](https://github.com/kanelogger/concept-discovery/blob/5e678dbef226eb2f3a182362b72274242839efeb/tests/service/receipt-lock.test.mjs)
 
 ## 线上副本核对结束后重新验证 Git 头
 
-删除任务的原稿分支和权威账本分别推送。即使确认凭证绑定了完整 Git 提交，线上清单的异步读取期间仍可能有独立提交。故障注入应在最后一次线上清单读取中推送无关卡片的更新，验证过期预览不会签入删除决定。签名权威账本的租约只保护其所在分支。[删除批次并发回归](tests/service/database-card-worker.test.mjs)
+删除任务的原稿分支和权威账本分别推送。即使确认凭证绑定了完整 Git 提交，线上清单的异步读取期间仍可能有独立提交。故障注入应在最后一次线上清单读取中推送无关卡片的更新，验证过期预览不会签入删除决定。签名权威账本的租约只保护其所在分支。[删除批次并发回归](https://github.com/kanelogger/concept-discovery/blob/5e678dbef226eb2f3a182362b72274242839efeb/tests/service/database-card-worker.test.mjs)
 
-合并多张卡的导出补丁时，冻结每条写入的预期字节，再对照实际候选。仅看 Git 差异会漏掉本应写入却未进入候选的普通卡。线上清理结束后，以最后读回的可信主分支核查待删目标和同批普通卡，即使某张卡的导出字节恰好未变。已发布候选丢失本地引用时，可以用精确父提交和主分支祖先关系重建原引用并继续读回。[候选遗漏和中断回归](tests/service/database-card-worker.test.mjs)
+合并多张卡的导出补丁时，冻结每条写入的预期字节，再对照实际候选。仅看 Git 差异会漏掉本应写入却未进入候选的普通卡。线上清理结束后，以最后读回的可信主分支核查待删目标和同批普通卡，即使某张卡的导出字节恰好未变。已发布候选丢失本地引用时，可以用精确父提交和主分支祖先关系重建原引用并继续读回。[候选遗漏和中断回归](https://github.com/kanelogger/concept-discovery/blob/5e678dbef226eb2f3a182362b72274242839efeb/tests/service/database-card-worker.test.mjs)
 
 
 ## 原稿引用同时存在于工作区和 Git 暂存区
 
-一次本地操作既删文件又暂存结果时，工作区的附件引用可能与即将提交的引用不同。曾用合成卡将新引用暂存，再把工作区正文改回原样，只扫描工作区会漏掉这个依赖。复制给站主的删稿命令现在持有 Git 索引锁，分别在工作区和暂存树重新计算计划，核对一致后才写入。其他文件已暂存的修改会保留。[本地删除命令回归](tests/tooling/manual-original.test.mjs)
+一次本地操作既删文件又暂存结果时，工作区的附件引用可能与即将提交的引用不同。曾用合成卡将新引用暂存，再把工作区正文改回原样，只扫描工作区会漏掉这个依赖。复制给站主的删稿命令现在持有 Git 索引锁，分别在工作区和暂存树重新计算计划，核对一致后才写入。其他文件已暂存的修改会保留。[本地删除命令回归](https://github.com/kanelogger/concept-discovery/blob/5e678dbef226eb2f3a182362b72274242839efeb/tests/tooling/manual-original.test.mjs)
 
 
 ## 提前批次中断后按原操作续跑
 
-四小时到期条件用于决定何时开始一项新删除。生产合成卡在提前批次中已签决，绑定目录的权限错误中断了最终回执。常驻服务重启后应按同一库、文档、冻结计划和原提交继续这项操作；同批尚未开始的卡仍按各自的边界处理。对绑定文件直接读取并区分不存在与无权限，可避免把不可读状态误判为空库。[早期批次重启回归](tests/service/database-card-worker.test.mjs) · [绑定读取回归](tests/tooling/raw-sync.test.mjs)
+四小时到期条件用于决定何时开始一项新删除。生产合成卡在提前批次中已签决，绑定目录的权限错误中断了最终回执。常驻服务重启后应按同一库、文档、冻结计划和原提交继续这项操作；同批尚未开始的卡仍按各自的边界处理。对绑定文件直接读取并区分不存在与无权限，可避免把不可读状态误判为空库。[早期批次重启回归](https://github.com/kanelogger/concept-discovery/blob/5e678dbef226eb2f3a182362b72274242839efeb/tests/service/database-card-worker.test.mjs) · [绑定读取回归](https://github.com/kanelogger/concept-discovery/blob/5e678dbef226eb2f3a182362b72274242839efeb/tests/tooling/raw-sync.test.mjs)
 
 
 ## 离线镜像交付要核对目标 daemon 和实际程序

@@ -1,4 +1,4 @@
-import { fail, validBlockID } from '../lib/read-contract.mjs';
+import { fail } from '../lib/read-contract.mjs';
 import { readSession } from './auth-http.mjs';
 import { validPreviewId, validShareToken } from './card-share-store.mjs';
 import { defaultCover, describePreview, readShareCover } from './card-share-preview.mjs';
@@ -106,16 +106,13 @@ function signatureUrl(value, origin, expectedPath) {
   }
 }
 
-export function cardShareRoutes({ legacyCardInfo, activeMain, authStore, dispatch, origin, json, readAsset, send, wechatShare, getShareMaterial }) {
+export function cardShareRoutes({ activeMain, authStore, dispatch, origin, json, readAsset, send, wechatShare, getShareMaterial }) {
   const shares = authStore?.shares;
   const toUrl = (token, preview) => `${origin}${sharePath(preview)}#${token}`;
   const describe = preview => preview ? describePreview(preview, origin) : null;
   const cardInfo = async id => {
-    if (activeMain) {
-      const info = await activeMain(id);
-      return info && !shares?.fencedForDeletion(info.id) ? info : null;
-    }
-    return legacyCardInfo(id);
+    const info = await activeMain(id);
+    return info && !shares?.fencedForDeletion(info.id) ? info : null;
   };
   const publicActive = async id => {
     const info = await cardInfo(id).catch(() => fail('share_unavailable', '暂时无法读取分享。'));
@@ -213,16 +210,14 @@ export function cardShareRoutes({ legacyCardInfo, activeMain, authStore, dispatc
     };
     requireOwner();
     const [, ref, suggestedCover] = management;
-    let id = ref;
-    if (activeMain) {
-      let decoded;
-      try { decoded = decodeURIComponent(ref); }
-      catch { fail('invalid_input', '需要有效的知识卡 ID。'); }
-      const info = await cardInfo(decoded);
-      if (info) id = info.id;
-      else if (req.method === 'DELETE' && !suggestedCover && shares.hasCard(decoded)) id = decoded;
-      else fail('not_found', '知识卡不存在或已归档。');
-    } else if (!validBlockID(id)) fail('invalid_input', '需要有效的知识卡 ID。');
+    let decoded;
+    try { decoded = decodeURIComponent(ref); }
+    catch { fail('invalid_input', '需要有效的知识卡 ID。'); }
+    const info = await cardInfo(decoded);
+    let id;
+    if (info) id = info.id;
+    else if (req.method === 'DELETE' && !suggestedCover && shares.hasCard(decoded)) id = decoded;
+    else fail('not_found', '知识卡不存在或已归档。');
     if (suggestedCover) {
       if (req.method !== 'GET') return false;
       const info = await cardInfo(id);
@@ -246,7 +241,7 @@ export function cardShareRoutes({ legacyCardInfo, activeMain, authStore, dispatc
         if (card.id !== id || card.anchor) fail('not_found', '知识卡不存在或已归档。');
         const content = await snapshot(card, origin, readAsset);
         if (res.destroyed) return true;
-        if (activeMain && (await cardInfo(id))?.id !== id) fail('not_found', '知识卡不存在或已归档。');
+        if ((await cardInfo(id))?.id !== id) fail('not_found', '知识卡不存在或已归档。');
         requireOwner();
         token = shares.createWithPreview(id, generation, content, withCover(getShareMaterial({ ...info, title: card.title })));
         if (!token) fail('share_conflict', '分享链接已变更，请重新打开分享面板。');

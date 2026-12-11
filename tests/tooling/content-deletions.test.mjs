@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { hash } from '../../lib/read-contract.mjs';
-import { buildContent } from '../../scripts/build-content.mjs';
+import { buildRawContent } from '../../scripts/build-raw-content.mjs';
 import { contentDeletionsCommand } from '../../scripts/content-deletions.mjs';
 
 test('owner-side deletions import the existing list and append only hidden primary IDs atomically', t => {
@@ -13,18 +13,17 @@ test('owner-side deletions import the existing list and append only hidden prima
   const libraryId = 'offline-deletions';
   const directory = join(root, 'release');
   const rawRoot = join(root, 'raw');
-  for (const [id, state] of [['active', ''], ['hidden', 'status: archived\n'], ['second-hidden', 'status: archived\n']]) {
+  const documents = {}, updated = '20261126080000';
+  for (const [id, state, aliases] of [['active', '', []], ['hidden', 'status: archived\n', ['old-hidden-alias']], ['second-hidden', 'status: archived\n', []]]) {
     const folder = join(rawRoot, '测试', id);
     mkdirSync(folder, {recursive:true});
-    writeFileSync(join(folder, 'article.md'), '---\nname: '+id+'\n'+state+'---\n\n## 核心理解\n\n测试。\n');
+    const text = '---\nname: '+id+'\n'+state+'---\n\n## 核心理解\n\n测试。\n';
+    writeFileSync(join(folder, 'article.md'), text);
+    documents[id] = { updated, rawSha256: hash(text), anchors: {}, aliases };
   }
-  const metadataFile = join(root, 'metadata.json'), baselineFile = join(root, 'history.json');
-  const updated = '20261126080000';
-  writeFileSync(metadataFile, JSON.stringify({version:1,libraryId,cards:{active:{id:'active',updated},
-    hidden:{id:'hidden',updated,aliases:['old-hidden-alias']},'second-hidden':{id:'second-hidden',updated}},
-    readings:{},history:{sources:{},proposals:{},events:{}}}));
-  writeFileSync(baselineFile, JSON.stringify({version:1,libraryId,sources:[],proposals:[],events:[]}));
-  buildContent({rawRoot, metadataFile, baselineFile, output:directory});
+  writeFileSync(join(rawRoot, '.sync.json'), JSON.stringify({version:1, identity:libraryId}));
+  writeFileSync(join(rawRoot, '.bookmarks.json'), JSON.stringify({version:1, libraryId, documents, retiredSourceIds:[]}));
+  buildRawContent({rawRoot, output:directory});
   const seed = join(root, 'seed.json');
   const seedBytes = JSON.stringify({version:1, libraryId, deletedIds:['older']});
   writeFileSync(seed, seedBytes);

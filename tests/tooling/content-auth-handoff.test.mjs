@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
-import { buildContent } from '../../scripts/build-content.mjs';
+import { buildRawContent } from '../../scripts/build-raw-content.mjs';
 import { contentAuthCommand } from '../../scripts/content-auth-admin.mjs';
 import { handoffContentAuth, openAuthIdentityVerifier } from '../../lib/content-auth-handoff.mjs';
 import { initializeAuthStore, openAuthStore } from '../../server/auth-store.mjs';
@@ -24,20 +24,21 @@ async function fixture(t) {
   mkdirSync(join(folder,'assets'),{recursive:true});
   mkdirSync(join(rawRoot,'示例','archived'));
   mkdirSync(controlDirectory);
+  const keepArticle = '---\nname: 保留卡\n---\n\n## 核心理解\n\n![共享](assets/shared.png)\n';
+  const archivedArticle = '---\nname: 归档卡\nstatus: archived\n---\n\n## 核心理解\n\n归档内容。\n';
   writeFileSync(join(folder,'assets','shared.png'),shared);
-  writeFileSync(join(folder,'article.md'),'---\nname: 保留卡\n---\n\n## 核心理解\n\n![共享](assets/shared.png)\n');
-  writeFileSync(join(rawRoot,'示例','archived','article.md'),'---\nname: 归档卡\nstatus: archived\n---\n\n## 核心理解\n\n归档内容。\n');
+  writeFileSync(join(folder,'article.md'),keepArticle);
+  writeFileSync(join(rawRoot,'示例','archived','article.md'),archivedArticle);
   function json(path,data) {
     const bytes = JSON.stringify(data);
     writeFileSync(path,bytes);
     return sha(bytes);
   }
-  const metadataFile = join(root,'meta.json'), baselineFile = join(root,'baseline.json');
-  json(metadataFile,{version:1,libraryId,cards:{keep:{id:'keep',updated:'20261126080000'},
-    archived:{id:'archived',updated:'20261126080000',aliases:['old-archive-alias']}},
-    readings:{},history:{sources:{},proposals:{},events:{}}});
-  json(baselineFile,{version:1,libraryId,sources:[],proposals:[],events:[]});
-  const manifest = buildContent({rawRoot,metadataFile,baselineFile,output:directory});
+  json(join(rawRoot,'.sync.json'),{version:1,identity:libraryId});
+  json(join(rawRoot,'.bookmarks.json'),{version:1,libraryId,retiredSourceIds:[],documents:{
+    keep:{updated:'20261126080000',rawSha256:sha(keepArticle),anchors:{},aliases:[]},
+    archived:{updated:'20261126080000',rawSha256:sha(archivedArticle),anchors:{},aliases:['old-archive-alias']}}});
+  const manifest = buildRawContent({rawRoot,output:directory});
   const asset = join(directory,manifest.files.find(f=>f.path.startsWith('assets/')).path);
   await initializeAuthStore({databasePath},credentials);
   const store = openAuthStore({databasePath});

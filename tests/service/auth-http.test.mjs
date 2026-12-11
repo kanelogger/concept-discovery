@@ -1,8 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { agentToken, authHTTPSFixture, card, fragment, owner } from "./auth-https-fixture.mjs";
-import { createApp } from "../../server/app.mjs";
-import { openCardLifecycleTasks } from "../../scripts/card-lifecycle-tasks.mjs";
+import { createReaderApp } from "../../server/reader-http.mjs";
 
 const navigation = {
   "Sec-Fetch-Dest": "document",
@@ -14,68 +13,32 @@ const auth = { Authorization: "Bearer " + agentToken };
 const sessionCookie = response => response.headers["set-cookie"].find(value => value.startsWith("__Host-cd-session="));
 
 test("production fails closed if the authentication mode and store do not match the canonical source", () => {
-  const options = { api: {}, agentToken, publicUrl: "https://test.invalid" };
-  assert.throws(() => createApp(options));
-  assert.throws(() => createApp({ ...options, authMode: "local" }));
-  assert.throws(() => createApp({ ...options, authMode: "required" }));
+  const options = { contentReader: {}, agentToken, publicUrl: "https://test.invalid" };
+  assert.throws(() => createReaderApp({ agentToken, publicUrl: "https://test.invalid" }));
+  assert.throws(() => createReaderApp(options));
+  assert.throws(() => createReaderApp({ ...options, authMode: "local" }));
+  assert.throws(() => createReaderApp({ ...options, authMode: "required" }));
 });
 
-test("lifecycle confirmation requires an owner session, canonical Origin, live preview and purge password", async t => {
-  let time = Date.now();
-  const tasks = openCardLifecycleTasks(":memory:", { now:() => time });
-  t.after(() => tasks.close());
-  const syncSummary={enabled:true,nextBatchAt:1795564800000,pendingCount:1,
-    issues:[{rawId:"synthetic-card",code:"git_content_conflict"}]};
-  const app = await authHTTPSFixture({ lifecycle:{ ...tasks,
-    syncStatus:() => syncSummary,
-    preview:(ownerId, plan) => tasks.preview(ownerId, { ...plan, library:"synthetic-library" }) } });
-  t.after(() => app.close());
-  const post = (path, data, headers = {}) => app.request(path, { method:"POST", data, headers:{ Origin:app.url, ...headers } });
-  const login = await post("/api/session/login", owner);
-  const Cookie = sessionCookie(login).split(";")[0];
-  const url = "/api/card-lifecycle";
-  assert.equal((await app.request(`${url}/sync-status`)).status,401);
-  assert.equal((await app.request(`${url}/sync-status`,{headers:auth})).status,401);
-  assert.deepEqual((await app.request(`${url}/sync-status`,{headers:{Cookie}})).json().data,syncSummary);
-  const preview = async () => (await post(`${url}/preview`, { action:"purge", id:"synthetic-card" }, { Cookie })).json().data;
-  const expired = await preview();
-  time += 5 * 60_000;
-  const current = await preview();
-  const input = { id:current.id, password:owner.password };
-  for (const [body, headers, expected] of [
-    [input, {}, 401], [input, { ...auth, Cookie }, 401], [input, { Cookie, Origin:"https://untrusted.invalid" }, 403],
-    [{...input, id:expired.id}, { Cookie }, 400], [{...input, password:"wrong"}, { Cookie }, 401],
-  ]) {
-    assert.equal((await post(`${url}/confirm`, body, headers)).status, expected);
-    assert.equal(tasks.next(), null);
-    assert.deepEqual(app.calls, []);
-  }
-  const responses = await Promise.all([post(`${url}/confirm`, input, { Cookie }), post(`${url}/confirm`, input, { Cookie })]);
-  assert.deepEqual(responses.map(response => response.status), [200, 200]);
-  assert.deepEqual(responses[0].json().data, responses[1].json().data);
-  assert.equal(tasks.next().id, current.id);
-  tasks.update(current.id, "complete", { step:"synthetic-readback" });
-  assert.equal(tasks.next(), null);
-  assert.deepEqual(app.calls, []);
-});
-
-test("a recovery gate closes direct cards, archives and sharing before session or kernel reads", async t => {
+test("a recovery gate closes direct cards and sharing before session or content reads", async t => {
   let ready = true;
-  const app = await authHTTPSFixture({requireLifecycleReadiness:true,lifecycle:{ready:()=>({ready})}});
+  const app = await authHTTPSFixture({ contentApproval: { assertReady() {
+    if (!ready) throw Object.assign(new Error("closed"), { code: "content_unavailable" });
+  } } });
   t.after(()=>app.close());
   const login = await app.request("/api/session/login",{method:"POST",data:owner,headers:{Origin:app.url}});
   const Cookie = sessionCookie(login).split(";")[0];
   ready = false;
-  for (const path of ["/api/readiness", "/cards", "/cards/"+card.id, "/archives", "/share", "/api/card-lifecycle/archives"]) {
+  for (const path of ["/api/readiness", "/cards", "/cards/"+card.id, "/share"]) {
     const response = await app.request(path,{headers:{Cookie}});
     assert.equal(response.status,503,path);
-    assert.equal(response.json().error.code,"lifecycle_unavailable",path);
+    assert.equal(response.json().error.code,"content_unavailable",path);
   }
   assert.deepEqual(app.calls,[]);
   assert.equal((await app.request("/api/status")).status,200);
   ready = true;
   assert.equal((await app.request("/api/readiness")).status,200);
-  assert.equal((await app.request("/archives",{headers:{Cookie}})).status,200);
+  assert.equal((await app.request("/cards",{headers:{Cookie}})).status,200);
 });
 
 test("required HTTPS authentication gates private routes and leaves Agent authorization read-only", async t => {
@@ -161,7 +124,7 @@ test("login normalizes unsafe return targets and rejects expired sessions", asyn
   const app = await authHTTPSFixture();
   t.after(() => app.close());
   const login = target => app.request("/api/session/login", { method: "POST", data: { ...owner, target }, headers: { Origin: app.url } });
-  const unsafe = ["https://other.invalid/cards", "//other.invalid/cards", "/\\other.invalid/cards", "/assets/private", "/cards\n", "/cards/%0a"];
+  const unsafe = ["https://other.invalid/cards", "//other.invalid/cards", "/\\other.invalid/cards", "/assets/private", "/archives", "/cards\n", "/cards/%0a"];
   let latestSession;
   for (const target of unsafe) {
     const signedIn = await login(target);

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "task_id": "0085-add-npd-card",
-  "task_file": "tasks/0085-add-npd-card.md",
+  "task_id": "0086-remove-unused-code",
+  "task_file": "tasks/0086-remove-unused-code.md",
   "phase": "complete",
-  "updated_at": "2026-12-05",
-  "summary": "新增心理学知识卡《自恋型人格障碍（NPD）》及九项术语释义，原稿校验、离线搜索与正文读回通过。"
+  "updated_at": "2026-12-11",
+  "summary": "清理已退役的思源、生命周期守护进程、Git删除账本与过渡期编译遗留代码，并简化现役模块与测试。"
 }

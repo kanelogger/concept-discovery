@@ -67,16 +67,6 @@ environment:
       side_effects: [覆盖被忽略的 web/generated 构建产物]
       verification_scope: 核对前端资产与构建清单，浏览器交互另验
       failure_handling: 修复构建错误后重跑；不手改生成文件
-    build_content:
-      run: npm run build:content
-      working_directory: .
-      definition_source: package.json
-      script: build:content
-      implementation_sources: [scripts/build-content.mjs, lib/content-cards.mjs, lib/content-materials.mjs, lib/content-store.mjs, lib/content-views.mjs]
-      prerequisites: [Node.js 24.7+ 及内置 FTS5 trigram, 显式原稿目录与同库冻结输入, 新的私有输出路径]
-      side_effects: [在新目录生成内容 SQLite、哈希附件和清单]
-      verification_scope: 离线身份、历史完整性、编译与本地读回；公网切换另验
-      failure_handling: 保留已有发布包，按报告核对冻结的原稿、版本化元数据及历史输入
     start_shadow:
       run: npm run start:shadow
       working_directory: .
@@ -232,7 +222,7 @@ environment:
       source: deploy/compose.ui-overlap.yaml
     - name: CONCEPT_PREVIOUS_UI_DIR
       purpose: 站点读取上一版程序分包的可选目录
-      source: deploy/compose.ui-overlap.yaml；server/app.mjs
+      source: deploy/compose.ui-overlap.yaml；server/reader-http.mjs
     - name: CONCEPT_PORT
       purpose: 容器的宿主回环端口
       source: deploy/compose.content.yaml

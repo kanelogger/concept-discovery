@@ -1,7 +1,7 @@
 import { isIP } from 'node:net';
 import { fail } from '../lib/read-contract.mjs';
 
-export const isReadingPage = (path) => ['/', '/wiki', '/scenarios', '/graph', '/archives'].includes(path) || /^\/cards(?:\/[^/]+(?:\/edit)?)?$/.test(path);
+export const isReadingPage = (path) => ['/', '/wiki', '/scenarios', '/graph'].includes(path) || /^\/cards(?:\/[^/]+(?:\/edit)?)?$/.test(path);
 
 export function safeReadingTarget(value, origin) {
   if (typeof value !== 'string' || value.length > 4096 || !value.startsWith('/') || value.startsWith('//') || /[\\\x00-\x1f\x7f#]/.test(value)) return '/cards';
@@ -33,10 +33,6 @@ function clientAddress(req, trustedProxyAddress) {
   const forwarded = req.headers['x-concept-client-ip'];
   if (trustedProxyAddress && remote === trustedProxyAddress.replace(/^::ffff:/, '') && typeof forwarded === 'string' && isIP(forwarded)) return forwarded;
   return remote ?? 'unknown';
-}
-
-export function confirmSessionPassword(req, store, { publicId, password, trustedProxyAddress }) {
-  return store.verifySessionPassword({ token:sessionToken(req), publicId, password, source:clientAddress(req, trustedProxyAddress) });
 }
 
 const errors = {

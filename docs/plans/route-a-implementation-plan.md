@@ -8,9 +8,9 @@
 
 以读者遇到等待的网址和登录状态为主样本，另用已登录的 `/cards` 首屏 20 条结果作对照。每组在同一设备、浏览器、网络和站点版本做 **5 次冷访和 5 次正常二访**。每对测量从空 HTTP 缓存开始，保留有效会话并启用缓存；二访在同一浏览器会话中新开标签页输入原地址。同时记录是否复用连接。浏览器关闭请求拦截，强制刷新与 SPA 返回另记。
 
-从开始导航计时，直到首批卡片或目标正文可读。瀑布按时间顺序记录 DNS、TCP、TLS、HTML 首字节、JS/CSS 下载与执行、`/api/session`、业务 API 和数据返回后的渲染。报告每次的内容可读时间、FCP、LCP、实际编码字节及各组中位数。并行请求按关键路径归因。代理等待明显时，再用同一请求的 Nginx 和应用记录区分代理子请求、Node 就绪检查和业务处理。配置中的 2 秒和 4 秒是超时上限。交付冷访/二访对照表和脱敏瀑布摘要，移除 Cookie、认证头、分享凭证及私人正文。[旧代理配置](../../deploy/nginx-lifecycle-gate.conf) · [HTTP 入口](../../server/app.mjs)
+从开始导航计时，直到首批卡片或目标正文可读。瀑布按时间顺序记录 DNS、TCP、TLS、HTML 首字节、JS/CSS 下载与执行、`/api/session`、业务 API 和数据返回后的渲染。报告每次的内容可读时间、FCP、LCP、实际编码字节及各组中位数。并行请求按关键路径归因。代理等待明显时，再用同一请求的 Nginx 和应用记录区分代理子请求、Node 就绪检查和业务处理。配置中的 2 秒和 4 秒是超时上限。交付冷访/二访对照表和脱敏瀑布摘要，移除 Cookie、认证头、分享凭证及私人正文。[旧代理配置](../../deploy/nginx-lifecycle-gate.conf) · [HTTP 入口](https://github.com/kanelogger/concept-discovery/blob/5e678dbef226eb2f3a182362b72274242839efeb/server/app.mjs)
 
-已有本机产物的入口静态依赖和 CSS 共 **743,599 字节**，计入列表分包后为 **1,237,493 字节**，逐文件用 Brotli 级别 9 离线压缩后合计 **374,062 字节**。线上是否已有压缩、浏览器实际下载哪些文件及下载是否主导等待，以本轮实测为准。现有性能夹具使用回环地址、本地认证和合成内核，适合对照列表或图谱渲染。[前端构建](../../scripts/build-web.mjs) · [已有性能夹具](../../tests/performance/cards-graph.mjs)
+已有本机产物的入口静态依赖和 CSS 共 **743,599 字节**，计入列表分包后为 **1,237,493 字节**，逐文件用 Brotli 级别 9 离线压缩后合计 **374,062 字节**。线上是否已有压缩、浏览器实际下载哪些文件及下载是否主导等待，以本轮实测为准。现有性能夹具使用回环地址、本地认证和合成内核，适合对照列表或图谱渲染。[前端构建](../../scripts/build-web.mjs) · [已有性能夹具](https://github.com/kanelogger/concept-discovery/blob/5e678dbef226eb2f3a182362b72274242839efeb/tests/performance/cards-graph.mjs)
 
 ### 按耗时最长的环节选择首轮改动
 
@@ -31,7 +31,7 @@
 | 旧站的原文历史版本、历史提案和事件按库身份保存在私有 `wiki/`。当前原稿无法证明线上没有额外版本、独立修改或未结算的删除。 | 本机原稿目录是写作入口。迁移还需要经授权的只读基线，保存可复现的历史输入，继续支持旧版本链接。 |
 | 当前本机 `web/generated/manifest.json` 所列 JS/CSS 合计 1,362,855 字节。列表、图谱、资料已经动态分包；列表有分页和批量正文读取，图谱有派生缓存。 | 总产物大小与浏览器实际首屏传输分别计量。先测真实路由、请求数和耗时；不以“每次均逐卡查库”作为改造前提。 |
 
-核查入口包括[原稿解析器](../../lib/raw-format.mjs)、[旧库清单](../../lib/raw-inventory.mjs)、[历史资料存储](../../lib/wiki-store.mjs)、[正文批量读取](../../lib/card-body-reader.mjs)和[现有前端构建](../../scripts/build-web.mjs)。
+核查入口包括[原稿解析器](../../lib/raw-format.mjs)、[旧库清单](https://github.com/kanelogger/concept-discovery/blob/5e678dbef226eb2f3a182362b72274242839efeb/lib/raw-inventory.mjs)、[历史资料存储](https://github.com/kanelogger/concept-discovery/blob/5e678dbef226eb2f3a182362b72274242839efeb/lib/wiki-store.mjs)、[正文批量读取](https://github.com/kanelogger/concept-discovery/blob/5e678dbef226eb2f3a182362b72274242839efeb/lib/card-body-reader.mjs)和[现有前端构建](../../scripts/build-web.mjs)。
 
 ### 本机出包与服务器部署
 
@@ -54,13 +54,13 @@
 - `sources` 以快照 ID 查原文，保留逻辑来源 ID、版本、作者、出处、原文及校验值。每次发布把新版本加入持久的版本档案，再构建只读库；已发版本继续可重建。历史提案、事件保留原 ID 和记录。发布输入缺失、归属错误、同 ID 不同内容时终止。普通发布不得静默丢弃历史。
 - `assets` 保存受管相对路径、旧资源名、完整内容哈希、类型和活动引用方。按哈希去重，原图表、补读和共享引用均可回读。只分发清单内且有活动引用的二进制，保留既有 `/assets/…` 映射。发布目录和 SQLite 文件不挂成公网静态根。
 
-**编译顺序。** 先用 `loadRawTree` 校验并分配全库身份，再用 `compileRawCard` 解析 Wiki 与相对链接，通过现有渲染器生成安全 HTML、章节和可定位的引用原句。图谱按活动主卡建节点，保留孤立卡，合并同向重复引用并保留各出处；学科、目录成员和旧结构化关系各自独立。图鉴沿用精选、说明、类目及学科顺序、空学科和缺失/重复目录诊断，将当前限定原生 ID 的解析改为查身份表。预生成两种视图的 JSON 与校验值。构建后校验外键、完整性、引用与资源，再封存发布清单。[安全渲染及引用](../../server/card-references.mjs) · [图谱](../../server/knowledge-graph.mjs) · [场景图鉴](../../lib/scenario-atlas.mjs)
+**编译顺序。** 先用 `loadRawTree` 校验并分配全库身份，再用 `compileRawCard` 解析 Wiki 与相对链接，通过现有渲染器生成安全 HTML、章节和可定位的引用原句。图谱按活动主卡建节点，保留孤立卡，合并同向重复引用并保留各出处；学科、目录成员和旧结构化关系各自独立。图鉴沿用精选、说明、类目及学科顺序、空学科和缺失/重复目录诊断，将当前限定原生 ID 的解析改为查身份表。预生成两种视图的 JSON 与校验值。构建后校验外键、完整性、引用与资源，再封存发布清单。[安全渲染及引用](../../server/card-references.mjs) · [图谱](https://github.com/kanelogger/concept-discovery/blob/5e678dbef226eb2f3a182362b72274242839efeb/server/knowledge-graph.mjs) · [场景图鉴](https://github.com/kanelogger/concept-discovery/blob/5e678dbef226eb2f3a182362b72274242839efeb/lib/scenario-atlas.mjs)
 
-**中文搜索。** 保留当前按空白拆词、任一词命中、字面子串匹配、补读命中归父卡的规则。使用 FTS5 trigram 产生三字符及以上词的候选，每个候选按原字段/块核对；一、二字符词直接走绑定参数的字面子串查询。在同一套规则下处理英文大小写、引号、百分号与下划线。词命中集合取并集，然后按各命令原有排序、limit 和分页返回。列表按更新时间和公开 ID 倒序；展开标签时统计当前关键词、日期条件下的全量标签。用“刀”“剃刀”“姆剃刀”、仅补读命中、多词和特殊字符做新旧差分。在目标 Node 镜像实际建 FTS5 表并查询后才采用该路径。[列表匹配](../../lib/library-scope.mjs) · [CLI 搜索](../../lib/knowledge.mjs)
+**中文搜索。** 保留当前按空白拆词、任一词命中、字面子串匹配、补读命中归父卡的规则。使用 FTS5 trigram 产生三字符及以上词的候选，每个候选按原字段/块核对；一、二字符词直接走绑定参数的字面子串查询。在同一套规则下处理英文大小写、引号、百分号与下划线。词命中集合取并集，然后按各命令原有排序、limit 和分页返回。列表按更新时间和公开 ID 倒序；展开标签时统计当前关键词、日期条件下的全量标签。用“刀”“剃刀”“姆剃刀”、仅补读命中、多词和特殊字符做新旧差分。在目标 Node 镜像实际建 FTS5 表并查询后才采用该路径。[列表匹配](https://github.com/kanelogger/concept-discovery/blob/5e678dbef226eb2f3a182362b72274242839efeb/lib/library-scope.mjs) · [CLI 搜索](https://github.com/kanelogger/concept-discovery/blob/5e678dbef226eb2f3a182362b72274242839efeb/lib/knowledge.mjs)
 
 ## 三、切换读取层，保住外部契约
 
-在 `server/app.mjs` 的读取分派处引入只读内容接口。旧实现与 SQLite 实现各自启动，测试从相同 HTTP/CLI 入口比较。分享路由现用 `validBlockID` 拒绝 slug，且创建时会比对 `card.id`。改为先解析到活动主卡的稳定公开 ID，再读详情、取受权图片、生成 `shareable` 标记及访问分享记录。分享、待删和永久删除记录中的 `card_id` 永久等于该卡首次公开的 API `id`。旧卡使用核实的思源文档 ID，无旧身份的新卡使用首次发布的 slug。改名或更换 slug 时仅更新别名映射，原分享主键、撤销记录和删除决定继续生效。新卡可用 slug 创建、读取、升级预览和撤销分享。把 `fail`、哈希等通用工具从思源模块独立出来，按调用关系逐步停用旧实现。[HTTP 入口](../../server/app.mjs) · [分享路由](../../server/card-share-http.mjs) · [分享存储](../../server/card-share-store.mjs)
+在 `server/app.mjs` 的读取分派处引入只读内容接口。旧实现与 SQLite 实现各自启动，测试从相同 HTTP/CLI 入口比较。分享路由现用 `validBlockID` 拒绝 slug，且创建时会比对 `card.id`。改为先解析到活动主卡的稳定公开 ID，再读详情、取受权图片、生成 `shareable` 标记及访问分享记录。分享、待删和永久删除记录中的 `card_id` 永久等于该卡首次公开的 API `id`。旧卡使用核实的思源文档 ID，无旧身份的新卡使用首次发布的 slug。改名或更换 slug 时仅更新别名映射，原分享主键、撤销记录和删除决定继续生效。新卡可用 slug 创建、读取、升级预览和撤销分享。把 `fail`、哈希等通用工具从思源模块独立出来，按调用关系逐步停用旧实现。[HTTP 入口](https://github.com/kanelogger/concept-discovery/blob/5e678dbef226eb2f3a182362b72274242839efeb/server/app.mjs) · [分享路由](../../server/card-share-http.mjs) · [分享存储](../../server/card-share-store.mjs)
 
 | 调用方 | 必须保持的行为与验收样例 |
 | --- | --- |

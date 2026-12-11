@@ -117,7 +117,6 @@ md.renderer.rules.html_block = (tokens, index) => {
 // a paired link. An unmatched opening anchor cannot capture the rest of the page.
 md.renderer.rules.html_inline = (tokens, index) => escape(tokens[index].content);
 md.renderer.rules.safe_legacy = (tokens, index) => tokens[index].content;
-md.renderer.rules.block_anchor = (tokens, index) => '<span id="' + tokens[index].content + '"></span>';
 
 function convertInline(nodes) {
   for (let index = 0; index < nodes.length; index++) {
@@ -175,46 +174,10 @@ function omitEmptyFixedFields(tokens) {
   return visible;
 }
 
-function anchorBlocks(tokens, source, blocks, onMissingBlock) {
-  const byLine = new Map();
-  const roots = [];
-  for (const token of tokens) {
-    if (token.map && !token.hidden && (token.tag || token.type === "html_block") && !byLine.has(token.map[0])) {
-      byLine.set(token.map[0], token);
-      if (token.level === 0) roots.push(token);
-    }
-  }
-  const fallbacks = new Map();
-  let cursor = 0;
-  let line = 0;
-  for (const block of blocks) {
-    if (!validBlockID(block.id)) continue;
-    const text = block.markdown.trim();
-    const start = text ? source.indexOf(text, cursor) : -1;
-    if (start >= 0) line += source.slice(cursor, start).split("\n").length - 1;
-    const token = start >= 0 ? byLine.get(line) : undefined;
-    const wholeBlock = !onMissingBlock || (token && token.map[1] - token.map[0] === text.split("\n").length);
-    if (token && wholeBlock && !token.attrGet("id")) token.attrSet("id", block.id);
-    else {
-      onMissingBlock?.(block.id);
-      // Reference definitions have no visible token but can still be linked to.
-      const next = roots.find(candidate => candidate.map[0] >= line);
-      if (!fallbacks.has(next)) fallbacks.set(next, []);
-      fallbacks.get(next).push({ type: "block_anchor", content: block.id });
-    }
-    if (start >= 0) {
-      line += text.split("\n").length - 1;
-      cursor = start + text.length;
-    }
-  }
-  return [...tokens.flatMap(token => [...(fallbacks.get(token) ?? []), token]), ...(fallbacks.get(undefined) ?? [])];
-}
-
-export function renderMarkdown(markdown, { legacyFixedFields = false, blocks = [], membershipLines, onMissingBlock, sourceLines = false } = {}) {
+export function renderMarkdown(markdown, { legacyFixedFields = false, membershipLines, sourceLines = false } = {}) {
   const source = String(markdown ?? "");
   const parsed = md.parse(source, {});
-  const visible = legacyFixedFields ? omitEmptyFixedFields(parsed) : parsed;
-  const tokens = blocks.length ? anchorBlocks(visible, source, blocks, onMissingBlock) : visible;
+  const tokens = legacyFixedFields ? omitEmptyFixedFields(parsed) : parsed;
   if (sourceLines) {
     for (const token of tokens) if (token.map && !token.hidden && token.tag && token.type !== 'inline') {
       token.attrSet('data-raw-lines',token.map.join('-'));

@@ -3,12 +3,10 @@ import { createRoot } from "react-dom/client";
 import { createWorkspace } from "./workspace.mjs";
 import { readRoute } from "./routes.mjs";
 import { SessionGate } from "./session.jsx";
-import { useLifecycleSync } from "./lifecycle-sync.mjs";
 import { isSharedCardPath } from "./share-path.mjs";
 import { lazyRoute } from "./components/lazy-route.jsx";
 import { Button } from "./components/ui/button.jsx";
 
-const lifecycleEnabled = document.querySelector('meta[name="card-lifecycle"]')?.content === "enabled";
 const LoginPage = lazyRoute(() => import("./login.jsx"));
 const CardList = lazyRoute(() => import("./card-list.jsx"));
 const CardReader = lazyRoute(() => import("./card-reader.jsx"));
@@ -16,8 +14,6 @@ const KnowledgeGraph = lazyRoute(() => import("./knowledge-graph.jsx"));
 const ScenarioAtlas = lazyRoute(() => import("./scenario-atlas.jsx"), "ScenarioAtlas");
 const WikiPage = lazyRoute(() => import("./wiki.jsx"));
 const SharedCardPage = lazyRoute(() => import("./card-share.jsx"), "SharedCardPage");
-const ArchiveList = lazyRoute(() => import("./card-lifecycle.jsx"), "ArchiveList");
-const ManualDeletionNotice = lazyRoute(() => import("./manual-deletion-notice.jsx"), "ManualDeletionNotice", null);
 const navLink = "paper-button paper-button--text paper-button--small";
 
 function Brand({ onClick }) {
@@ -37,8 +33,6 @@ function DocumentMessage({ message, workspace }) {
 }
 
 function Workspace({ workspace, onLogout }) {
-  const ownerMaintenance = lifecycleEnabled && Boolean(onLogout);
-  const sync = useLifecycleSync(ownerMaintenance);
   const state = useSyncExternalStore(workspace.subscribe, workspace.getSnapshot);
   const isDetail = state.route === "detail";
   const isAtlas = state.route === "scenarios";
@@ -87,10 +81,8 @@ function Workspace({ workspace, onLogout }) {
             }}>图谱</a>
           <Button id="wiki-nav" variant="text" size="small" aria-current={state.route === "wiki" ? "page" : undefined}
             onClick={() => void workspace.wikiPage()}>资料</Button>
-          {ownerMaintenance && <a className={navLink} href="/archives">归档列表</a>}
           {onLogout && <Button className="session-logout" variant="text" size="small" onClick={onLogout}>退出登录</Button>}
         </nav>
-        {ownerMaintenance && <ManualDeletionNotice sync={sync} />}
       </header>
       <main id="workspace" className={isDetail ? "workspace page-workspace detail-workspace" : "workspace page-workspace"}
         tabIndex={-1} aria-label="知识卡工作区" aria-busy={state.navigating}
@@ -115,30 +107,14 @@ function Workspace({ workspace, onLogout }) {
           <h1>页面不存在</h1>
           <Button variant="primary" onClick={() => void workspace.listPage()}>返回列表</Button>
         </section>}
-        {isDetail && <CardReader state={state} workspace={workspace} owner={Boolean(onLogout)}
-          ownerMaintenance={ownerMaintenance} databaseFirst={Boolean(sync.info)}>{notice}</CardReader>}
+        {isDetail && <CardReader state={state} workspace={workspace} owner={Boolean(onLogout)}>{notice}</CardReader>}
       </main>
     </div>
   </>;
 }
 
-function ArchiveWorkspace({ onLogout }) {
-  const sync = useLifecycleSync(Boolean(onLogout));
-  return <div className="app lifecycle-page">
-    <header className="app-header">
-      <Brand />
-      <nav className="app-nav" aria-label="主导航">
-        <a className={navLink} href="/cards">知识卡</a>
-        <Button variant="text" size="small" onClick={onLogout}>退出登录</Button>
-      </nav>
-      {onLogout && <ManualDeletionNotice sync={sync} />}
-    </header>
-    <main className="workspace page-workspace"><ArchiveList sync={sync} /></main>
-  </div>;
-}
-
 const localMode = document.querySelector('meta[name="auth-mode"]')?.content === "local";
 const entry = isSharedCardPath(location.pathname) ? <SharedCardPage /> : localMode ? <Workspace workspace={createWorkspace()} /> :
   location.pathname === "/login" ? <LoginPage /> :
-    <SessionGate Workspace={lifecycleEnabled && location.pathname === "/archives" ? ArchiveWorkspace : Workspace} />;
+    <SessionGate Workspace={Workspace} />;
 createRoot(document.getElementById("root")).render(entry);

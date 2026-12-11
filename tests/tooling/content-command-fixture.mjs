@@ -1,20 +1,16 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { documentTags } from '../../lib/card-list.mjs';
-import { documentMarkdown } from '../../lib/documents.mjs';
-import { readOnlyReason } from '../../lib/read-commands.mjs';
-import { canonical, hash, normalize } from '../../lib/siyuan.mjs';
-import { headingQuestion } from '../../lib/wiki.mjs';
-import { renderCardReferences } from '../../server/card-references.mjs';
-import { buildContent, historyInventory } from '../../scripts/build-content.mjs';
+import { DatabaseSync } from 'node:sqlite';
+import { inventoryDigest } from '../../lib/content-reader-store.mjs';
+import { canonical, hash } from '../../lib/read-contract.mjs';
+import { buildRawContent } from '../../scripts/build-raw-content.mjs';
 import { sourceSnapshot } from '../service/source-fixture.mjs';
 
 const old = '20261101000001-aaaaaaa', reading = '20261101000002-bbbbbbb';
 const block = '20261101000003-ccccccc', childBlock = '20261101000004-ddddddd';
-const updated = '20261120153000', origin = 'https://old.example', shadow = 'https://shadow.example';
+const updated = '20261120153000', newUpdated = '20261121153000', shadow = 'https://shadow.example';
 const readingPath = '学科/old/assets/reading.md';
-const bookmark = id => origin + '/?id=' + id;
 
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'content-commands-'));
@@ -23,60 +19,69 @@ function fixture(t) {
   mkdirSync(join(raw, '学科/old/assets'), {recursive:true});
   mkdirSync(join(raw, '学科/new'), {recursive:true});
   const mainBody = '旧解释。\n\n## 自测\n\n记得吗？\n\n## 标签\n\n方法';
-  const nativeLink = '[返回旧卡](/?id=' + old + ')';
-  const childBody = '补读独有。\n\n' + nativeLink;
   const readingRaw = '补读独有。\n\n[返回旧卡](../article.md)';
   const article = '---\nname: 旧卡\nsiyuan_id: ' + old +
-    '\nreadings: [{title: 附录, path: assets/reading.md}]\n---\n\n## 核心理解\n\n' + mainBody + '\n';
+    '\ndescription: 冻结的字段摘要\nsources: [assets/source.md]\nreadings: [{title: 附录, path: assets/reading.md}]\n---\n\n## 核心理解\n\n' + mainBody + '\n';
+  const newArticle = '---\nname: 新卡\n---\n\n## 核心理解\n\n另一份原稿。';
+  const source = sourceSnapshot('test', {title:'原文',markdown:'字😀'});
+  const {markdown: sourceMarkdown, ...sourceMeta} = source;
   writeFileSync(join(raw, '学科/old/article.md'), article);
   writeFileSync(join(raw, readingPath), readingRaw);
-  writeFileSync(join(raw, '学科/new/article.md'), '---\nname: 新卡\n---\n\n## 核心理解\n\n另一份原稿。');
+  writeFileSync(join(raw, '学科/old/assets/source.md'), sourceMarkdown);
+  writeFileSync(join(raw, '学科/old/assets/source.json'), JSON.stringify(sourceMeta));
+  writeFileSync(join(raw, '学科/new/article.md'), newArticle);
   const legacyId = 'concept:old';
   const relation = {id:'relation', source_concept_id:'meta:old', target_concept_id:'concept:other'};
   writeFileSync(join(raw, '.sync.json'), JSON.stringify({version:1, identity:'fixture',
-    cards:{old:{remoteId:old, legacyId, legacyMeta:{id:'meta:old', version:3}}}, readings:{}, relations:[relation]}));
+    cards:{old:{remoteId:old, legacyId, legacyMeta:{id:'meta:old', version:3}}},
+    readings:{[readingPath]:{remoteId:reading, parent:old}}, relations:[relation]}));
+  writeFileSync(join(raw, '.bookmarks.json'), JSON.stringify({version:1, libraryId:'fixture', retiredSourceIds:[], documents:{
+    [old]:{updated, rawSha256:hash(article), anchors:{[block]:hash(['p', '旧解释。'])}, aliases:[], fieldSections:{description:block}},
+    [reading]:{updated, rawSha256:hash(readingRaw), anchors:{[childBlock]:hash(['p', '返回旧卡'])}, aliases:[]},
+    new:{updated:newUpdated, rawSha256:hash(newArticle), anchors:{}, aliases:[]},
+  }}));
 
-  const native = mainBody + '\n{: id="' + old + '" updated="' + updated + '"}';
-  const section = {id:block,key:'description',markdown:'旧解释。'};
-  section.hash = hash(section.markdown);
-  const readingSection = {id:childBlock,key:'reading',markdown:nativeLink,hash:hash(nativeLink)};
-  const content = {name:'卡片字段名称',description:'冻结的字段摘要',source_text:'冻结出处'};
-  const oldGet = {id:old,documentId:old,legacyId,schema:1,title:content.name,summary:content.description,
-    sources:content.source_text,hash:hash(native),markdown:normalize(native),content,
-    sections:[section,readingSection],readings:[{id:reading,title:'附录',markdown:childBody}],
-    version:3,relations:[relation],url:bookmark(old)};
-  function record({id,title,md,rawText,blocks,readings = [],fixed = false}) {
-    const markdown = documentMarkdown(md), revision = hash([title,md]);
-    const data = {id,title,updated,markdown,blocks,revision,readings,url:bookmark(id),tags:documentTags(markdown),
-      question:headingQuestion(markdown),editable:false,deletable:false,readOnlyReason,
-      ...(fixed && {legacyFixedFields:true}),
-      html:renderCardReferences(markdown,{origin,id,blocks,legacyFixedFields:fixed}).html};
-    return {id,updated,revision,frozenDocument:{rawSha256:hash(rawText),data,blockIds:blocks.map(b=>b.id),
-      searchText:[title,markdown,...(fixed ? ['仅原生索引字段'] : [])].join('\n')}};
-  }
-  const main = record({id:old,title:'旧卡',md:native,rawText:article,
-    blocks:[{id:block,markdown:section.markdown}],fixed:true,readings:[{id:reading,title:'附录',url:bookmark(reading)}]});
-  Object.assign(main, {content, legacyFixedFields:true,frozenGet:{nativeMarkdown:native,data:oldGet,
-    sectionOwners:{[block]:old,[childBlock]:reading}}});
-  const child = record({id:reading,title:'附录',md:childBody,rawText:readingRaw,blocks:[{id:childBlock,markdown:nativeLink}]});
-  child.blocks = [{id:childBlock,markdown:nativeLink}];
-  const source = sourceSnapshot('test', {title:'原文',markdown:'字😀'});
   const createdAt = source.createdAt;
   const proposal = {id:'prop_1111111111111111',kind:'proposal',createdAt,updatedAt:createdAt};
   const audit = {...proposal,id:'prop_2222222222222222',kind:'audit'};
   for (const row of [audit,proposal]) row.revision = hash(canonical(row));
   const event = {id:'evt_1111111111111111',kind:'review',createdAt};
-  const baseline = {version:1,libraryId:'fixture',sources:[source],proposals:[proposal,audit],events:[event]};
-  const metadata = {version:1,libraryId:'fixture',origin,cards:{[old]:main,new:{id:'new',updated:'20261121153000'}},
-    readings:{[readingPath]:child},history:historyInventory(baseline)};
-  function build({output = join(root,'release'), previous, resealManifest} = {}) {
-    const metadataFile = join(root,'metadata.json'), baselineFile = join(root,'history.json');
-    writeFileSync(metadataFile,JSON.stringify(metadata));
-    writeFileSync(baselineFile,JSON.stringify(baseline));
-    buildContent({rawRoot:raw,metadataFile,baselineFile,output,previous,resealManifest});
-    return join(output,'knowledge.sqlite');
+
+  function build({output = join(root,'release'), unfreeze = false} = {}) {
+    const manifest = buildRawContent({rawRoot:raw, output});
+    const dbPath = join(output, 'knowledge.sqlite');
+    const db = new DatabaseSync(dbPath);
+    try {
+      db.exec('BEGIN');
+      const insertRecord = db.prepare('INSERT INTO records VALUES (?,?,?)');
+      for (const row of [proposal, audit]) {
+        insertRecord.run('proposals', row.id, JSON.stringify(row));
+        manifest.history.proposals[row.id] = hash(canonical(row));
+      }
+      insertRecord.run('events', event.id, JSON.stringify(event));
+      manifest.history.events[event.id] = hash(canonical(event));
+      manifest.counts.proposals = 2;
+      manifest.counts.events = 1;
+      const existingSearch = db.prepare('SELECT text FROM search_text WHERE owner=? AND document=?').get(old, old)?.text ?? '';
+      db.prepare('DELETE FROM search_text WHERE owner=? AND document=?').run(old, old);
+      db.prepare('INSERT INTO search_text(owner,document,text) VALUES (?,?,?)').run(old, old, existingSearch + '\n仅原生索引字段');
+      if (unfreeze) {
+        const current = JSON.parse(db.prepare('SELECT payload FROM documents WHERE id=?').get(old).payload);
+        delete current.authoredGet;
+        current.requiresFreeze = true;
+        db.prepare('UPDATE documents SET payload=? WHERE id=?').run(JSON.stringify(current), old);
+      }
+      db.prepare('UPDATE release_metadata SET inventory_digest=?').run(inventoryDigest(manifest));
+      db.exec('COMMIT');
+    } finally {
+      db.close();
+    }
+    const dbFile = manifest.files.find(file => file.path === 'knowledge.sqlite');
+    if (dbFile) dbFile.sha256 = hash(readFileSync(dbPath));
+    writeFileSync(join(output, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+    return dbPath;
   }
-  return {root,raw,article,readingRaw,metadata,baseline,main,child,oldGet,source,proposal,audit,event,build};
+  return {root,raw,article,readingRaw,relation,source,proposal,audit,event,build};
 }
 
-export { fixture, old, reading, block, childBlock, readingPath, updated, origin, shadow };
+export { fixture, old, reading, block, childBlock, readingPath, updated, shadow };

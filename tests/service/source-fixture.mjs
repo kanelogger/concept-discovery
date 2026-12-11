@@ -1,4 +1,3 @@
-import { join } from "node:path";
 import { canonical, hash } from "../../lib/read-contract.mjs";
 
 export function sourceSnapshot(key, { title, markdown, url = "", author = "", version = 1 }) {
@@ -10,16 +9,4 @@ export function sourceSnapshot(key, { title, markdown, url = "", author = "", ve
     version,
     createdAt: "2026-11-01T00:00:00.000Z",
   };
-}
-
-export async function syncRawSources(service, sources) {
-  const { exportInventory } = await import("../../scripts/raw-export.mjs");
-  const rawRoot = join(service.dir, "raw-source-fixtures");
-  await exportInventory({
-    inventory: { identity: "source-fixture-origin", cards: [], assets: [], relations: [], sources },
-    assetsDir: service.dir,
-    outputDir: rawRoot,
-    origin: service.url,
-  });
-  await service.raw(rawRoot, "sync");
 }

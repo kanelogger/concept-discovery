@@ -20,8 +20,6 @@ test('start, refresh, query and stop a checkout using only its raw files and Nod
   const directory = mkdtempSync(join(tmpdir(),'cd-local-reader-'));
   const url = 'http://127.0.0.1:'+port;
   const env = {...process.env,CONCEPT_LOCAL_PORT:String(port)};
-  const guard = new URL('./standalone-imports.mjs', import.meta.url);
-  env.NODE_OPTIONS = [env.NODE_OPTIONS, '--import=' + guard.href].filter(Boolean).join(' ');
   delete env.CONCEPT_DISCOVERY_CONFIG;
   function run(script,args,input = '') {
     return new Promise((yes,no) => {

@@ -230,15 +230,6 @@ export function openAuthStore({ databasePath, now = Date.now }) {
 
     session,
 
-    async verifySessionPassword({ token, publicId, password, source }) {
-      if (!publicId || session(token)?.publicId !== publicId) fail('unauthorized', '请重新登录后继续。');
-      const version = await verifyPassword(password, source, () => true);
-      const current = session(token);
-      if (readOwner(database).version !== version || current?.publicId !== publicId)
-        fail('unauthorized', '请重新登录后继续。');
-      return current;
-    },
-
     logout(token) {
       const digest = tokenDigest(token);
       if (digest) database.prepare('DELETE FROM sessions WHERE digest=?').run(digest);

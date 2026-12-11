@@ -1,14 +1,18 @@
 import { execFileSync } from "node:child_process";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { expect, test as base } from "@playwright/test";
-import { buildContent, historyInventory } from "../../scripts/build-content.mjs";
+import { buildRawContent } from "../../scripts/build-raw-content.mjs";
 import { startContentShadow } from "../../scripts/start-content-shadow.mjs";
-import { digest, repositoryRoot, writeJSON } from "../../scripts/test-runtime.mjs";
 import { sourceSnapshot } from "../service/source-fixture.mjs";
+
+const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+const digest = data => createHash("sha256").update(data).digest("hex");
+const writeJSON = (path, value) => writeFileSync(path, JSON.stringify(value));
 
 const libraryId = "browser-shadow-fixture";
 const title = "整理观察笔记";
@@ -22,25 +26,28 @@ const source = sourceSnapshot("shadow-observation", {
 
 function buildFixture(root) {
   const rawRoot = join(root, "raw");
-  const baseline = { version: 1, libraryId, sources: [source], proposals: [], events: [] };
+  const { markdown: sourceMarkdown, ...sourceMeta } = source;
   const articles = [
-    ["new", title, `记录${keyword}的颜色。\n\n[查阅观察手记](/wiki?source=${source.id})`],
-    ["guide", "观察指南", "参阅 [[new]]，整理每次记录。"],
-    ["atlas", "场景图鉴", `按问题查找卡片。\n\n## 观察方法\n\n### ${question}\n\n- [整理笔记](../new/article.md)`],
+    ["new", title, `记录${keyword}的颜色。\n\n[查阅观察手记](assets/source.md)`, "sources: [assets/source.md]\n"],
+    ["guide", "观察指南", "参阅 [[new]]，整理每次记录。", ""],
+    ["atlas", "场景图鉴", `按问题查找卡片。\n\n## 观察方法\n\n### ${question}\n\n- [整理笔记](../new/article.md)`, ""],
   ];
-  const cards = {};
-  for (const [id, name, body] of articles) {
+  const documents = {};
+  for (const [id, name, body, extraFrontmatter] of articles) {
     const directory = join(rawRoot, "研究方法", id);
     mkdirSync(directory, { recursive: true });
-    const article = `---\nname: ${name}\nid: ${id}\n---\n\n## 核心理解\n\n${body}\n`;
+    const article = `---\nname: ${name}\nid: ${id}\n${extraFrontmatter}---\n\n## 核心理解\n\n${body}\n`;
     writeFileSync(join(directory, "article.md"), article);
-    cards[id] = { id, updated: "20261126090000" };
+    documents[id] = { updated: "20261126090000", rawSha256: digest(article), anchors: {}, aliases: [] };
+    if (id === "new") {
+      mkdirSync(join(directory, "assets"), { recursive: true });
+      writeFileSync(join(directory, "assets", "source.md"), sourceMarkdown);
+      writeJSON(join(directory, "assets", "source.json"), sourceMeta);
+    }
   }
-  const metadataFile = join(root, "metadata.json");
-  const baselineFile = join(root, "baseline.json");
-  writeJSON(metadataFile, { version: 1, libraryId, cards, readings: {}, history: historyInventory(baseline) });
-  writeJSON(baselineFile, baseline);
-  buildContent({ rawRoot, metadataFile, baselineFile, output: join(root, "release") });
+  writeJSON(join(rawRoot, ".sync.json"), { version: 1, identity: libraryId });
+  writeJSON(join(rawRoot, ".bookmarks.json"), { version: 1, libraryId, documents, retiredSourceIds: [] });
+  buildRawContent({ rawRoot, output: join(root, "release") });
 }
 
 async function loopbackPort() {

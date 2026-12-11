@@ -1,14 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { execFileSync, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { buildRawContent, checkRawContent } from '../../scripts/build-raw-content.mjs';
-import { captureContentPublication } from '../../scripts/content-ledger.mjs';
-import { buildContent } from '../../scripts/build-content.mjs';
-import { openContentStore } from '../../lib/content-store.mjs';
+import { openContentStore } from '../../lib/content-reader-store.mjs';
 import { hash } from '../../lib/read-contract.mjs';
 import { sourceSnapshot } from '../service/source-fixture.mjs';
 import { bookmarkDigests } from '../../lib/content-bookmarks.mjs';
@@ -205,43 +203,18 @@ test('retirements follow the affected library across raw edits and protect same-
   assert.throws(()=>f.build('downgrade','cross'),/库存不符/);
 });
 
-test('the standalone release and Git receipt use the same inputs with or without tracked acceptance fixtures',t=>{
+test('the standalone release excludes tracked acceptance fixtures and rejects symlinks',t=>{
   const f=fixture(t);
   const extra='acceptance-fixtures/example/article.md';
   f.write(oldPath,body('原稿','发布的内容。'));
   f.write(extra,body('夹具','保留在仓库的测试原稿。'));
-  const git=(...args)=>execFileSync('git',args,{cwd:f.root,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
-  git('init');
-  git('add','--','raw');
-  git('-c','user.name=Test','-c','user.email=test@example.invalid','commit','--no-gpg-sign','-m','Raw originals and fixtures');
-  const sourceCommit=git('rev-parse','HEAD');
   const withFixtures = f.build('complete');
-  const capture = {cwd:f.root,sourceCommit,rawRoot:f.rawRoot,libraryId:withFixtures.libraryId,publishedRelease:join(f.root,'complete'),
-    manifestSha256:hash(readFileSync(join(f.root,'complete/manifest.json')))};
-  assert.deepEqual(captureContentPublication(capture).activeIds,['old']);
-  const metadata=join(f.root,'metadata.json'), baseline=join(f.root,'baseline.json');
-  writeFileSync(metadata,JSON.stringify({version:1,libraryId:'strict',cards:Object.fromEntries(['old','example'].map(id=>[id,{id,updated:'20261201000000'}])),
-    readings:{},history:{sources:{},proposals:{},events:{}}}));
-  writeFileSync(baseline,JSON.stringify({version:1,libraryId:'strict',sources:[],proposals:[],events:[]}));
-  const strict=join(f.root,'strict');
-  buildContent({rawRoot:f.rawRoot,output:strict,metadataFile:metadata,baselineFile:baseline});
-  const strictCapture={...capture,libraryId:'strict',publishedRelease:strict,manifestSha256:hash(readFileSync(join(strict,'manifest.json')))};
-  assert.deepEqual(captureContentPublication(strictCapture).activeIds,['example','old']);
   rmSync(join(f.rawRoot,extra));
   const withoutFixtures=f.build('without-fixtures');
   assert.equal(withoutFixtures.inputs.raw,withFixtures.inputs.raw);
   for (const name of ['manifest.json','knowledge.sqlite']) assert.deepEqual(readFileSync(join(f.root,'complete',name)),readFileSync(join(f.root,'without-fixtures',name)));
-  assert.deepEqual(captureContentPublication(capture).activeIds,['old']);
-  assert.throws(()=>captureContentPublication(strictCapture),/提交不符/);
   symlinkSync(join(f.rawRoot,oldPath),join(f.rawRoot,extra));
-  assert.throws(()=>captureContentPublication(capture),/特殊文件/);
   assert.throws(()=>f.build('special'),/符号链接/);
-  git('add','--','raw');
-  git('-c','user.name=Test','-c','user.email=test@example.invalid','commit','--no-gpg-sign','-m','Invalid symlink fixture');
-  rmSync(join(f.rawRoot,extra));
-  assert.throws(()=>captureContentPublication({...capture,sourceCommit:git('rev-parse','HEAD')}),/未核实的目录项/);
-  f.write(oldPath,body('原稿','未提交的新正文。'));
-  assert.throws(()=>captureContentPublication(capture),/提交不符/);
 });
 
 test('the CLI requires a trusted manifest digest whenever a previous release is supplied',t=>{

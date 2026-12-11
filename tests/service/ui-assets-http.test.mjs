@@ -6,7 +6,7 @@ import { request } from 'node:http';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { brotliCompressSync, brotliDecompressSync, gzipSync, gunzipSync } from 'node:zlib';
-import { createApp } from '../../server/app.mjs';
+import { createReaderApp } from '../../server/reader-http.mjs';
 
 const js = 'app-ABCDEFG2.js';
 const css = 'theme-ABCDEFG3.css';
@@ -31,7 +31,8 @@ function release(t, schema, entry, source) {
 }
 
 async function serve(t, options) {
-  const app = createApp({publicUrl:'https://127.0.0.1',authMode:'required',agentToken:'synthetic',api:{},authStore:{},...options});
+  const app = createReaderApp({publicUrl:'https://127.0.0.1',authMode:'required',agentToken:'synthetic',
+    contentReader:{dispatch:async()=>({items:[],offset:0,limit:20,total:0,hasMore:false,tags:[]})},authStore:{},...options});
   await new Promise((resolve, reject) => app.once('error',reject).listen(0,'127.0.0.1',resolve));
   t.after(() => new Promise(resolve => app.close(resolve)));
   return (path, headers = {}) => new Promise((resolve, reject) => {
@@ -49,7 +50,7 @@ test('UI entries and compressed bytes follow the loaded manifest, client weights
   const override = 'override-ABCDEFG4.css';
   const root = release(t, 2, {js, css:[css, override]}, {[js]:body,[css]:'body {}',[override]:'main {}','stable.css':'p {}'});
   let ready = true;
-  const get = await serve(t, {uiAssetRoot:root,requireLifecycleReadiness:true,lifecycle:{ready:()=>({ready})}});
+  const get = await serve(t, {uiAssetRoot:root,contentApproval:{assertReady() { if (!ready) throw Object.assign(new Error('unapproved'), {code:'content_unavailable'}); }}});
   writeFileSync(join(root, 'manifest.json'), '{}');
   const page = await get('/login');
   assert.equal(page.status, 200);

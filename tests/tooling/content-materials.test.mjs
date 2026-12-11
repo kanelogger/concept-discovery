@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canonical, hash } from '../../lib/siyuan.mjs';
+import { canonical, hash } from '../../lib/read-contract.mjs';
 import { loadRawFiles, compileRawCard } from '../../lib/raw-format.mjs';
 import { compileContentMaterials } from '../../lib/content-materials.mjs';
 import { sourceSnapshot } from '../service/source-fixture.mjs';

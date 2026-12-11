@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { openContentApproval, readClosedContentApproval } from '../../lib/content-approval.mjs';
-import { buildContent } from '../../scripts/build-content.mjs';
+import { buildRawContent } from '../../scripts/build-raw-content.mjs';
 import { openContentReader } from '../../server/content-reader.mjs';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -17,31 +17,36 @@ function fixture(t) {
   t.after(()=>rmSync(root,{recursive:true,force:true}));
   const controlDirectory = join(root,'owner');
   mkdirSync(controlDirectory);
-  const rawRoot = join(root,'raw'), metadataFile = join(root,'metadata'), baselineFile = join(root,'baseline');
+  const rawRoot = join(root,'raw');
   const updated = '20261126090000';
-  const cards = {keeper:{id:'keeper',updated,aliases:['keeper-alias']},
-    archived:{id:'archived',updated,aliases:['archived-alias']}, deleted:{id:'deleted',updated}};
-  function article(id, archived = false) {
+  const documents = {};
+  function article(id, archived = false, aliases = []) {
     const directory = join(rawRoot,'测试',id);
     mkdirSync(directory,{recursive:true});
-    writeFileSync(join(directory,'article.md'),'---\nname: 样本 '+id+(archived?'\nstatus: archived':'')+
-      '\n---\n\n## 核心理解\n\n测试 '+id+'\n');
+    const text = '---\nname: 样本 '+id+(archived?'\nstatus: archived':'')+
+      '\n---\n\n## 核心理解\n\n测试 '+id+'\n';
+    writeFileSync(join(directory,'article.md'), text);
+    documents[id] = { updated, rawSha256: sha(text), anchors: {}, aliases };
   }
   function compile(version,previous) {
     const directory = join(root,version);
-    save(metadataFile,{version:1,libraryId,cards,readings:{},history:{sources:{},proposals:{},events:{}}});
-    buildContent({rawRoot,metadataFile,baselineFile,output:directory,previous});
+    save(join(rawRoot,'.sync.json'),{version:1,identity:libraryId});
+    save(join(rawRoot,'.bookmarks.json'),{version:1,libraryId,documents,retiredSourceIds:[]});
+    buildRawContent({rawRoot,output:directory,previous});
     const reader = openContentReader({directory,libraryId,origin:'https://local.invalid'});
     t.after(()=>reader.close());
     return {reader,manifestSha256:sha(readFileSync(join(directory,'manifest.json'))),directory};
   }
-  for (const id of Object.keys(cards)) article(id);
-  save(baselineFile,{version:1,libraryId,sources:[],proposals:[],events:[]});
+  article('keeper', false, ['keeper-alias']);
+  article('archived', false, ['archived-alias']);
+  article('deleted', false, []);
   const older = compile('before');
-  article('archived',true);
+  article('deleted', true, []);
+  const interim = compile('interim', older.directory);
+  article('archived', true, ['archived-alias']);
   rmSync(join(rawRoot,'测试','deleted'),{recursive:true});
-  delete cards.deleted;
-  const current = compile('after',older.directory);
+  delete documents.deleted;
+  const current = compile('after',interim.directory);
   const authIdentity = {volumeId:randomUUID(),generation:randomUUID()};
   const materialDigest = sha('synthetic catalog and materials');
   const approved = {version:1,libraryId,generation:4,state:'open',readerContract:1,

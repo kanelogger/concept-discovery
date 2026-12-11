@@ -1,14 +1,15 @@
 import { execFile, execFileSync } from "node:child_process";
 import { createHash, X509Certificate } from "node:crypto";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { createServer, request } from "node:http";
+import { request } from "node:http";
 import { createServer as createTLS, request as requestTLS } from "node:https";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { createApp } from "../../server/app.mjs";
 import { initializeAuthStore, openAuthStore } from "../../server/auth-store.mjs";
+import { createReaderApp } from "../../server/reader-http.mjs";
+import { renderMarkdown } from "../../server/render.mjs";
 
 const loopback = "127.0.0.1";
 const exec = promisify(execFile);
@@ -38,11 +39,11 @@ export const fragment = "20261123080001-authabc";
 export const agentToken = "synthetic-agent-token";
 const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aF/0AAAAASUVORK5CYII=", "base64");
 
-export async function authHTTPSFixture({ wechatShare, getShareMaterial, lifecycle, requireLifecycleReadiness, through, retained, rawId, listItems = [card] } = {}) {
+export async function authHTTPSFixture({ wechatShare, getShareMaterial, contentApproval, through, retained, rawId, listItems = [card] } = {}) {
   const root = mkdtempSync(join(tmpdir(), "cd-auth-https-"));
   const keyFile = join(root, "tls.key");
   const certFile = join(root, "tls.crt");
-  let proxy, kernel, application, authStore, middle;
+  let proxy, application, authStore, middle;
   let target;
   let instant = Date.now();
   let applicationOptions;
@@ -54,7 +55,7 @@ export async function authHTTPSFixture({ wechatShare, getShareMaterial, lifecycl
   const storeOptions = { databasePath: join(root, "owner.sqlite"), now };
   async function useStore() {
     authStore = openAuthStore(storeOptions);
-    application = createApp({ ...applicationOptions, authStore });
+    application = createReaderApp({ ...applicationOptions, authStore });
     const port = await listen(application);
     middle = through ? await through(port) : null;
     target = middle?.port ?? port;
@@ -64,7 +65,6 @@ export async function authHTTPSFixture({ wechatShare, getShareMaterial, lifecycl
     await middle?.close();
     await close(application);
     authStore?.close();
-    await close(kernel);
     rmSync(root, { recursive: true, force: true });
   }
   try {
@@ -72,8 +72,8 @@ export async function authHTTPSFixture({ wechatShare, getShareMaterial, lifecycl
       "-subj", "/CN=concept-discovery-isolated", "-addext", "subjectAltName=IP:127.0.0.1",
       "-keyout", keyFile, "-out", certFile], { stdio: "ignore" });
     const cert = readFileSync(certFile);
-    const spki = new X509Certificate(cert).publicKey.export({ type: 'spki', format: 'der' });
-    const publicKeyPin = createHash('sha256').update(spki).digest('base64');
+    const spki = new X509Certificate(cert).publicKey.export({ type: "spki", format: "der" });
+    const publicKeyPin = createHash("sha256").update(spki).digest("base64");
     proxy = createTLS({ cert, key: readFileSync(keyFile) }, (req, res) => {
       if (/^\/ui\/[^?]+\.(?:js|css)(?:\?|$)/.test(req.url)) programRequests++;
       const upstream = request({ host: loopback, port: target, method: req.method, path: req.url, headers: req.headers }, response => {
@@ -88,59 +88,72 @@ export async function authHTTPSFixture({ wechatShare, getShareMaterial, lifecycl
       req.pipe(upstream);
     });
     const url = "https://" + loopback + ":" + await listen(proxy);
-    kernel = createServer(async (req, res) => {
-      assetReads++;
-      let body = "";
-      for await (const chunk of req) body += chunk;
-      const { path } = JSON.parse(body);
-      if (path === "/data/assets/share-large.png") {
-        res.writeHead(200, { "Content-Type": "image/png", "Content-Length": 7 * 1024 * 1024 });
-        res.end(png);
-        return;
-      }
-      if (path === "/data/assets/share.png") {
-        res.writeHead(200, { "Content-Type": "image/png" });
-        res.end(png);
-        return;
-      }
-      res.writeHead(200, { "Content-Type": "text/plain" });
-      res.end("合成附件");
-    });
-    const kernelPort = await listen(kernel);
     await initializeAuthStore(storeOptions, owner);
+    const contentReader = {
+      activeMain(ref) {
+        if (shareFixture.active && ref === card.id) return { id: card.id, title: card.title, rawId };
+        if (retained && ref === retained.id) return retained;
+        return null;
+      },
+      async dispatch(command, input) {
+        calls.push(command);
+        await beforeRead.current?.(command, input);
+        if (command === "get-document" && input.id === card.id) {
+          const markdown = '<span id="' + fragment + '"></span>\n\n## 理解\n\n' + card.body + shareFixture.markdown;
+          return {
+            id: card.id,
+            title: card.title,
+            markdown,
+            html: renderMarkdown(markdown),
+            blocks: [],
+            readings: [],
+            question: "",
+            editable: false,
+            deletable: false,
+          };
+        }
+        if (command === "get-document" && input.id === retained?.id) {
+          return {
+            id: retained.id,
+            title: retained.title,
+            markdown: retained.body,
+            html: renderMarkdown(retained.body),
+            blocks: [],
+            readings: [],
+            question: "",
+            editable: false,
+            deletable: false,
+          };
+        }
+        if (command === "list") return { items: listItems, total: listItems.length, tags: [] };
+        throw new Error("Fixture received unexpected command");
+      },
+      async readView(name) {
+        return {
+          body: Buffer.from(JSON.stringify({ ok: true, data: { complete: true, nodes: [card], edges: [] } })),
+          etag: `"fixture-${name}"`,
+        };
+      },
+      async readAsset(path, signal) {
+        signal?.throwIfAborted();
+        assetReads++;
+        if (path === "/assets/share-large.png") {
+          return new Response(png, { headers: { "Content-Type": "image/png", "Content-Length": String(7 * 1024 * 1024) } });
+        }
+        if (path === "/assets/share.png") {
+          return new Response(png, { headers: { "Content-Type": "image/png" } });
+        }
+        return new Response("合成附件", { headers: { "Content-Type": "text/plain" } });
+      },
+    };
     applicationOptions = {
       publicUrl: url,
       authMode: "required",
       agentToken,
       wechatShare,
       getShareMaterial,
-      lifecycle,
-      requireLifecycleReadiness,
-      wikiRoot: join(root, "wiki"),
-      api: {
-        origin: "http://" + loopback + ":" + kernelPort,
-        c: { token: "synthetic-kernel-token", notebookId: "synthetic-book", libraryRootId: "synthetic-library" },
-        async sql(statement) {
-          if (shareFixture.active && statement.includes(`b.id = '${card.id}'`)) return [{ id: card.id, title: card.title, rawId }];
-          if (retained && statement.includes(`b.id = '${retained.id}'`)) return [retained];
-          return [];
-        },
-      },
-      async executeCommand(_api, command, input) {
-        calls.push(command);
-        await beforeRead.current?.(command, input);
-        if (command === "get-document" && input.id === card.id) return {
-          id: card.id,
-          title: card.title,
-          markdown: '<span id="' + fragment + '"></span>\n\n## 理解\n\n' + card.body + shareFixture.markdown,
-          editable: false,
-          deletable: true,
-        };
-        if (command === "get-document" && input.id === retained?.id)
-          return {id:retained.id,title:retained.title,markdown:retained.body,editable:false};
-        if (command === "list") return { items: listItems, total: listItems.length, tags: [] };
-        throw new Error("Fixture received unexpected command");
-      },
+      contentApproval,
+      contentReader,
     };
     await useStore();
     const client = join(root, "client.json");

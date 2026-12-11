@@ -165,15 +165,12 @@ function Reader({ current, prepared, anchor, recalling, scenarioSourceView, scen
 }
 
 const CardSharePanel = lazyRoute(() => import("./card-share.jsx"), "CardSharePanel");
-const LifecycleDialog = lazyRoute(() => import("./card-lifecycle.jsx"), "LifecycleDialog");
-const DatabaseCardButton = lazyRoute(() => import("./card-lifecycle.jsx"), "DatabaseCardButton", null);
 
-export default function CardReader({ state, workspace, owner, ownerMaintenance, databaseFirst, children }) {
+export default function CardReader({ state, workspace, owner, children }) {
   const card = state.current;
   const prepared = useMemo(() => card && prepareCardBody(card), [card]);
   const [recallCard, setRecallCard] = useState(null);
   const [shareCard, setShareCard] = useState(null);
-  const [archiveCard, setArchiveCard] = useState(null);
   const sharing = Boolean(card && shareCard === card);
   const recalling = Boolean(card?.question && recallCard === card);
   useLayoutEffect(() => {
@@ -191,20 +188,12 @@ export default function CardReader({ state, workspace, owner, ownerMaintenance, 
         <span id="document-status" role="status" aria-live="polite">{state.navigating ? "正在读取…" : ""}</span>
         {card?.shareable && owner && <Button variant="text" aria-expanded={sharing} aria-controls={sharing ? "card-share-panel" : undefined}
           onClick={() => setShareCard(sharing ? null : card)}>分享</Button>}
-        {ownerMaintenance && card?.canArchive && <>
-          <Button variant="text" onClick={() => setArchiveCard(card)}>归档</Button>
-          {databaseFirst && <DatabaseCardButton key={card.id} cardId={card.id} enabled />}
-        </>}
         {card?.question && <Button id="try-recall" variant="text" onClick={() => setRecallCard(recalling ? null : card)}>
           {recalling ? "返回阅读" : "试着回想"}
         </Button>}
       </div>
     </div>
     {sharing && <CardSharePanel key={card.id} cardId={card.id} />}
-    {archiveCard && archiveCard === card && <LifecycleDialog action="archive" target={archiveCard}
-      onClose={() => setArchiveCard(null)} onConfirmed={operation => {
-        location.assign("/archives?operation=" + encodeURIComponent(operation.id));
-      }} />}
     {children}
     {card && <Reader key={card.id} current={card} prepared={prepared} anchor={state.documentAnchor}
       recalling={recalling} scenarioSourceView={state.scenarioSourceView} scenarioData={state.scenarioRelationsData} workspace={workspace} />}

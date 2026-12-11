@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync, symlinkSync } from 'node
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { documentTags } from '../../lib/card-list.mjs';
-import { loadRawTree, compileRawCard, exportRawMarkdown } from '../../lib/raw-format.mjs';
+import { loadRawTree, compileRawCard } from '../../lib/raw-format.mjs';
 
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'raw-format-'));
@@ -74,37 +74,6 @@ test('complete YAML, mutual references, material links and frozen UTF-8 inputs',
   assert.equal(tree.files.get([...tree.sourceFiles][0]).toString(), '\uFEFF# 原始证据\r\n逐字材料。\r\n');
   assert.match(first.hash, /^[a-f0-9]{64}$/);
   assert.notEqual(loadRawTree(root).byId.get('one').hash, first.hash);
-});
-
-test('export keeps block locations, native references, asset names, external links and code in context', t => {
-  const { root, write } = fixture(t);
-  const material = '知识/first/assets/原文.md';
-  const rawAsset = '知识/first/assets/a (b).png';
-  const data = [
-    `[段落](/cards/${nativeId}#${anchor}) [旧入口](/?id=${nativeId}) ((${anchor} "原句"))`,
-    `[原生](kane://blocks/${anchor}) [同站](http://localhost:9000/cards/${nativeId})`,
-    '[外站](https://example.org/cards/other) [来源](/wiki?source=snapshot-42)',
-    '', '<img src="assets/a%20(b).png" alt="图" width="234">', '',
-    '`[代码](/cards/unknown)`', '', '~~~md', '![图](assets/missing.png)', '~~~',
-  ].join('\n');
-  const raw = exportRawMarkdown(data, { cardPath: source, origin: 'http://localhost:9000',
-    documentPath: id => id === nativeId ? target : id === anchor ? { path: target, fragment: anchor } : undefined,
-    assetPath: p => p === 'assets/a (b).png' ? rawAsset : undefined,
-    sourcePath: id => id === 'snapshot-42' ? material : undefined });
-  assert.equal((raw.match(new RegExp('#' + anchor, 'g')) || []).length, 3);
-  assert.ok(raw.includes('[原句](../../%E5%8E%86%E5%8F%B2/second/article.md#' + anchor + ')'));
-  assert.ok(raw.includes('<img src="assets/a%20%28b%29.png" alt="图" width="234">'));
-  assert.ok(raw.includes('`[代码](/cards/unknown)`'));
-  write(source, article('name: 返回\nsources: [assets/原文.md]', raw));
-  write(target, article('name: 对象', '正文'));
-  write(rawAsset, '图片');
-  write(material, '# 原文');
-  const tree = loadRawTree(root);
-  const compiled = compileRawCard(tree, tree.byId.get('first'), { ...urls, assetUrl: () => '/assets/safe.png' });
-  assert.ok(compiled.markdown.includes('[原句](/cards/second#' + anchor + ')'));
-  assert.ok(compiled.markdown.includes('[外站](https://example.org/cards/other)'));
-  assert.ok(compiled.markdown.includes('[来源](/wiki?source=snapshot-42)'));
-  assert.throws(() => exportRawMarkdown('[错](/cards/bad)', { cardPath: source, documentPath: () => undefined }), /无法导出/);
 });
 
 test('unattached files are indexed without inventing a card or original source', t => {

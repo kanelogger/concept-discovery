@@ -1,10 +1,8 @@
 import assert from 'node:assert/strict';
-import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
+import { parseFragment } from 'parse5';
 import { buildContentViews } from '../../lib/content-views.mjs';
-import { readScenarioAtlas } from '../../lib/scenario-atlas.mjs';
 import { renderCardReferences } from '../../server/card-references.mjs';
-import { readKnowledgeGraph } from '../../server/knowledge-graph.mjs';
 
 const origin = 'https://cards.example';
 const native = '20261123000000-aaaaaaa';
@@ -18,6 +16,17 @@ function fixture(id, title, markdown) {
 function build(cards, extra = []) {
   const identities = [...cards.map(({ id }) => ({ ref: id, id, anchor: '' })), ...extra];
   return buildContentViews({ cards, identities, origin });
+}
+
+function anchors(html) {
+  const found = new Set();
+  function visit(node) {
+    const id = node.attrs?.find(attr => attr.name === 'id')?.value;
+    if (id) found.add(id);
+    for (const child of node.childNodes ?? []) visit(child);
+  }
+  visit(parseFragment(html));
+  return found;
 }
 
 test('compiled atlas resolves slug and legacy members while the graph retains only active main-card citations', () => {
@@ -75,28 +84,22 @@ test('missing and duplicate compiled directories retain the discipline index and
   }
 });
 
-test('both compiled views match the live graph and atlas response for a native-ID library', async t => {
-  const second = '20261123000002-ccccccc';
-  const directory = '20261123000003-ddddddd';
-  const cards = [
-    fixture(native, '甲', '## 中文 · 适用情境\n\n场景细节。\n\n参见[乙](/cards/' + second + ')。'),
-    fixture(second, '乙', '## 标签\n\n- 学科：心理学\n\n详见[原段](/?id=' + block + ')。'),
-    fixture(directory, '场景图鉴', '## 问题\n\n### 为什么？\n\n- [甲](/cards/' + native + ')'),
-  ];
-  const db = new DatabaseSync(':memory:');
-  t.after(() => db.close());
-  db.exec('CREATE TABLE blocks(id,root_id,box,path,type,content); CREATE TABLE attributes(block_id,name,value);');
-  const insert = db.prepare('INSERT INTO blocks VALUES(?,?,?,?,?,?)');
-  for (const { id, title } of cards) insert.run(id, id, 'book', '/root/' + id + '.sy', 'd', title);
-  insert.run(block, native, 'book', '/root/' + native + '.sy', 'p', '原段');
-  const api = {
-    c: { libraryRootId: 'root', notebookId: 'book' },
-    identity: async () => {},
-    sql: async query => db.prepare(query).all(),
-    markdown: async ref => cards.find(({ id }) => id === ref).markdown,
-  };
-  assert.deepEqual(build(cards, [{ ref: block, id: native, anchor: block }]), {
-    graph: await readKnowledgeGraph(api, { origin }),
-    scenarios: await readScenarioAtlas(api, { origin }),
-  });
+test('citation anchors persist across unrelated edits, expose HTML excerpts, and ignore /cards/new bookmarks', () => {
+  const targetLink = '/cards/' + native;
+  const source = '[方法][source]。\n\n[source]: ' + targetLink + '\n\n<a href="' + targetLink + '">另一个位置</a>';
+  const options = { origin, id: 'source-card' };
+  const before = renderCardReferences(source, options);
+  assert.deepEqual(renderCardReferences(source, { ...options, annotate: false }).references, before.references);
+  const after = renderCardReferences('新写的一段。\n\n' + source, options);
+  assert.deepEqual(before.references, after.references);
+  const positions = anchors(after.html);
+  for (const ref of before.references) {
+    assert.match(ref.anchor, /^cd-ref-/);
+    assert.ok(positions.has(ref.anchor));
+  }
+  const changed = renderCardReferences(source.replace('方法', '新的论证'), options);
+  assert.ok(!anchors(changed.html).has(before.references[0].anchor));
+  const rawHtml = '<div>\n一段。请看 <a href="' + targetLink + '">原文</a> 再下判断。\n</div>';
+  assert.equal(renderCardReferences(rawHtml, options).references[0].excerpt, '请看 原文 再下判断。');
+  assert.deepEqual(renderCardReferences('[列表](/cards/new?q=test)', options).references, []);
 });

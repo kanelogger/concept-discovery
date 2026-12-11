@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createApp } from '../../server/app.mjs';
+import { createReaderApp } from '../../server/reader-http.mjs';
 import { takeInitialPage } from '../../web/initial-page.mjs';
 
 function extract(page) {
@@ -23,7 +23,7 @@ test('only a private current reading page embeds its scoped initial read after c
       return {id:input.id,title:label,html:'<p>正文</p>',question:'问题',markdown:'正文',blocks:[],readings:[]};
     },
   };
-  const app=createApp({contentReader,publicUrl:'https://127.0.0.1',agentToken:'fixture-agent',
+  const app=createReaderApp({contentReader,publicUrl:'https://127.0.0.1',agentToken:'fixture-agent',
     authStore:{session:token=>active&&token==='owner-cookie-secret'?session:null,shares:{fencedIds:()=>[],fencedForDeletion:()=>false}}});
   t.after(async()=>{const done=new Promise(yes=>app.close(yes));app.closeAllConnections();await done;});
   await new Promise((yes,no)=>app.once('error',no).listen(0,'127.0.0.1',yes));

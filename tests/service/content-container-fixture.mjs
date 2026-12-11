@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { copyFileSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { buildContent } from '../../scripts/build-content.mjs';
+import { buildRawContent } from '../../scripts/build-raw-content.mjs';
 import { handoffContentAuth } from '../../lib/content-auth-handoff.mjs';
 import { initializeAuthStore, openAuthStore } from '../../server/auth-store.mjs';
 import { openContentReader } from '../../server/content-reader.mjs';
@@ -22,30 +22,32 @@ function json(file, value) {
 export async function contentFixture(root, origin, {createDeletionAuthority,releaseLabel=''} = {}) {
   const rawRoot = join(root,'raw'), directory = join(root,'release'), previous = join(root,'previous');
   const settings = join(root,'settings'), controlDirectory = join(root,'control'), auth = join(root,'auth');
-  const databasePath = join(auth,'auth.sqlite'), cold = join(root,'cold.sqlite');
-  const metadataFile = join(root,'meta.json'), baselineFile = join(root,'baseline.json');
+  const databasePath = join(auth,'auth.sqlite'), cold = join(root,'cold.sqlite'), interim = join(root,'interim');
   const credentials = {username:'container-owner',password:randomBytes(32).toString('hex')};
   const agentToken = randomBytes(32).toString('hex');
   for (const folder of [settings,controlDirectory,auth]) mkdirSync(folder,{mode:0o700});
   writeFileSync(join(settings,'agent-token'),agentToken,{mode:0o600});
-  const cards = {};
+  const activeIds = [];
   function article(id,archived=false) {
     const folder = join(rawRoot,'示例',id);
     mkdirSync(join(folder,'assets'),{recursive:true});
     writeFileSync(join(folder,'assets','shared.png'),shared);
     writeFileSync(join(folder,'article.md'),`---\nname: 合成 ${id}\n${archived?'status: archived\n':''}---\n\n## 核心理解\n\n测试 ${id}。\n\n![共享图片](assets/shared.png)\n`);
-    cards[id] = {id,updated};
+    if (!archived) activeIds.push(id);
   }
   function compile(output,prior) {
-    json(metadataFile,{version:1,libraryId,cards,readings:{},history:{sources:{},proposals:{},events:{}}});
-    return buildContent({rawRoot,metadataFile,baselineFile,output,previous:prior});
+    return buildRawContent({rawRoot,output,previous:prior});
   }
+  mkdirSync(rawRoot,{recursive:true});
+  json(join(rawRoot,'.sync.json'),{version:1,identity:libraryId});
   for (const id of ['card-a','card-b','card-c']) article(id);
-  json(baselineFile,{version:1,libraryId,sources:[],proposals:[],events:[]});
   compile(previous);
+  article('card-b',true);
+  compile(interim,previous);
+  activeIds.length = 0;
   article('card-a',true);
+  article('card-c',false);
   rmSync(join(rawRoot,'示例','card-b'),{recursive:true});
-  delete cards['card-b'];
   // One deterministic ring gives the precomputed graph real edges at corpus scale.
   const benchId = i => 'bench-' + String(i).padStart(3,'0');
   for (let i=0;i<benchmarkCardCount;i++) {
@@ -53,10 +55,10 @@ export async function contentFixture(root, origin, {createDeletionAuthority,rele
     mkdirSync(folder);
     const releaseNote=i===0 && releaseLabel ? '\n\n合成发布版本 '+releaseLabel+'。' : '';
     writeFileSync(join(folder,'article.md'),`---\nname: 性能样本 ${i}\n---\n\n## 核心理解\n\n中文检索样本。参考[相邻卡](../${next}/article.md)。${releaseNote}\n\n## 标签\n\n学科：测试\n`);
-    cards[id]={id,updated};
+    activeIds.push(id);
   }
   const buildStart=performance.now();
-  const manifest = compile(directory,previous);
+  const manifest = compile(directory,interim);
   const buildMetrics={compileMs:Number((performance.now()-buildStart).toFixed(2)),
     databaseBytes:statSync(join(directory,'knowledge.sqlite')).size,
     assetBytes:manifest.files.filter(f=>f.path.startsWith('assets/')).reduce((sum,f)=>sum+statSync(join(directory,f.path)).size,0)};
@@ -93,7 +95,7 @@ export async function contentFixture(root, origin, {createDeletionAuthority,rele
     const deletions=review?.deletions ?? {version:1,libraryId,deletedIds:['card-b']};
     if (deletions.libraryId!==libraryId || JSON.stringify(deletions.deletedIds)!=='["card-b"]') throw new Error('合成账本与已核实的删除目标不符');
     const approvedSha256 = json(join(controlDirectory,'approved.json'),{version:1,libraryId,generation,state,authIdentity,
-      readerContract:1,manifestSha256,materialDigest,activeIds:Object.keys(cards).filter(id=>id!=='card-a'),archivedIds:['card-a']});
+      readerContract:1,manifestSha256,materialDigest,activeIds,archivedIds:['card-a']});
     const deletionFile = join(controlDirectory,'deletions.json');
     let deletionsSha256;
     if (review) {

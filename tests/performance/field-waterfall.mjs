@@ -14,7 +14,7 @@ export function routeClass(raw, origin, type) {
   if (path === '/login') return 'login';
   if ((path === '/' && url.searchParams.has('id')) || /^\/cards\/[^/]+(?:\/edit)?$/.test(path)) return 'card';
   if (['/', '/cards'].includes(path)) return 'cards';
-  if (['/wiki', '/scenarios', '/graph', '/archives'].includes(path)) return path.slice(1);
+  if (['/wiki', '/scenarios', '/graph'].includes(path)) return path.slice(1);
   if (path === '/share' || path.startsWith('/share/')) return 'share';
   if (type === 'Script' || path.startsWith('/ui/') && path.endsWith('.js')) return 'script';
   if (type === 'Stylesheet' || path.endsWith('.css')) return 'style';

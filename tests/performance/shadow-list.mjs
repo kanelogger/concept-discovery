@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { authHTTPSFixture, owner } from '../service/auth-https-fixture.mjs';
-import { buildContent } from '../../scripts/build-content.mjs';
+import { buildRawContent } from '../../scripts/build-raw-content.mjs';
 import { startContentShadow } from '../../scripts/start-content-shadow.mjs';
 import { launchMeasurementBrowser, runPairs } from './field-load.mjs';
 
@@ -15,17 +15,14 @@ export async function withShadowList(run) {
   const rawRoot=join(root,'raw'), output=join(root,'release');
   const service=await authHTTPSFixture();
   try {
-    const libraryId='synthetic-list', cards={};
+    const libraryId='synthetic-list';
     for(let index=0;index<20;index++) {
       const id='card-'+String(index+1).padStart(2,'0'),who='学科'+(index%5+1), dir=join(rawRoot,who,id);
       mkdirSync(dir,{recursive:true});
       writeFileSync(join(dir,'article.md'),'---\nname: 合成卡 '+(index+1)+'\n---\n\n## 核心理解\n\n记录一次观察。\n');
-      cards[id]={id,updated:'20261123080000'};
     }
-    const metadataFile=join(root,'metadata.json'),baselineFile=join(root,'baseline.json');
-    writeFileSync(metadataFile,JSON.stringify({version:1,libraryId,cards,readings:{},history:{sources:{},proposals:{},events:{}}}));
-    writeFileSync(baselineFile,JSON.stringify({version:1,libraryId,sources:[],proposals:[],events:[]}));
-    buildContent({rawRoot,metadataFile,baselineFile,output});
+    writeFileSync(join(rawRoot,'.sync.json'),JSON.stringify({version:1,identity:libraryId}));
+    buildRawContent({rawRoot,output});
     const file=join(root,'shadow.json');
     writeFileSync(join(root,'agent-token'),randomUUID(),{mode:0o600});
     writeFileSync(file,JSON.stringify({backend:'content-shadow',publicUrl:service.url,port:0,libraryId,

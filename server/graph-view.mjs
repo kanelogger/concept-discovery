@@ -4,13 +4,13 @@ import { cardExcerpt, catalogTitle, parseCatalog } from '../lib/scenario-view.mj
 import { fail, validBlockID } from '../lib/read-contract.mjs';
 import { renderCardReferences } from './card-references.mjs';
 
-export function graphDocument({ markdown, id, title, legacyFixedFields, blocks }, available, origin, resolveDocumentId) {
+export function graphDocument({ markdown, id, title, legacyFixedFields }, available, origin, resolveDocumentId) {
   const body = fromMarkdown(markdown).children;
   const tags = tagsFromNodes(body, { proseOnly: true });
   const disciplines = disciplinesFromTags(tags);
   const catalog = title === catalogTitle ? parseCatalog(body, available, origin, resolveDocumentId) : undefined;
   const { references } = renderCardReferences(markdown, {
-    origin, id, legacyFixedFields, blocks, membershipLines: catalog?.membershipLines, annotate: false,
+    origin, id, legacyFixedFields, membershipLines: catalog?.membershipLines, annotate: false,
   });
   return { categories: disciplines.length ? disciplines : tags, disciplines, summary: cardExcerpt(body), references, catalog };
 }

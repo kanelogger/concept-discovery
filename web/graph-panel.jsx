@@ -1,7 +1,7 @@
 // Graph inspector adapted from yibie/claude-best-practices-zh, mindmap/graph.html (MIT).
 import { useLayoutEffect, useRef } from 'react';
 
-export function relatedCards(layout, node) {
+function relatedCards(layout, node) {
   return (layout.adjacent.get(node.id) || []).map(edge => {
     const outgoing = edge.source === node.id;
     const other = layout.byId.get(outgoing ? edge.target : edge.source);

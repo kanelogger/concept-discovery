@@ -51,12 +51,11 @@ export function assetPath(path){
   if(!decoded.startsWith('/assets/') || /[\\\u0000%]/.test(decoded) || decoded.split('/').slice(2).some(x=>!x||x==='.'||x==='..'))fail('outside_scope','附件路径无效');
   return '/data'+decoded;
 }
-export function createReaderApp({agentToken,publicUrl,authMode='required',authStore,trustedProxyAddress,scenarioTimeoutMs=30000,graphTimeoutMs=120000,wechatShare,getShareMaterial=defaultShareMaterial,lifecycle,requireLifecycleReadiness=false,
-  uiAssetRoot,previousUIAssetRoot=process.env.CONCEPT_PREVIOUS_UI_DIR,requireUIAssets=false,contentReader,contentApproval}, {legacy,lifecycleEndpoint} = {}){
+export function createReaderApp({agentToken,publicUrl,authMode='required',authStore,trustedProxyAddress,wechatShare,getShareMaterial=defaultShareMaterial,
+  uiAssetRoot,previousUIAssetRoot=process.env.CONCEPT_PREVIOUS_UI_DIR,requireUIAssets=false,contentReader,contentApproval}){
   if(!agentToken)throw new Error('Agent token is required');
-  if(!contentReader && !legacy)throw new Error('A knowledge reader is required');
-  const reader = contentReader ?? legacy;
-  const dispatch = (command, input, options) => reader.dispatch(command, input, options);
+  if(!contentReader)throw new Error('A knowledge reader is required');
+  const dispatch = (command, input, options) => contentReader.dispatch(command, input, options);
   const publicOrigin=new URL(publicUrl),origin=publicOrigin.origin;
   if(new URL(publicUrl).href!==origin+'/')throw new Error('publicUrl must be an origin');
   const authRequired=authenticationMode(publicOrigin,authMode)==='required';
@@ -64,19 +63,18 @@ export function createReaderApp({agentToken,publicUrl,authMode='required',authSt
   const ui = loadUIAssets({uiAssetRoot,previousUIAssetRoot,requireUIAssets});
   function readAsset(path, signal = AbortSignal.timeout(30000)) {
     const file = assetPath(path);
-    if (contentReader) return contentReader.readAsset(file.slice('/data'.length), signal);
-    return legacy.readAsset(file, signal);
+    return contentReader.readAsset(file.slice('/data'.length), signal);
   }
   async function httpAsset(path) {
-    if (contentReader?.readAssetBytes) {
+    if (contentReader.readAssetBytes) {
       return contentReader.readAssetBytes(assetPath(path).slice('/data'.length),AbortSignal.timeout(30000));
     }
     const response=await readAsset(path);
     if (!response.ok) { await response.body?.cancel(); return null; }
-    return {response,mime:response.headers.get('content-type'),etag:contentReader && response.headers.get('etag')};
+    return {response,mime:response.headers.get('content-type'),etag:response.headers.get('etag')};
   }
-  const share=cardShareRoutes({legacyCardInfo:legacy?.cardInfo,authStore,dispatch,origin,json,readAsset,send,wechatShare,getShareMaterial,
-    activeMain:contentReader && (ref => {contentApproval?.assertReady();return contentReader.activeMain(ref);})});
+  const share=cardShareRoutes({authStore,dispatch,origin,json,readAsset,send,wechatShare,getShareMaterial,
+    activeMain:ref => {contentApproval?.assertReady();return contentReader.activeMain(ref);}});
   const tokenAuthenticated=req=>{
     const auth=req.headers.authorization;
     if(auth===undefined)return false;
@@ -93,22 +91,18 @@ export function createReaderApp({agentToken,publicUrl,authMode='required',authSt
   };
   function checkContentVisibility(recheckApproval = true) {
     if (recheckApproval) contentApproval?.assertReady();
-    if (!contentReader || !authStore?.shares) return;
+    if (!authStore?.shares) return;
     for (const id of authStore.shares.fencedIds()) {
       if (contentReader.activeMain(id)) fail('content_unavailable','内容包仍包含已隐藏的主卡，请核对候选版本。');
     }
   }
   async function publicDocument(input, data, req, token) {
-    if (legacy) data = legacy.renderDocument(data, origin);
-    const shareable = authRequired && !token && (contentReader
-      ? (await share.cardInfo(input.id))?.id === data.id
-      : data.deletable === true);
-    if (contentReader && authRequired && !token && !readSession(req,authStore)) fail('unauthorized','请登录后继续。');
+    const shareable = authRequired && !token && (await share.cardInfo(input.id))?.id === data.id;
+    if (authRequired && !token && !readSession(req,authStore)) fail('unauthorized','请登录后继续。');
     return {...data,editable:false,deletable:false,readOnlyReason,
-      ...(shareable && {shareable:true}),...(shareable && !contentReader && lifecycle && {canArchive:true})};
+      ...(shareable && {shareable:true})};
   }
   async function initialPage(url, req) {
-    if (!contentReader) return '';
     const route=readRoute(url.href);
     if (route.redirect || !['list','detail'].includes(route.kind)) return '';
     const session=authRequired ? readSession(req,authStore) : null;
@@ -150,16 +144,11 @@ export function createReaderApp({agentToken,publicUrl,authMode='required',authSt
       const canonicalUI = rawPath === url.pathname && url.origin === origin && !url.username && !url.password;
       const path = uiRequest && !canonicalUI ? '/ui/' : url.pathname;
       if(contentApproval && path!=='/api/status') contentApproval.assertReady();
-      if(requireLifecycleReadiness&&path!=='/api/status'){
-        let ready;
-        try{ready=(await lifecycle?.ready())?.ready===true;}catch{}
-        if(!ready)fail('lifecycle_unavailable','维护账本和线上库尚未完成核对。');
-      }
       if(path==='/api/readiness'&&req.method==='GET'){
-        if (!requireLifecycleReadiness && !contentApproval) fail('lifecycle_unavailable','当前部署未启用维护就绪门禁。');
+        if (!contentApproval) fail('lifecycle_unavailable','当前部署未启用维护就绪门禁。');
         send(res,200,{ok:true,data:{ready:true}});return;
       }
-      const page=path==='/archives' ? authRequired&&Boolean(lifecycle) : isReadingPage(path);
+      const page=isReadingPage(path);
       const safeMethod=req.method==='GET'||req.method==='HEAD';
       const sharePage=authRequired&&isSharePage(path)&&safeMethod;
       const publicShareRead=safeMethod&&(sharePage||(authRequired&&isShareResource(path))||path===defaultCover);
@@ -173,7 +162,6 @@ export function createReaderApp({agentToken,publicUrl,authMode='required',authSt
       }
       if(req.method!=='GET'&&!publicShareRead&&!token)originCheck(req);
       if(authRequired&&await sessionEndpoint({req,res,path,origin,originCheck,json,send,store:authStore,trustedProxyAddress}))return;
-      if(authRequired&&lifecycleEndpoint&&await lifecycleEndpoint({req,res,path,authStore,lifecycle,originCheck,json,send,trustedProxyAddress}))return;
       if(authRequired&&await share.handle({req,res,path}))return;
       if(req.method==='GET'&&path==='/login'){
         if(!authRequired||readSession(req,authStore)){
@@ -209,7 +197,6 @@ export function createReaderApp({agentToken,publicUrl,authMode='required',authSt
         const seed = page && !sharePage ? await initialPage(url, req) : '';
         const html=content.toString('utf8').replaceAll('__AUTH_MODE__',authMode)
           .replace('<!-- UI_ASSETS -->',()=>nonce ? '<meta name="style-nonce" content="'+nonce+'">'+ui.entryHTML : ui.entryHTML)
-          .replaceAll('__LIFECYCLE__',authRequired&&lifecycle?'enabled':'disabled')
           .replace('<!-- INITIAL_PAGE -->',()=>seed);
         const preview=sharePage?await share.pagePreview(path):null;
         if(sharePage&&path!=='/share'&&!preview)res.statusCode=404;
@@ -221,30 +208,12 @@ export function createReaderApp({agentToken,publicUrl,authMode='required',authSt
       if((path==='/api/scenarios'||path==='/api/graph')&&req.method==='GET'){
         if(res.destroyed)return;
         const graph=path==='/api/graph';
-        if (contentReader) {
-          const { body, etag } = await contentReader.readView(graph ? 'graph' : 'scenarios');
-          if (authRequired && !readSession(req,authStore)) fail('unauthorized','请登录后继续。');
-          checkContentVisibility();
-          if (!revalidate(req, res, etag)) {
-            res.setHeader('Content-Type', 'application/json; charset=utf-8');
-            res.end(body);
-          }
-          return;
-        }
-        const disconnect=new AbortController();
-        const timeout=AbortSignal.timeout(graph?graphTimeoutMs:scenarioTimeoutMs);
-        const close=()=>disconnect.abort();
-        res.once('close',close);
-        try{
-          const options = { origin, signal: AbortSignal.any([disconnect.signal, timeout]) };
-          const data = await legacy.readView(graph ? 'graph' : 'scenarios', options);
-          if(!res.destroyed)send(res,200,{ok:true,data});
-        }catch(error){
-          if(res.destroyed)return;
-          if(!timeout.aborted)throw error;
-          send(res,504,{ok:false,error:graph?{code:'graph_timeout',message:'图谱读取超时，请稍后重试。'}:{code:'scenario_timeout',message:'图鉴读取超时，请稍后重试。'}});
-        }finally{
-          res.off('close',close);
+        const { body, etag } = await contentReader.readView(graph ? 'graph' : 'scenarios');
+        if (authRequired && !readSession(req,authStore)) fail('unauthorized','请登录后继续。');
+        checkContentVisibility();
+        if (!revalidate(req, res, etag)) {
+          res.setHeader('Content-Type', 'application/json; charset=utf-8');
+          res.end(body);
         }
         return;
       }
@@ -269,7 +238,7 @@ export function createReaderApp({agentToken,publicUrl,authMode='required',authSt
         checkContentVisibility();
         const asset=await httpAsset(path);
         if(!asset){send(res,404,{ok:false,error:{code:'not_found',message:'附件不存在'}});return;}
-        if (contentReader && authRequired && !readSession(req,authStore)) {
+        if (authRequired && !readSession(req,authStore)) {
           await asset.response?.body?.cancel();
           fail('unauthorized','请登录后继续。');
         }
@@ -284,7 +253,7 @@ export function createReaderApp({agentToken,publicUrl,authMode='required',authSt
           return;
         }
         const body = asset.bytes ?? Buffer.from(await asset.response.arrayBuffer());
-        if (asset.response && contentReader) checkContentVisibility();
+        if (asset.response) checkContentVisibility();
         res.end(body);return;
       }
       send(res,404,{ok:false,error:{code:'not_found',message:'页面或操作不存在'}});
@@ -292,7 +261,7 @@ export function createReaderApp({agentToken,publicUrl,authMode='required',authSt
       if(res.destroyed)return;
       if(res.headersSent){res.destroy();return;}
       let message=String(error.message??'操作失败');
-      for(const secret of [agentToken,legacy?.token])if(secret)message=message.replaceAll(secret,'[redacted]');
+      if(agentToken)message=message.replaceAll(agentToken,'[redacted]');
       res.setHeader('Cache-Control','no-store');
       res.removeHeader('ETag');
       const code=error.code??'error';

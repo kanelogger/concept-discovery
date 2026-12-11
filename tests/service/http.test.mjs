@@ -1,13 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer,request} from 'node:http';
-import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
-import {tmpdir} from 'node:os';
-import {join} from 'node:path';
 import {parseFragment} from 'parse5';
-import { createApp,assetPath } from '../../server/app.mjs';
+import { createReaderApp, assetPath } from '../../server/reader-http.mjs';
 import { renderMarkdown } from '../../server/render.mjs';
-import { loadServiceConfig } from '../../server/main.mjs';
 
 // fetch owns Host and Sec-Fetch-Mode; use HTTP directly to exercise those boundaries.
 const requestStatus=(url,headers)=>new Promise((resolve,reject)=>{
@@ -68,8 +64,16 @@ test('only Kane card links navigate inside the application', () => {
 test('explicit local browser access needs no credentials while origin and independent Agent Token boundaries remain',async()=>{
   const calls=[];
   const origin='http://127.0.0.1';
-  const server=createApp({authMode:'local',publicUrl:origin,agentToken:'agent-secret',api:{origin:'http://kernel:6806',c:{token:'kernel-secret'}},executeCommand:async(_api,name,input)=>{
-    calls.push({name,input});if(name==='get-document')return {id:'20261105000000-abcdefg',editable:false,markdown:'# 旧标题\n\n旧格式中文正文：API 与 JavaScript。',blocks:[{id:'20261105000001-abcdefg',markdown:'# 旧标题'}]};if(input.fail)throw new Error('kernel-secret agent-secret');return {items:[]};
+  const server=createReaderApp({authMode:'local',publicUrl:origin,agentToken:'agent-secret',contentReader:{
+    async dispatch(name,input){
+      calls.push({name,input});
+      if(name==='get-document'){
+        const markdown='# 旧标题\n\n旧格式中文正文：API 与 JavaScript。';
+        return {id:'20261105000000-abcdefg',editable:false,markdown,html:renderMarkdown(markdown),blocks:[{id:'20261105000001-abcdefg',markdown:'# 旧标题'}]};
+      }
+      if(input.fail)throw new Error('agent-secret');
+      return {items:[]};
+    },
   }});
   await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
   const url='http://127.0.0.1:'+server.address().port;
@@ -95,6 +99,7 @@ test('explicit local browser access needs no credentials while origin and indepe
       const removed=await fetch(url+'/api/session',{method,headers:{origin}});
       assert.equal(removed.status,404,method);assert.equal(removed.headers.get('set-cookie'),null);
     }
+    calls.length=0;
     assert.equal((await call('/api/v1/commands/list',{})).status,403);
     assert.equal((await call('/api/v1/commands/list',{}, {authorization:'Bearer kernel-secret'})).status,401);
     assert.equal((await call('/api/v1/commands/list',{}, {authorization:'Basic invalid',origin})).status,401);
@@ -112,40 +117,27 @@ test('explicit local browser access needs no credentials while origin and indepe
     const old=await call('/api/v1/commands/get-document',{id:'20261105000000-abcdefg'},{authorization:'Bearer agent-secret'});
     const legacy=(await old.json()).data;assert.match(legacy.html,/旧格式中文正文：/);assert.match(legacy.html,/API 与 JavaScript/);
     const failure=await call('/api/v1/commands/list',{fail:true},{authorization:'Bearer agent-secret'});
-    const text=await failure.text();assert.doesNotMatch(text,/kernel-secret|agent-secret/);
+    const text=await failure.text();assert.doesNotMatch(text,/agent-secret/);
     assert.equal((await call('/api/v1/commands/list',{}, {cookie:'cd_session=obsolete',origin})).status,200);
   }finally{await new Promise(ok=>server.close(ok));}
 });
 
 test('local anonymous attachment reads stay same-origin and verify the configured hostname',async t=>{
   let reads=0;
-  const kernel=createServer(async(req,res)=>{
-    assert.equal(req.url,'/api/file/getFile');assert.equal(req.headers.authorization,'Token kernel-fixture');
-    reads++;res.setHeader('Content-Type','image/png');res.end('fixture-image');
-  });
-  await new Promise(resolve=>kernel.listen(0,'127.0.0.1',resolve));
-  const app=createApp({authMode:'local',publicUrl:'http://127.0.0.1',agentToken:'agent-fixture',api:{origin:'http://127.0.0.1:'+kernel.address().port,c:{token:'kernel-fixture'}}});
+  const app=createReaderApp({authMode:'local',publicUrl:'http://127.0.0.1',agentToken:'agent-fixture',contentReader:{
+    async readAsset(path){
+      assert.equal(path,'/assets/image.png');
+      reads++;
+      return new Response('fixture-image',{headers:{'Content-Type':'image/png'}});
+    },
+  }});
   await new Promise(resolve=>app.listen(0,'127.0.0.1',resolve));
-  t.after(async()=>{await new Promise(resolve=>app.close(resolve));await new Promise(resolve=>kernel.close(resolve));});
+  t.after(()=>new Promise(resolve=>app.close(resolve)));
   const url='http://127.0.0.1:'+app.address().port+'/assets/image.png';
   const image=await fetch(url,{headers:{'sec-fetch-site':'same-origin'}});
   assert.equal(image.status,200);assert.equal(await image.text(),'fixture-image');assert.equal(image.headers.get('set-cookie'),null);
   for(const headers of [{origin:'https://wrong.invalid'},{'sec-fetch-site':'cross-site'},{'sec-fetch-site':'same-site'},{host:'rebound.invalid'},{authorization:'Bearer invalid'}])assert.notEqual(await requestStatus(url,headers),200,JSON.stringify(headers));
   assert.equal(reads,1);
-});
-
-test('reader startup ignores retired access codes, model credentials and stored model settings',t=>{
-  const root=mkdtempSync(join(tmpdir(),'cd-service-config-'));t.after(()=>rmSync(root,{recursive:true,force:true}));
-  writeFileSync(join(root,'agent-token'),'fixture-agent');writeFileSync(join(root,'kernel-token'),'fixture-kernel');
-  writeFileSync(join(root,'kernel.json'),JSON.stringify({url:'http://kernel:6806',tokenFile:'kernel-token',internal:true}));
-  const file=join(root,'service.json');
-  for(const legacy of [{},{accessCodeFile:'does-not-exist',llm:{baseUrl:'https://unused.example/v1',model:'retired',apiKeyFile:'does-not-exist'}}]){
-    writeFileSync(file,JSON.stringify({auth:{mode:'local'},publicUrl:'http://127.0.0.1',agentTokenFile:'agent-token',kernelConfig:'kernel.json',...legacy}));
-    const config=loadServiceConfig(file);assert.equal(config.agentToken,'fixture-agent');assert.equal(config.kernelConfig.token,'fixture-kernel');
-    assert.equal(Object.hasOwn(config,'accessCode'),false);
-    assert.equal(Object.hasOwn(config,'modelSettings'),false);
-    assert.equal(Object.hasOwn(config,'llm'),false);
-  }
 });
 
 
@@ -185,52 +177,6 @@ test('legacy card HTML preserves Chinese prose, technical names, code and source
   assert.match(html,/<code>const locale = &quot;en&quot;<\/code>/);
   assert.match(html,/href="https:\/\/example.org\/original"/);
   assert.match(html,/保留正文/);
-});
-
-test('read-only detail resolves whole-document links and preserves native block anchors', async t => {
-  const first = '20261105000000-abcdefg';
-  const second = '20261105000001-abcdefg';
-  const third = '20261105000002-abcdefg';
-  const definitionId = '20261105000003-abcdefg';
-  const paragraph = '[读出处][source] 或访问 https://example\\.org/guide\\-1、www.example.org/manual。';
-  const definition = '[source]: https://example.org/original';
-  const image = '<img src="/assets/example.png" alt="例图">';
-  const markdown = [paragraph, definition, image, paragraph].join('\n\n');
-  const blocks = [
-    { id: first, markdown: paragraph },
-    { id: definitionId, markdown: definition },
-    { id: second, markdown: image },
-    { id: third, markdown: paragraph },
-  ];
-  const server = createApp({
-    authMode: 'local',
-    publicUrl: 'http://127.0.0.1',
-    agentToken: 'agent-secret',
-    api: { origin: 'http://kernel:6806', c: { token: 'kernel-secret' } },
-    executeCommand: async () => ({ markdown, blocks, editable: true }),
-  });
-  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-  t.after(() => new Promise(resolve => server.close(resolve)));
-  const call = async (path, body) => {
-    const response = await fetch('http://127.0.0.1:' + server.address().port + path, {
-      method: 'POST',
-      headers: { authorization: 'Bearer agent-secret', 'content-type': 'application/json' },
-      body: JSON.stringify(body),
-    });
-    assert.equal(response.status, 200);
-    const data = (await response.json()).data;
-    assert.equal(data.editable, false);
-    assert.equal(data.deletable, false);
-    assert.equal(data.question, "");
-    return data.html;
-  };
-  const detail = await call('/api/v1/commands/get-document', { id: first });
-  const preview = renderMarkdown(markdown);
-  assert.match(preview, /href="https:\/\/example\.org\/original"/);
-  assert.match(preview, /href="https:\/\/example\.org\/guide-1"/);
-  assert.match(preview, /href="https:\/\/www\.example\.org\/manual"/);
-  for (const id of [first, second, third, definitionId]) assert.match(detail, new RegExp('id="' + id + '"'));
-  assert.equal(detail.replace('<span id="' + definitionId + '"></span>', '').replace(/ id="\d{14}-[a-z0-9]{7}"/g, ''), preview);
 });
 
 test('bare addresses do not become links to a truncated destination', () => {

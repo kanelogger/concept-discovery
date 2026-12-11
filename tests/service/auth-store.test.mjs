@@ -75,19 +75,6 @@ test('global quota limits rotating sources and password hashing caps simultaneou
   await assert.rejects(login({ source: 'new-source' }), { code: 'rate_limited', retryAfter: 300 });
 });
 
-test('password reconfirmation stays bound to the session and refuses revocation during the check', async t => {
-  const { login, open, store } = await fixture(t);
-  const { token, publicId, expiresAt } = await login();
-  const request = { token, publicId, password, source:'test-source' };
-  for (const invalid of [{...request, token:publicId}, {...request, publicId:token}])
-    await assert.rejects(store.verifySessionPassword(invalid), { code:'unauthorized' });
-  await assert.rejects(store.verifySessionPassword({...request, password:'incorrect'}), { code:'invalid_credentials' });
-  assert.deepEqual({...await store.verifySessionPassword(request)}, { publicId, expiresAt });
-  const pending = store.verifySessionPassword(request);
-  open().logout(token);
-  await assert.rejects(pending, { code:'unauthorized' });
-});
-
 test('revocation fences in-flight password checks and password reset revokes established sessions', async t => {
   const { login, open, store } = await fixture(t);
   const original = await login();

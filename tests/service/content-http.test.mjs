@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
-import { createApp } from '../../server/app.mjs';
+import { createReaderApp } from '../../server/reader-http.mjs';
 import { cardShareStore } from '../../server/card-share-store.mjs';
 
 const origin = 'https://127.0.0.1';
@@ -49,14 +49,14 @@ async function fixture(t) {
       return new Response(null, {status:404});
     },
   };
-  const app = createApp({
+  const app = createReaderApp({
     publicUrl: origin, agentToken:'fixture-agent', contentReader,
     authStore:{shares, session: token => state.session && token === 'fixture-owner' ? {publicId:'owner'} : null},
     wechatShare:{async sign() {await state.beforeSign?.(); return {signature:'fixture'};}},
     getShareMaterial(info) {
       return info.rawId === 'old-card' ? {title:'转发标题', description:'摘要', cover:picture} : {title:info.title, description:''};
     },
-    requireLifecycleReadiness:true, lifecycle:{ready:()=>({ready:state.ready})},
+    contentApproval:{assertReady() { if (!state.ready) throw Object.assign(new Error('unapproved'), {code:'content_unavailable'}); }},
   });
   t.after(async () => {
     if (app.listening) await new Promise(resolve => {app.close(resolve); app.closeAllConnections();});

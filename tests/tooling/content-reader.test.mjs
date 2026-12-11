@@ -3,8 +3,8 @@ import test from 'node:test';
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { hash } from '../../lib/siyuan.mjs';
-import { buildContent } from '../../scripts/build-content.mjs';
+import { hash } from '../../lib/read-contract.mjs';
+import { buildRawContent } from '../../scripts/build-raw-content.mjs';
 import { startContentShadow } from '../../scripts/start-content-shadow.mjs';
 import { openContentReader } from '../../server/content-reader.mjs';
 
@@ -16,11 +16,9 @@ function sample(t) {
   const png=readFileSync(new URL('../../web/share-cover.png',import.meta.url));
   writeFileSync(join(folder,'assets','chart.png'),png);
   writeFileSync(join(folder,'article.md'),'---\nname: 阅读样本\n---\n\n## 核心理解\n\n![示意](assets/chart.png)\n');
-  const libraryId='isolated-shadow', metadataFile=join(root,'metadata.json'), baselineFile=join(root,'history.json'), directory=join(root,'release');
-  writeFileSync(metadataFile,JSON.stringify({version:1,libraryId,cards:{reader:{id:'reader',updated:'20261126080000'}},readings:{},
-    history:{sources:{},proposals:{},events:{}}}));
-  writeFileSync(baselineFile,JSON.stringify({version:1,libraryId,sources:[],proposals:[],events:[]}));
-  buildContent({rawRoot,metadataFile,baselineFile,output:directory});
+  const libraryId='isolated-shadow', directory=join(root,'release');
+  writeFileSync(join(rawRoot,'.sync.json'),JSON.stringify({version:1,identity:libraryId}));
+  buildRawContent({rawRoot,output:directory});
   const options={directory,libraryId,origin:'http://127.0.0.1',manifestSha256:hash(readFileSync(join(directory,'manifest.json')))};
   return {root,directory,png,options};
 }

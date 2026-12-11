@@ -42,10 +42,10 @@ function alignScenarioPosition(position, data) {
     ...(position.jumpEntry && { jumpEntry }),
     ...((moved || !validCategory) && { top: undefined, focusId: undefined }) };
 }
-export class RequestError extends Error {
+class RequestError extends Error {
   constructor(code, message, status = 0) { super(message); this.code = code; this.status = status; }
 }
-export function errorText(error, fallback = "操作未完成，请稍后重试。") {
+function errorText(error, fallback = "操作未完成，请稍后重试。") {
   if (["outside_scope", "not_found", "identity_conflict"].includes(error.code)) return "未找到这张卡片，或它不在当前知识库中。";
   if (error.code === "transport_unknown") return "暂时无法连接知识库，请检查服务后重试。";
   return fallback;

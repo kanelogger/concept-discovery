@@ -56,16 +56,8 @@ export function renderCardReferences(markdown, { origin, id, annotate = true, ..
   const tree = parseFragment(html, { sourceCodeLocationInfo: annotate });
   const counts = new Map(), contexts = new Map(), references = [], edits = [];
   function bookmark(node, anchor) {
-    const { startOffset, endOffset } = node.sourceCodeLocation.startTag;
-    // Preserve the original block bookmark beside the focusable citation link.
-    const originalId = node.sourceCodeLocation.attrs?.id;
-    if (originalId) {
-      const originalAttribute = html.slice(originalId.startOffset, originalId.endOffset);
-      edits.push([startOffset, startOffset, '<span ' + originalAttribute + '></span>']);
-      edits.push([originalId.startOffset, originalId.endOffset, 'id="' + anchor + '"']);
-    } else {
-      edits.push([endOffset - 1, endOffset - 1, ' id="' + anchor + '"']);
-    }
+    const { endOffset } = node.sourceCodeLocation.startTag;
+    edits.push([endOffset - 1, endOffset - 1, ' id="' + anchor + '"']);
   }
   function visit(node, context, member) {
     if (contextTags.has(node.tagName)) context = node;
