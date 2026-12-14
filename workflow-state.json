@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "task_id": "0087-add-self-evidence-card",
-  "task_file": "tasks/0087-add-self-evidence-card.md",
-  "phase": "complete",
-  "updated_at": "2026-12-11",
-  "summary": "新增「自明性」知识卡，同步元认知与思维方法论及历史学与哲学两级导读并通过原稿与临时内容包校验。"
+  "task_id": "0088-production-release",
+  "task_file": "tasks/0088-production-release.md",
+  "phase": "blocked",
+  "updated_at": "2026-12-14",
+  "summary": "本机验证通过，待腾讯云登录后核对生产基线并部署。"
 }
