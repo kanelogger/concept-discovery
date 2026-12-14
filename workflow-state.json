@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "0088-production-release",
   "task_file": "tasks/0088-production-release.md",
-  "phase": "blocked",
+  "phase": "complete",
   "updated_at": "2026-12-14",
-  "summary": "本机验证通过，待腾讯云登录后核对生产基线并部署。"
+  "summary": "e4cfe0d 已部署腾讯云正式站第 10 代，259 张卡精确匹配，新增卡搜索与公网登录入口通过。"
 }
