@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "task_id": "0094-pc-reader",
-  "task_file": "tasks/0094-pc-reader.md",
+  "task_id": "0095-pc-release",
+  "task_file": "tasks/0095-pc-release.md",
   "phase": "complete",
   "updated_at": "2026-12-19",
-  "summary": "PC 阅读站接入 259 张真实卡和 14 个学科，独立复核与本机回归通过。预览位于 127.0.0.1:6806/cards，未发布。"
+  "summary": "已发布桌面阅读站 24c303f。第 12 代正式服务、259 张卡、搜索、只读正文和公网程序均已核对，站主登录后的公网交互未实测。"
 }
