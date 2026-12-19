@@ -22,17 +22,19 @@ function inspect(c, adjacent) {
     '<h2>相关知识卡</h2>'+[...adjacent].map(id=>'<button class="nearby" data-do="node" data-value="'+id+'">'+drawing(id)+cards[id].name+icon('next',15)+'</button>').join('');
 }
 function coordinates(id) {
-  const order=[...cards[id].links];
-  for(const c of cards) if(c.links.includes(id)&&!order.includes(c.id))order.push(c.id);
-  for(const c of cards)if(!order.includes(c.id)&&c.id!==id)order.push(c.id);
+  const order=[...neighbours(id)];
+  for(const c of cards)if(visibleCard(c.id)&&!order.includes(c.id)&&c.id!==id)order.push(c.id);
   const points=[];
   points[id]=[550,390];
   order.forEach((n,i)=>{
     const k=i<8?i:i-8;
-    const angle=(i<8? k/8+.057 : k/15-.013)*Math.PI*2;
+    const angle=(i<8? k/Math.min(8,order.length)+.057 : k/(order.length-8)-.013)*Math.PI*2;
     points[n]=[550+Math.cos(angle)*(i<8?234:464),390+Math.sin(angle)*(i<8?151:315)];
   });
   return points;
+}
+function neighbours(id) {
+  return new Set([...cards[id].links,...cards.filter(c=>c.links.includes(id)).map(c=>c.id)].filter(visibleCard));
 }
 function selectNode(id,initial=false) {
   if(!initial && id===state.id){showCard(id);return;}
@@ -43,16 +45,16 @@ function selectNode(id,initial=false) {
     resetMap();
   }
   const points=coordinates(id);
-  const adjacent=new Set([...cards[id].links,...cards.filter(c=>c.links.includes(id)).map(c=>c.id)]);
+  const adjacent=neighbours(id);
   const paint=()=>{
-    const paths=links.map(([a,b])=>{
+    const paths=links.filter(([a,b])=>points[a] && points[b]).map(([a,b])=>{
       const active=a===id||b===id;
       const [x1,y1]=points[a],[x2,y2]=points[b];
       const mx=(x1+x2)/2+(y2-y1)*.085, my=(y1+y2)/2-(x2-x1)*.085;
       return '<path d="M'+x1+' '+y1+'Q'+mx+' '+my+' '+x2+' '+y2+'" data-a="'+a+'" data-b="'+b+'" class="'+(active?'hot':'')+'"/>';
     });
     $('#threads').innerHTML=paths.join('');
-    $('.pins').innerHTML=cards.map(c=>{
+    $('.pins').innerHTML=cards.filter(c=>points[c.id]).map(c=>{
       const [x,y]=points[c.id];
       const selected=c.id===id, near=adjacent.has(c.id);
       return '<button class="pin '+(selected?'center':near?'near':'far')+'" data-do="node" data-value="'+c.id+

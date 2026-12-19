@@ -14,41 +14,54 @@ const store = {
   }
 };
 const saved = new Set(store.read('saves', [1, 13, 18]).filter(id => cards[id]));
+// Bin membership hides a card without destroying its bookmark or the mock data.
+const bin = new Set(store.read('bin', []).filter(id => cards[id]));
+const visibleCard = id => cards[id] && !bin.has(id);
+const liveSaved = () => [...saved].filter(visibleCard);
 let recent = store.read('recent', []).filter(id => cards[id]);
 let dark = store.read('dark', false), size = store.read('size', 19);
-let narrow = false, typing = false, scrollFrame = 0, deckBusy = false;
+let narrow = false, typing = false, scrollFrame = 0;
 let toastTimer, hintTimer, popupTrigger;
 const sortLabels = ['按学科', '最近更新', '按名称'];
-const base = { page:'library', id:5, slide:0, cat:-1, saved:false, order:0, q:'', scroll:0, depth:0, focused:false, answers:false };
+const base = { fromDeck:false, ids:null, page:'library', id:5, slide:0, cat:-1, saved:false, bin:false, flipped:false, order:0, q:'', scroll:0, depth:0, focused:false, answers:false };
 let state = { ...base };
 const esc = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const readId = value => /^\d+$/.test(value) && cards[Number(value)] ? Number(value) : null;
 const initial = location.hash.slice(1).split('/');
-if (['read','graph','deck'].includes(initial[0])) {
+if (['read','graph','deck','stacks'].includes(initial[0])) {
   state.page = initial[0];
   state.id = readId(initial[1]) ?? 5;
 }
-if (history.state?.demo === 'room') state = history.state;
+if(initial[0]==='saved' || initial[0]==='bin') state[initial[0]]=true;
+if (history.state?.demo === 'room') state = {...base,...history.state};
 history.scrollRestoration = 'manual';
 
 function button(action, symbol, label, value = '', cls = '', sz = 20) {
   return '<button type="button" class="tool '+cls+'" data-do="'+action+'" data-value="'+value+'" aria-label="'+label+'" data-hint="'+label+'">'+icon(symbol, sz)+'</button>';
 }
 function bookmark(id) {
+  if (bin.has(id)) return button('restore','restore','恢复卡片',id,'restore-card',21);
   const on = saved.has(id);
-  return button('bookmark','save',on ? '取消收藏' : '收藏',id,'save-card'+(on ? ' marked':''),19);
+  return button('bookmark','star',on ? '取消收藏' : '收藏',id,'save-card'+(on ? ' marked':''),19);
 }
 function drawing(id, cls = '') {
   // Each of the two plates contains twelve individual engravings.
   const pos = id % 12;
   return '<span aria-hidden="true" class="drawing plate-'+(id<12?'a':'b')+' '+cls+'" style="background-position:'+(pos%4)*100/3+'% '+Math.floor(pos/4)*50+'%"></span>';
 }
-function toast(text) {
+function toast(text, undo=false) {
   const node = $('#toast');
   node.textContent = text;
+  if (undo) node.insertAdjacentHTML('beforeend',button('undo','undo','撤销这次操作','','',17));
   node.classList.add('show');
+  node.classList.toggle('can-undo',undo);
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => node.classList.remove('show'), 1350);
+  toastTimer = setTimeout(clearToast,undo?4400:1400);
+}
+function clearToast() {
+  clearTimeout(toastTimer);
+  $('#toast').classList.remove('show','can-undo');
+  $('#toast').replaceChildren();
 }
 function theme() {
   document.documentElement.classList.toggle('night',dark);
@@ -59,8 +72,7 @@ function theme() {
     item.setAttribute('aria-pressed',String(dark));
   });
 }
-function toggleSave(id) {
-  const on = !saved.has(id);
+function setSaved(id,on) {
   if (on) saved.add(id); else saved.delete(id);
   store.put('saves',[...saved]);
   $$('[data-do="bookmark"][data-value="'+id+'"]').forEach(node => {
@@ -69,10 +81,38 @@ function toggleSave(id) {
     node.setAttribute('aria-pressed',String(on));
     if (on && !motion.matches) node.animate([{transform:'scale(.78)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:330});
   });
-  if (state.page === 'library' && state.saved) updateList();
-  toast(on ? '已收藏' : '已取消收藏');
+  refreshCounts();
+}
+function toggleSave(id) {
+  if (!visibleCard(id)) return;
+  forgetUndo(id);
+  const on=!saved.has(id);
+  setSaved(id,on);
+  if(state.page==='library'&&state.saved)updateList();
+  if(state.page==='deck' && state.saved) {
+    draw(false);
+    record();
+  }
+  toast(on?'已收藏':'已取消收藏');
+}
+function refreshCounts() {
+  $$('[data-count]').forEach(node=>{
+    node.textContent=node.dataset.count==='saved'?liveSaved().length:bin.size;
+    node.classList.toggle('zero',node.textContent==='0');
+  });
+}
+function restoreCard(id) {
+  if(!bin.delete(id))return;
+  store.put('bin',[...bin]);
+  forgetUndo(id);
+  if (state.page==='read') {
+    state.scroll=scrollY;
+    draw(false);
+  } else updateList();
+  toast('已恢复 · '+cards[id].name);
 }
 function noteReading(id) {
+  if (bin.has(id)) return;
   recent = [id,...recent.filter(item => item!==id)].slice(0,8);
   store.put('recent',recent);
 }
@@ -114,7 +154,8 @@ function pop(trigger, content, kind) {
   if (trigger.matches(':focus-visible')) $('button',popup)?.focus();
 }
 function recentMenu(trigger) {
-  pop(trigger,'<strong>最近阅读</strong>' + (recent.length ? recent.map(id =>
+  const available=recent.filter(visibleCard);
+  pop(trigger,'<strong>最近阅读</strong>' + (available.length ? available.map(id =>
     '<button data-do="read" data-value="'+id+'">'+drawing(id)+'<span>'+cards[id].name+'</span>'+icon('next',15)+'</button>').join('') :
     '<p>还没有阅读记录</p>'),'recent-menu');
 }
@@ -123,7 +164,7 @@ function filtered() {
   const needle = state.q.trim().toLowerCase();
   const rank = new Map();
   const matches = cards.filter(c => {
-    if (state.saved && !saved.has(c.id) || state.cat>=0 && c.subject!==state.cat) return false;
+    if (bin.has(c.id)!==state.bin || (state.saved && !saved.has(c.id)) || (state.cat>=0 && c.subject!==state.cat)) return false;
     if (!needle) return true;
     const alias=c.alias.toLowerCase();
     const score = c.name === needle ? 0 : alias===needle ? 1 : c.name.includes(needle) ? 2 :
@@ -132,7 +173,9 @@ function filtered() {
     return score<5;
   });
   return matches.sort((a,b) => (needle ? rank.get(a.id)-rank.get(b.id) : 0) ||
-    (state.order===1 ? b.date-a.date : state.order===2 ? a.name.localeCompare(b.name,'zh-CN') : a.id-b.id));
+    (state.bin ? [...bin].indexOf(b.id)-[...bin].indexOf(a.id) :
+      state.saved && !state.order ? [...saved].indexOf(b.id)-[...saved].indexOf(a.id) :
+      state.order===1 ? b.date-a.date : state.order===2 ? a.name.localeCompare(b.name,'zh-CN') : a.id-b.id));
 }
 function matched(text) {
   const word=state.q.trim().toLowerCase();
@@ -154,18 +197,25 @@ function coverCopy(slide) {
   return '<h1><a href="#read/'+card.id+'" data-do="read" data-value="'+card.id+'">'+card.name+'</a><span class="seal">选读</span></h1>'+
     '<p>'+card.intro+'<br>'+card.line+'</p><div class="cover-actions"><a class="read-it" data-do="read" data-value="'+card.id+'" href="#read/'+card.id+'">开始阅读 '+icon('arrow',18)+'</a>'+bookmark(card.id)+'</div>';
 }
-function cover() {
-  return '<section class="panorama" aria-label="精选知识卡">'+features.map((f,i) =>
-    '<img alt="" draggable="false" class="vista vista-'+f.art+(i===state.slide?' shown':'')+'" src="art/'+f.art+'.webp" fetchpriority="'+(i===state.slide?'high':'low')+'">').join('')+
-    '<div class="wrap panorama-page"><div class="cover-copy" aria-live="polite">'+coverCopy(state.slide)+'</div>'+
-    '<div class="cover-controls">'+button('feature','prev','上一张选读',-1,'',18)+
-    '<div class="indicators">'+features.map((_,i)=>'<button aria-label="第 '+(i+1)+' 张选读" aria-pressed="'+(i===state.slide)+'" data-do="feature-at" data-value="'+i+'"></button>').join('')+
-    '</div>'+button('feature','next','下一张选读',1,'',18)+'</div></div></section>';
+function slides() {
+  return features.flatMap((feature,i)=>visibleCard(feature.id)?[i]:[]);
 }
-function rotateFeature(n) {
-  state.slide=(n+features.length)%features.length;
-  $$('.vista').forEach((el,i)=>el.classList.toggle('shown',i===state.slide));
-  $$('.indicators button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===state.slide)));
+function cover() {
+  const available=slides();
+  if(!available.length)return '';
+  if(!available.includes(state.slide))state.slide=available[0];
+  const controls=available.length<2?'':'<div class="cover-controls">'+button('feature','prev','上一张选读',-1,'',18)+
+    '<div class="indicators">'+available.map((i,n)=>'<button aria-label="第 '+(n+1)+' 张选读" aria-pressed="'+(i===state.slide)+'" data-do="feature-at" data-value="'+i+'"></button>').join('')+
+    '</div>'+button('feature','next','下一张选读',1,'',18)+'</div>';
+  return '<section class="panorama" aria-label="精选知识卡">'+available.map(i =>
+    '<img alt="" draggable="false" class="vista vista-'+features[i].art+(i===state.slide?' shown':'')+'" data-slide="'+i+'" src="art/'+features[i].art+'.webp" fetchpriority="'+(i===state.slide?'high':'low')+'">').join('')+
+    '<div class="wrap panorama-page"><div class="cover-copy" aria-live="polite">'+coverCopy(state.slide)+'</div>'+controls+'</div></section>';
+}
+function rotateFeature(n,relative=false) {
+  const available=slides();
+  state.slide=relative?available[(available.indexOf(state.slide)+n+available.length)%available.length]:n;
+  $$('.vista').forEach(el=>el.classList.toggle('shown',Number(el.dataset.slide)===state.slide));
+  $$('.indicators button').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.value)===state.slide)));
   const copy=$('.cover-copy');
   copy.innerHTML=coverCopy(state.slide);
   if (!motion.matches) copy.animate([{opacity:.2,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],
@@ -173,14 +223,18 @@ function rotateFeature(n) {
   record();
 }
 function categories() {
-  const choices=[{title:'全部学科',icon:'grid'},...subjects];
+  const item=(action,symbol,title,count,active,cat='')=>
+    '<button data-do="'+action+'" data-value="'+cat+'" aria-label="'+title+'" '+(narrow?'data-hint="'+title+'" ':'')+
+    'aria-pressed="'+active+'">'+icon(symbol,18)+'<span>'+title+'</span><small '+
+    (action==='saved'||action==='bin'?'data-count="'+action+'"':'')+'>'+count+'</small></button>';
+  const regular = !state.saved&&!state.bin;
   return '<aside class="categories"><div class="rail-title"><h2>学科目录</h2>'+
     button('collapse','panel',narrow?'展开目录':'收起目录','','',17)+'</div><div class="rail-items">'+
-    choices.map((s,i)=>{
-      const count=cards.filter(c=>(i===0 || c.subject===i-1)&&(!state.saved || saved.has(c.id))).length;
-      return '<button data-do="category" data-value="'+(i-1)+'" aria-label="'+s.title+'" '+(narrow?'data-hint="'+s.title+'" ':'')+
-        'aria-pressed="'+(state.cat===i-1)+'">'+icon(s.icon,18)+'<span>'+s.title+'</span><small>'+count+'</small></button>';
-    }).join('')+'</div></aside>';
+    item('category','grid','全部学科',cards.length-bin.size,regular&&state.cat===-1,-1)+
+    item('saved','star','我的收藏',liveSaved().length,state.saved)+
+    item('bin','bin','回收站',bin.size,state.bin)+
+    '<hr>'+subjects.map((s,i)=>item('category',s.icon,s.title,cards.filter(c=>c.subject===i&&visibleCard(c.id)).length,regular&&state.cat===i,i)).join('')+
+    '</div></aside>';
 }
 function row(c) {
   const date = (c.date.getMonth()+1)+' 月 '+c.date.getDate()+' 日';
@@ -188,19 +242,29 @@ function row(c) {
     drawing(c.id)+'<div class="row-text"><div class="row-title"><h3>'+matched(c.name)+'</h3><i>'+matched(c.alias)+'</i></div><p>'+preview(c)+'</p></div></a>'+
     (state.order===1?'<time>'+date+'</time>':'')+bookmark(c.id)+'</article>';
 }
+function viewPicker(inStacks=false) {
+  return '<div class="view-picker">'+button('list','list','列表视图','',inStacks?'':'picked',19)+button('deck','stack','卡堆阅读','',inStacks?'picked':'',19)+'</div>';
+}
 function collection() {
   const items = filtered();
-  const headline = state.q.trim() ? '搜索结果' : state.saved ? '我的收藏' : subjects[state.cat]?.title ?? '全部知识卡';
-  const clear = (state.q||state.saved||state.cat!==-1) ? button('reset','close','清除筛选','','clear',16) : '';
-  return '<div class="collection-tools"><div class="section-title"><h2>'+headline+'</h2><span aria-live="polite">'+items.length+'</span>'+clear+'</div>'+
-    '<div class="arrange"><button class="order" data-do="sort" aria-expanded="false">'+icon('sort',18)+sortLabels[state.order]+icon('down',14)+'</button>'+
-    '<i class="divider"></i>'+button('random','shuffle','随机阅读','','',19)+
-    '<div class="view-picker">'+button('list','list','列表视图','','picked',19)+button('deck','stack','卡堆阅读','','',19)+'</div></div></div>'+
+  const headline = state.bin?'回收站':state.saved?'我的收藏':state.q.trim()?'搜索结果':subjects[state.cat]?.title??'全部知识卡';
+  const clear = state.q||state.saved||state.bin||state.cat!==-1 ? button('reset','close','清除筛选','','clear',16) : '';
+  const tools = state.bin ? '' : '<button class="order" data-do="sort" aria-expanded="false">'+icon('sort',18)+
+    (state.saved&&!state.order?'收藏顺序':sortLabels[state.order])+icon('down',14)+'</button>'+
+    '<i class="divider"></i>'+button('random','shuffle','随机阅读','','',19)+viewPicker();
+  const empty = state.q?'没有找到匹配的卡片':state.bin?'回收站是空的':state.saved?'还没有收藏':'这个学科暂无卡片';
+  return '<div class="collection-tools"><div class="section-title">'+
+    (state.fromDeck?button('back','back','返回卡堆','','',21):'')+'<h2>'+headline+'</h2><span aria-live="polite">'+items.length+'</span>'+clear+'</div>'+
+    '<div class="arrange">'+tools+'</div></div>'+
     (items.length?'<div class="rows">'+items.map(row).join('')+'</div>':
-     '<div class="empty">'+icon(state.saved?'save':'search',30)+'<h3>'+(state.saved&&!saved.size?'还没有收藏':'没有找到匹配的卡片')+'</h3><button data-do="reset">查看全部知识卡</button></div>');
+     '<div class="empty">'+icon(state.bin?'bin':state.saved?'star':'search',30)+'<h3>'+empty+'</h3><button data-do="reset">查看全部知识卡</button></div>');
 }
 function showCover() {
-  return !state.saved && !state.q.trim();
+  return !state.bin && !state.saved && !state.q.trim() && slides().length;
+}
+function syncListActions() {
+  const empty=!filtered().length;
+  $$('.arrange [data-do="deck"],.arrange [data-do="random"]').forEach(b=>b.disabled=empty);
 }
 function library() {
   return (showCover()?cover():'')+'<div class="wrap library'+(narrow?' narrow':'')+'">'+categories()+
@@ -214,18 +278,17 @@ function updateList() {
   else if (!showCover()) banner?.remove();
   $('.categories').outerHTML=categories();
   $('.collection').innerHTML=collection();
-  $('.arrange [data-do="deck"]').disabled=!filtered().length;
-  $('.arrange [data-do="random"]').disabled=!filtered().length;
+  syncListActions();
   syncHeader();
   record();
 }
 function searchNow() {
   if (typing) return;
   const q=search.value;
-  if (state.page!=='library') return travel({page:'library',cat:-1,q,saved:false});
+  if (state.page!=='library') return travel({page:'library',cat:-1,q,saved:false,bin:false,fromDeck:false});
   if (!state.q && q) {
     state.beforeSearch = {cat:state.cat,saved:state.saved,order:state.order,scroll:scrollY};
-    state.cat=-1; state.saved=false;
+    state.cat=-1;
   }
   state.q=q;
   const restore=!q && state.beforeSearch;
@@ -234,7 +297,7 @@ function searchNow() {
   scrollTo(0,restore?.scroll||0);
 }
 function syncHeader() {
-  $$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.label===state.page&&!state.saved?'page':'false'));
+  $$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.label===(state.page==='stacks'?'library':state.page)?'page':'false'));
   $('[data-do="saved"]').classList.toggle('active',state.saved && state.page==='library');
   if(search.value!==state.q) search.value=state.q;
   $('#shortcut').hidden=!!state.q;
@@ -245,12 +308,12 @@ function syncHeader() {
 function readScreen(c) {
   const recommendation=features.find(item=>item.id===c.id);
   const text = state.answers;
-  const entryList = state.ids?.length ? state.ids : cards.map(x=>x.id);
+  const entryList=(state.ids||[]).filter(id=>bin.has(id)===bin.has(c.id));
   const next=cards[entryList[(entryList.indexOf(c.id)+1)%entryList.length]];
   const artwork=recommendation?'<img class="folio" alt="" src="art/'+recommendation.art+'.webp">':'';
   return '<div class="reader-top"><div class="wrap"><div class="book-path">'+button('back','back','返回','','',22)+
     '<span>'+subjects[c.subject].title+'</span></div><span class="running-title">'+c.name+'</span><div class="reader-actions">'+
-    button('graph','network','在图谱中查看',c.id)+bookmark(c.id)+'<i class="divider"></i>'+
+    (bin.has(c.id)?'':button('graph','network','在图谱中查看',c.id))+bookmark(c.id)+'<i class="divider"></i>'+
     '<button class="tool font-button" data-do="font" aria-label="文字大小" data-hint="文字大小" aria-expanded="false">Aa</button>'+
     button('theme','moon','夜间模式')+button('concentrate',state.focused?'shrink':'focus',state.focused?'退出专注':'专注阅读')+'</div></div>'+
     '<div id="reading-progress" class="progress"></div></div>'+
@@ -262,12 +325,12 @@ function readScreen(c) {
     '<button class="think-toggle" data-do="answer" aria-expanded="'+text+'">'+(text?'收起':'看答案')+icon('down',16)+'</button>'+
     '<div class="reply"><div><p>'+c.answer+'</p></div></div></section>'+
     '<section class="connections" id="chapter-3"><h2>接着读</h2><div class="linked">'+
-    c.links.map(id=>'<a data-do="read" data-value="'+id+'" href="#read/'+id+'">'+drawing(id)+'<span>'+cards[id].name+'</span>'+icon('arrow',16)+'</a>').join('')+
+    c.links.filter(visibleCard).map(id=>'<a data-do="read" data-value="'+id+'" href="#read/'+id+'">'+drawing(id)+'<span>'+cards[id].name+'</span>'+icon('arrow',16)+'</a>').join('')+
     '</div></section>'+
-    (next.id!==c.id?'<a class="next-page" href="#read/'+next.id+'" data-do="turn-read" data-value="'+next.id+'"><span>下一张</span> '+next.name+icon('arrow',20)+'</a>':'')+
+    (next&&next.id!==c.id?'<a class="next-page" href="#read/'+next.id+'" data-do="turn-read" data-value="'+next.id+'"><span>下一张</span> '+next.name+icon('arrow',20)+'</a>':'')+
     '</article><aside class="chapter-rail"><nav aria-label="本页目录">'+
     ['核心理解','换个角度','试着回想','接着读'].map((name,i)=>'<button data-do="jump" data-value="'+i+'">'+name+'</button>').join('')+
-    '</nav><button class="rail-graph" data-do="graph" data-value="'+c.id+'">'+icon('network',16)+'图谱</button></aside></div>';
+    '</nav>'+(bin.has(c.id)?'':'<button class="rail-graph" data-do="graph" data-value="'+c.id+'">'+icon('network',16)+'图谱</button>')+'</aside></div>';
 }
 function readingScroll() {
   scrollFrame=0;
@@ -292,75 +355,11 @@ function changeSize(delta) {
   $$('[data-do="resize-type"]').forEach(el=>el.disabled=(size===16&&el.dataset.value==='-1'||size===26&&el.dataset.value==='1'));
   readingScroll();
 }
-function deckMarkup() {
-  const c=cards[state.id], index=state.ids.indexOf(state.id);
-  return '<div class="study-top wrap"><div class="book-path">'+button('back','back','返回','','',22)+
-    '<span>'+(state.q?'搜索结果':state.saved?'我的收藏':subjects[state.cat]?.title||'全部知识卡')+
-    '</span></div><div class="meter"><span>'+(index+1)+' <small>/ '+state.ids.length+'</small></span><div><i style="width:'+((index+1)/state.ids.length*100)+'%"></i></div></div>'+
-    '<div class="reader-actions">'+button('shuffle','shuffle','打乱顺序')+button('theme','moon','夜间模式')+button('back','close','退出卡堆')+'</div></div>'+
-    '<div class="desk"><div class="study-zone">'+button('move','prev','上一张',-1,'turn',26)+
-    '<div class="pack"><div class="flash" tabindex="0" role="button" aria-label="翻转卡片" aria-pressed="false" data-do="flip">'+
-    '<div class="paper-face front">'+drawing(c.id)+'<h1>'+c.name+'</h1><i>'+c.alias+'</i><p>'+c.prompt+'</p><span class="turn-over">'+icon('flip',18)+'翻转</span></div>'+
-    '<div class="paper-face reverse" aria-hidden="true"><h2>'+c.name+'</h2><p>'+c.answer+'</p><div class="answer-note">'+c.intro+'</div><span class="turn-over">'+icon('flip',18)+'翻转</span></div></div>'+
-    '<div class="deck-actions">'+bookmark(c.id)+button('read','pages','阅读全文',c.id)+'</div></div>'+
-    button('move','next','下一张',1,'turn',26)+'</div></div>';
+function path() {
+  if(state.page==='library')return state.bin?'#bin':state.saved?'#saved':'#library';
+  if(state.page==='stacks')return '#stacks';
+  return '#'+state.page+'/'+state.id;
 }
-function flip() {
-  const pack=$('.pack'), yes=pack.classList.toggle('flipped');
-  $('.flash').setAttribute('aria-pressed',String(yes));
-  $('.front').setAttribute('aria-hidden',String(yes));
-  $('.reverse').setAttribute('aria-hidden',String(!yes));
-}
-function advance(step) {
-  if (deckBusy || state.page!=='deck' || state.ids.length<2) return;
-  deckBusy=true;
-  const pack=$('.pack'), index=state.ids.indexOf(state.id);
-  const move=()=>{
-    deckBusy=false;
-    if (!pack.isConnected || state.page!=='deck') return;
-    state.id=state.ids[(index+step+state.ids.length)%state.ids.length];
-    record();
-    draw(false);
-    if(!motion.matches) $('.pack').animate([{transform:'translateY(12px) scale(.97)',opacity:.5},{transform:'none',opacity:1}],{duration:280,easing:'cubic-bezier(.2,.9,.2,1)'});
-    $('.flash').focus({preventScroll:true});
-  };
-  if (motion.matches) move();
-  else pack.animate([{transform:getComputedStyle(pack).transform},{transform:'translateX('+(-step*270)+'px) rotate('+(-step*7)+'deg)',opacity:0}],
-    {duration:190,fill:'forwards',easing:'ease-in'}).finished.then(move,()=>{deckBusy=false;});
-}
-function connectPack() {
-  const flash=$('.flash'), pack=$('.pack');
-  if (state.ids.length<2) {
-    $$('[data-do="move"],[data-do="shuffle"]').forEach(el=>el.disabled=true);
-    $('[data-do="shuffle"]').hidden=true;
-    return;
-  }
-  let startX=null, offset=0;
-  flash.onpointerdown=e=>{
-    if (e.button || deckBusy || !e.isPrimary) return;
-    startX=e.clientX; offset=0;
-    flash.setPointerCapture(e.pointerId);
-  };
-  flash.onpointermove=e=>{
-    if(startX===null)return;
-    offset=e.clientX-startX;
-    if(Math.abs(offset)>5) {
-      flash.dataset.drag='yes';
-      pack.style.transform='translateX('+offset+'px) rotate('+offset/33+'deg)';
-    }
-  };
-  flash.onpointerup=flash.onpointercancel=e=>{
-    if (startX===null) return;
-    startX=null;
-    if(e.type!=='pointercancel' && Math.abs(offset)>80) advance(offset<0?1:-1);
-    else if (offset) {
-      if(!motion.matches)pack.animate([{transform:pack.style.transform},{transform:'none'}],{duration:170});
-      pack.style.transform='';
-    }
-    setTimeout(()=>{delete flash.dataset.drag;},0);
-  };
-}
-function path() { return '#'+state.page+(state.page==='library'?'':'/'+state.id); }
 function record() {
   state.scroll=scrollY;
   history.replaceState({...state,demo:'room'},'',path());
@@ -399,17 +398,23 @@ function showCard(id, keepList=false) {
   travel({page:'read',id,ids:ids?.includes(id) && (state.page!=='read'||keepList) ? ids : cards.map(c=>c.id)});
 }
 function draw(animate=true) {
-  hideHint();closePopup();
+  hideHint();closePopup();clearToast();cancelDeck();
   document.querySelector('body>.folio')?.remove();
-  if(!state.ids?.length)state.ids=cards.map(c=>c.id);
-  if(state.page==='deck'&&!state.ids.includes(state.id))state.id=state.ids[0];
+  if(state.page==='graph'&&!visibleCard(state.id)) {
+    const first=cards.find(c=>visibleCard(c.id));
+    if(first) state.id=first.id;
+    else Object.assign(state,{page:'library',bin:true,saved:false,cat:-1,q:''});
+  }
+  if(state.page==='read'&&!state.ids)state.ids=cards.map(c=>c.id);
   syncHeader();
   const c=cards[state.id];
   let title='知识卡';
   if(state.page==='library') {
     surface.innerHTML=library();
     document.body.classList.remove('quiet');
-    if (!filtered().length) $$('[data-do="deck"],[data-do="random"]').forEach(b=>b.disabled=true);
+    syncListActions();
+  } else if(state.page==='stacks'){
+    title='卡堆';surface.innerHTML=stackGallery();bindGallery();
   } else if(state.page==='read') {
     title=c.name; noteReading(c.id);
     surface.innerHTML=readScreen(c);
@@ -423,15 +428,15 @@ function draw(animate=true) {
   document.title=title+' · Concept Discovery';
   scrollTo({top:state.scroll,behavior:'instant'});
   if(state.page==='read') bindExample();
+  refreshCounts();
   if(animate&&!motion.matches)surface.animate([{opacity:.35},{opacity:1}],{duration:340,easing:'cubic-bezier(.16,.9,.25,1)'});
   readingScroll();
 }
 function goLibrary(options={}) {
   travel({...base,slide:state.slide,...options});
 }
-function selectCategory(n) {
+function refreshCollection() {
   const top = Math.min(scrollY,$('.library').offsetTop-$('#mast').offsetHeight);
-  state.cat=n;
   updateList();
   scrollTo({top,behavior:'instant'});
   record();
@@ -448,22 +453,32 @@ function perform(trigger) {
     case 'turn-read': showCard(v,true);break;
     case 'graph': {
       const id=trigger.dataset.value!==undefined&&cards[v]?v:features[state.slide].id;
-      travel({page:'graph',id,q:'',saved:false,cat:-1});break;
+      travel({page:'graph',id,q:'',saved:false,bin:false,cat:-1,ids:null});break;
     }
-    case 'saved': goLibrary({saved:!(state.saved && state.page==='library')});break;
+    case 'saved':
+    case 'bin':
+      if(state.page==='library'&&state[action]){
+        if(trigger.closest('.mast'))goBack();
+        break;
+      }
+      goLibrary({[action]:true,fromDeck:['stacks','deck'].includes(state.page)});break;
+    case 'restore':restoreCard(v);break;
+    case 'undo':undoMove();break;
     case 'theme': dark=!dark;store.put('dark',dark);theme();break;
     case 'bookmark':toggleSave(v);break;
     case 'recent':recentMenu(trigger);break;
-    case 'feature':rotateFeature(state.slide+v);break;
+    case 'feature':rotateFeature(v,true);break;
     case 'feature-at':rotateFeature(v);break;
-    case 'category':selectCategory(v);break;
+    case 'category':
+      state.cat=v;state.saved=false;state.bin=false;state.fromDeck=false;state.beforeSearch=null;
+      refreshCollection();break;
     case 'collapse':
       narrow=!narrow;
       $('.library').classList.toggle('narrow',narrow);
       $('.categories').outerHTML=categories();break;
     case 'sort':
-      pop(trigger,sortLabels.map((label,i)=>'<button data-do="order" data-value="'+i+'" aria-pressed="'+(state.order===i)+'">'+icon(['grid','clock','sort'][i],16)+label+(state.order===i?icon('check',16):'')+'</button>').join(''),'sort-menu');break;
-    case 'order':state.order=v;selectCategory(state.cat);break;
+      pop(trigger,sortLabels.map((label,i)=>'<button data-do="order" data-value="'+i+'" aria-pressed="'+(state.order===i)+'">'+icon(['grid','clock','sort'][i],16)+(state.saved&&!i?'收藏顺序':label)+(state.order===i?icon('check',16):'')+'</button>').join(''),'sort-menu');break;
+    case 'order':state.order=v;refreshCollection();break;
     case 'clear':search.value='';searchNow();search.focus();break;
     case 'reset':goLibrary();break;
     case 'random':{
@@ -471,23 +486,20 @@ function perform(trigger) {
       if (pool.length>1)pool=pool.filter(c=>c.id!==recent[0]);
       if (pool.length)showCard(pool[Math.floor(Math.random()*pool.length)].id);break;
     }
-    case 'deck': {
-      const ids=filtered().map(c=>c.id);
-      if(ids.length)travel({page:'deck',id:ids[0],ids});
+    case 'deck':
+      if(state.page==='stacks')break;
+      if(state.q.trim()||state.saved)openDeck(filtered().map(c=>c.id),state.cat);
+      else travel({page:'stacks',q:'',bin:false,saved:false});
       break;
-    }
-    case 'list':scrollTo({top:0,behavior:motion.matches?'instant':'smooth'});break;
-    case 'move':advance(v);break;
-    case 'flip': if(!trigger.dataset.drag)flip();break;
-    case 'shuffle':{
-      const ids=[...state.ids];
-      for(let n=ids.length-1;n>0;n--){
-        const j=Math.floor(Math.random()*(n+1));
-        [ids[n],ids[j]]=[ids[j],ids[n]];
-      }
-      if(ids[0]===state.id)ids.push(ids.shift());
-      state.ids=ids;state.id=ids[0];draw();record();break;
-    }
+    case 'pile':openDeck(cards.filter(c=>c.subject===v).map(c=>c.id),v,trigger);break;
+    case 'list':
+      if(state.page==='stacks')returnToList();
+      else scrollTo({top:0,behavior:motion.matches?'instant':'smooth'});
+      break;
+    case 'move':advance(v===1?'next':'previous');break;
+    case 'swipe':advance(trigger.dataset.value);break;
+    case 'flip':if(!trigger.dataset.drag)flip();break;
+    case 'shuffle':shuffleDeck();break;
     case 'answer':
       state.answers=!state.answers;
       trigger.setAttribute('aria-expanded',String(state.answers));
@@ -547,7 +559,7 @@ document.addEventListener('keydown',e=>{
     else if(e.target===search)search.blur();
     else if(state.focused)perform($('[data-do="concentrate"]'));
     else if(state.page!=='library')goBack();
-    else if(state.q||state.saved||state.cat!==-1)goLibrary();
+    else if(state.q||state.saved||state.bin||state.cat!==-1)goLibrary();
     return;
   }
   if ((key==='k'&&(e.metaKey||e.ctrlKey))||(!input&&key==='/')) {
@@ -562,7 +574,8 @@ document.addEventListener('keydown',e=>{
     return;
   }
   if(state.page==='deck') {
-    if (key==='arrowright'||key==='arrowleft') {e.preventDefault();advance(key==='arrowright'?1:-1);}
+    const move={arrowleft:'previous',arrowright:'next',arrowup:'save',delete:'bin'}[key];
+    if(move) {e.preventDefault();if(!e.repeat)advance(move);}
     if((key===' '||key==='enter')&&!e.target.closest('button')) {e.preventDefault();flip();}
   } else if(state.page==='read'){
     if(key==='f')perform($('[data-do="concentrate"]'));
@@ -578,9 +591,15 @@ search.addEventListener('compositionstart',()=>{typing=true;});
 search.addEventListener('compositionend',()=>{typing=false;searchNow();});
 search.addEventListener('input',searchNow);
 window.addEventListener('popstate',e=>{
+  if(state.page==='deck' && e.state?.page==='stacks') {
+    const rect=$('.pack')?.getBoundingClientRect();
+    if(rect) pendingPile={cat:state.cat,left:rect.left,top:rect.top,width:rect.width,height:rect.height};
+  }
   if (!e.state?.demo) {state={...base};}
-  else state=e.state;
+  else state={...base,...e.state};
   draw();
+  // An action in the reader (or another tab) may have removed this history entry's card.
+  if(state.id!==e.state?.id || state.page!==e.state?.page)record();
 });
 window.addEventListener('scroll',()=>{
   hideHint();
@@ -588,6 +607,18 @@ window.addEventListener('scroll',()=>{
   if (!scrollFrame) scrollFrame=requestAnimationFrame(readingScroll);
 },{passive:true});
 window.addEventListener('resize',()=>{hideHint();closePopup();readingScroll();});
+// A second tab can be open on the collection while the first is in a deck.
+window.addEventListener('storage',event=>{
+  const target = event.key==='cd.studio.1.saves' ? saved : event.key==='cd.studio.1.bin' ? bin : null;
+  if (!target) return;
+  const next=new Set(store.read(target===saved?'saves':'bin',[]).filter(id=>cards[id]));
+  for (const {id} of cards) if (target.has(id)!==next.has(id)) forgetUndo(id);
+  target.clear();
+  for (const id of next)target.add(id);
+  state.scroll=scrollY;
+  draw(false);
+  record();
+});
 window.addEventListener('pagehide',record);
 window.addEventListener('DOMContentLoaded',()=>{
   $$('[data-icon]').forEach(el=>{el.innerHTML=icon(el.dataset.icon,el.dataset.icon==='search'?17:20);});

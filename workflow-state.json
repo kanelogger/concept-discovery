@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "task_id": "0091-reading-experience",
-  "task_file": "tasks/0091-reading-experience.md",
+  "task_id": "0092-reading-room-stacks",
+  "task_file": "tasks/0092-reading-room-stacks.md",
   "phase": "complete",
   "updated_at": "2026-12-19",
-  "summary": "独立 PC 阅读 Demo 已完成并打开，24 张模拟卡，预览位于 http://127.0.0.1:6819/ 。正式站和知识原稿未改动。"
+  "summary": "独立 PC Demo 已更新六叠卡、抽卡、收藏与回收站，六项离线交互验证通过。本机入口 http://127.0.0.1:6819/?v=2#stacks"
 }
