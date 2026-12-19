@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "task_id": "0090-remove-wiki-nav",
-  "task_file": "tasks/0090-remove-wiki-nav.md",
+  "task_id": "0091-reading-experience",
+  "task_file": "tasks/0091-reading-experience.md",
   "phase": "complete",
   "updated_at": "2026-12-19",
-  "summary": "已移除资料导航，保留原文阅读和旧链接。已核验并保留本地预览。"
+  "summary": "独立 PC 阅读 Demo 已完成并打开，24 张模拟卡，预览位于 http://127.0.0.1:6819/ 。正式站和知识原稿未改动。"
 }

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Concept Discovery · 知识卡</title>
+  <link rel="icon" href="art/binding.svg">
+  <link rel="preload" href="art/river.webp" as="image">
+  <link rel="stylesheet" href="room.css">
+  <script src="cards.js" defer></script>
+  <script src="symbols.js" defer></script>
+  <script src="examples.js" defer></script>
+  <script src="room.js" defer></script>
+  <script src="map.js" defer></script>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs>
+      <filter id="paper-key" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -5 -5 -5 14.7 0"/>
+      </filter>
+      <filter id="night-key" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1.2 -1.2 -1.2 3.46 0"/>
+      </filter>
+    </defs>
+  </svg>
+  <header class="mast" id="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="#library" aria-label="Concept Discovery" data-do="home">
+        <img src="art/binding.svg" alt="" width="39" height="39">Concept Discovery
+      </a>
+      <nav class="tabs" aria-label="主导航">
+        <a href="#library" data-do="home" data-label="library"><span data-icon="pages"></span>知识卡</a>
+        <a href="#graph" data-do="graph" data-label="graph"><span data-icon="network"></span>图谱</a>
+      </nav>
+      <div class="mast-tools">
+        <label class="finder">
+          <span data-icon="search"></span>
+          <input type="search" id="search" placeholder="搜索知识卡" aria-label="搜索知识卡" autocomplete="off" maxlength="84" spellcheck="false">
+          <kbd id="shortcut">⌘ K</kbd>
+          <button type="button" data-do="clear" aria-label="清空搜索" hidden><span data-icon="close"></span></button>
+        </label>
+        <button class="tool" data-do="recent" data-hint="最近阅读" aria-label="最近阅读" aria-expanded="false"><span data-icon="clock"></span></button>
+        <button class="tool" data-do="saved" data-hint="我的收藏" aria-label="我的收藏"><span data-icon="save"></span></button>
+        <i class="divider"></i>
+        <button class="tool" id="night" data-do="theme" aria-label="夜间模式" data-hint="夜间模式"><span data-icon="moon"></span></button>
+      </div>
+    </div>
+    <div class="progress" id="progress"></div>
+  </header>
+  <main id="surface"></main>
+  <aside id="popup" hidden></aside>
+  <div role="status" id="toast" aria-live="polite"></div>
+  <div role="tooltip" id="hint"></div>
+</body>
+</html>
