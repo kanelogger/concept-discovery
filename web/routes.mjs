@@ -1,23 +1,37 @@
 export const pageSize = 20;
+export const emptyFilters = { query: "", tag: "", updatedFrom: "", updatedTo: "", page: 1 };
+export const hasFilters = filters => Boolean(filters.query?.trim() || filters.tag || filters.updatedFrom || filters.updatedTo);
+export const hasScenes = data => data?.catalog?.status === "ready" &&
+  data.catalog.groups.some(group => group.entries.some(entry => entry.items.length));
+
+function atlasPosition(url, legacy) {
+  const params = url.searchParams;
+  let categoryId = "";
+  try { categoryId = decodeURIComponent(url.hash.slice(1)); } catch {}
+  const view = params.get("view") === "scenes" || (legacy && params.get("view") !== "discipline") ? "scenes" : "disciplines";
+  const entryId = params.get("entry"), cardId = params.get("card");
+  const selection = entryId && cardId ? { jumpEntry: entryId, open: { [view]: entryId }, cards: { [entryId]: cardId } } : {};
+  return { view, categoryId, ...selection };
+}
+
 export function readRoute(value) {
   const url = new URL(value, 'http://localhost');
   const params = url.searchParams;
   const number = Number(params.get('page') || 1);
   const filters = { query: params.get('q') || '', tag: params.get('tag') || '', updatedFrom: params.get('from') || '', updatedTo: params.get('to') || '', page: Number.isSafeInteger(number) && number>0 ? number : 1 };
   if (url.pathname==='/' && params.get('id')) return {kind:'detail',id:params.get('id'),filters,hash:url.hash};
-  if (url.pathname==='/' || url.pathname==='/cards') return {kind:'list',filters,hash:url.hash};
+  if (url.pathname==='/' || url.pathname==='/cards') {
+    // All index views share the server's private list seed, including its total.
+    const grouped = !hasFilters(filters) && !params.has("page") && params.get("view") !== "updated";
+    return {kind:'list',filters,hash:url.hash, ...(grouped && { scenario: atlasPosition(url, false) })};
+  }
   if (url.pathname === '/cards/new') {
     return { kind: 'list', filters, hash: url.hash, redirect: routeHref('list', null, filters, url.hash) };
   }
   if (url.pathname==='/wiki') return {kind:'wiki',filters,hash:''};
   if (url.pathname === '/graph') return { kind: 'graph', filters, hash: '' };
   if (url.pathname === '/scenarios') {
-    let categoryId = '';
-    try { categoryId = decodeURIComponent(url.hash.slice(1)); } catch {}
-    const view = params.get('view') === 'discipline' ? 'disciplines' : 'scenes';
-    const entryId = params.get('entry'), cardId = params.get('card');
-    const selection = entryId && cardId ? { jumpEntry: entryId, open: { [view]: entryId }, cards: { [entryId]: cardId } } : {};
-    return { kind: 'scenarios', filters, hash: url.hash, scenario: { view, categoryId, ...selection } };
+    return { kind: 'scenarios', filters, hash: url.hash, scenario: atlasPosition(url, true) };
   }
   const match=url.pathname.match(/^\/cards\/([^/]+)(\/edit)?$/);
   if (match) {
@@ -37,12 +51,13 @@ export function routeHref(kind, id, filters = {}, hash = '') {
     if (entryId && id.open?.[id.view] === entryId && id.cards?.[entryId]) {
       return atlasTargetHref({ view: id.view, categoryId: id.categoryId, entryId }, id.cards[entryId]);
     }
-    return '/scenarios' + (id?.view === 'disciplines' ? '?view=discipline' : '') +
+    return '/cards' + (id?.view === 'scenes' ? '?view=scenes' : '') +
       (id?.categoryId ? '#' + encodeURIComponent(id.categoryId) : '');
   }
   const reserved = kind === 'detail' && id === 'new';
   const path = kind === 'list' ? '/cards' : reserved ? '/' : '/cards/' + encodeURIComponent(id);
   const params=new URLSearchParams();
+  if (kind === "list" && !hasFilters(filters)) params.set("view", "updated");
   if (reserved) params.set('id', id);
   for(const [key,value]of[['q',filters.query],['tag',filters.tag],['from',filters.updatedFrom],['to',filters.updatedTo],['page',filters.page>1?filters.page:'']])if(value)params.set(key,String(value));
   return path+(params.size?'?'+params:'')+hash;
@@ -50,8 +65,8 @@ export function routeHref(kind, id, filters = {}, hash = '') {
 
 export function atlasTargetHref({ view, categoryId, entryId }, cardId) {
   const params = new URLSearchParams();
-  if (view === 'disciplines') params.set('view', 'discipline');
+  if (view === 'scenes') params.set('view', 'scenes');
   params.set('entry', entryId);
   params.set('card', cardId);
-  return '/scenarios?' + params + (categoryId ? '#' + encodeURIComponent(categoryId) : '');
+  return '/cards?' + params + (categoryId ? '#' + encodeURIComponent(categoryId) : '');
 }

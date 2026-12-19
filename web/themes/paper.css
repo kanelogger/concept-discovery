@@ -33,12 +33,3 @@
   --backdrop: rgb(44 30 21 / 24%);
   --shadow: rgb(44 30 21 / 16%);
 }
-
-[data-tag-tone="0"] { --tag-bg: var(--swatch-coral); }
-[data-tag-tone="1"] { --tag-bg: var(--swatch-apricot); }
-[data-tag-tone="2"] { --tag-bg: var(--swatch-sand); }
-[data-tag-tone="3"] { --tag-bg: var(--swatch-sage); }
-[data-tag-tone="4"] { --tag-bg: var(--swatch-celadon); }
-[data-tag-tone="5"] { --tag-bg: var(--swatch-mist); }
-[data-tag-tone="6"] { --tag-bg: var(--swatch-smoke); }
-[data-tag-tone="7"] { --tag-bg: var(--swatch-plum); }

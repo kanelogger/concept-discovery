@@ -5,13 +5,12 @@ import { readRoute } from "./routes.mjs";
 import { SessionGate } from "./session.jsx";
 import { isSharedCardPath } from "./share-path.mjs";
 import { lazyRoute } from "./components/lazy-route.jsx";
+import CardList from "./card-list.jsx";
 import { Button } from "./components/ui/button.jsx";
 
 const LoginPage = lazyRoute(() => import("./login.jsx"));
-const CardList = lazyRoute(() => import("./card-list.jsx"));
 const CardReader = lazyRoute(() => import("./card-reader.jsx"));
 const KnowledgeGraph = lazyRoute(() => import("./knowledge-graph.jsx"));
-const ScenarioAtlas = lazyRoute(() => import("./scenario-atlas.jsx"), "ScenarioAtlas");
 const WikiPage = lazyRoute(() => import("./wiki.jsx"));
 const SharedCardPage = lazyRoute(() => import("./card-share.jsx"), "SharedCardPage");
 const navLink = "paper-button paper-button--text paper-button--small";
@@ -35,7 +34,7 @@ function DocumentMessage({ message, workspace }) {
 function Workspace({ workspace, onLogout }) {
   const state = useSyncExternalStore(workspace.subscribe, workspace.getSnapshot);
   const isDetail = state.route === "detail";
-  const isAtlas = state.route === "scenarios";
+  const isIndex = state.route === "list" || state.route === "scenarios";
   const isGraph = state.route === "graph";
   const selectWikiSource = sourceId => workspace.wikiPage({ sourceId });
   useEffect(() => {
@@ -61,18 +60,16 @@ function Workspace({ workspace, onLogout }) {
   const notice = <DocumentMessage message={state.message} workspace={workspace} />;
   return <>
     <a className="skip-link" href="#workspace">跳到正文</a>
-    <div id="app" className={isDetail || isAtlas || isGraph ? "app app--reading" : "app"} onClick={captureLink}>
+    <div id="app" className={isDetail || isIndex || isGraph ? "app app--reading" : "app"} onClick={captureLink}>
       <header className="app-header">
         <Brand onClick={event => {
           if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
-          void workspace.listPage();
+          void workspace.scenarioPage();
         }} />
         <nav className="app-nav" aria-label="主导航">
-          <Button id="cards-nav" variant="text" size="small" aria-current={state.route === "list" ? "page" : isDetail ? "true" : undefined}
-            onClick={() => void workspace.listPage()}>知识卡</Button>
-          <Button id="scenarios-nav" variant="text" size="small" aria-current={isAtlas ? "page" : undefined}
-            onClick={() => { if (!isAtlas) void workspace.scenarioPage(); }}>场景</Button>
+          <Button id="cards-nav" variant="text" size="small" aria-current={isIndex ? "page" : isDetail ? "true" : undefined}
+            onClick={() => void workspace.scenarioPage()}>知识卡</Button>
           <a id="graph-nav" className={navLink} href="/graph" aria-current={isGraph ? "page" : undefined}
             onClick={event => {
               if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -86,26 +83,19 @@ function Workspace({ workspace, onLogout }) {
       </header>
       <main id="workspace" className={isDetail ? "workspace page-workspace detail-workspace" : "workspace page-workspace"}
         tabIndex={-1} aria-label="知识卡工作区" aria-busy={state.navigating}
-        onScroll={isAtlas ? workspace.trackScenarioScroll : undefined}>
-        {state.route === "list" && <CardList state={state} workspace={workspace}>{notice}</CardList>}
+        onScroll={state.route === "scenarios" ? workspace.trackScenarioScroll : undefined}>
+        {isIndex && <CardList state={state} workspace={workspace}>{notice}</CardList>}
         {isGraph && <>
           {notice}
           <KnowledgeGraph positions={workspace.graphPositions} data={state.graphData} loading={state.graphLoading} error={state.graphError} view={state.graphView}
             onContentReady={workspace.routeContentReady} onViewChange={workspace.setGraphView} onOpenSource={workspace.openGraphSource} onOpenCard={workspace.openGraphCard}
-            onBack={workspace.graphBack} canGoBack={state.graphCanGoBack} onRetry={workspace.loadGraph} onOpenList={workspace.listPage} />
-        </>}
-        {isAtlas && <>
-          {notice}
-          <ScenarioAtlas data={state.scenarioData} loading={state.scenarioLoading} error={state.scenarioError}
-            onContentReady={workspace.routeContentReady} position={state.scenarioPosition} onPosition={workspace.setScenarioPosition}
-            onRetry={workspace.loadScenarios} cardHref={id => workspace.href("detail", id)} onCrossJump={workspace.jumpToAtlas}
-            onBack={workspace.backFromAtlasJump} />
+            onBack={workspace.graphBack} canGoBack={state.graphCanGoBack} onRetry={workspace.loadGraph} onOpenList={workspace.scenarioPage} />
         </>}
         {state.route === "wiki" && <WikiPage command={workspace.command}
           initialSourceId={state.wikiSourceId} onSelectSource={selectWikiSource} />}
         {state.route === "missing" && <section className="missing-page">
           <h1>页面不存在</h1>
-          <Button variant="primary" onClick={() => void workspace.listPage()}>返回列表</Button>
+          <Button variant="primary" onClick={() => void workspace.scenarioPage()}>返回知识卡</Button>
         </section>}
         {isDetail && <CardReader state={state} workspace={workspace} owner={Boolean(onLogout)}>{notice}</CardReader>}
       </main>

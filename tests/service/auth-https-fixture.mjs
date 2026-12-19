@@ -129,8 +129,13 @@ export async function authHTTPSFixture({ wechatShare, getShareMaterial, contentA
         throw new Error("Fixture received unexpected command");
       },
       async readView(name) {
+        const data = name === "scenarios" ? {
+          catalog: { status: "missing", groups: [], diagnostics: [], ids: [] },
+          disciplines: [{ id: "example", title: "研究方法", items: listItems.map(item => ({ cardId: item.id })) }],
+          cards: listItems.map(({ id, title }) => ({ id, title, excerpt: "测试摘要" })),
+        } : { complete: true, nodes: [card], edges: [] };
         return {
-          body: Buffer.from(JSON.stringify({ ok: true, data: { complete: true, nodes: [card], edges: [] } })),
+          body: Buffer.from(JSON.stringify({ ok: true, data })),
           etag: `"fixture-${name}"`,
         };
       },

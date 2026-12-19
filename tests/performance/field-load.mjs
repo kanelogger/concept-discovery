@@ -64,6 +64,15 @@ function readPaints() {
     observedUntilMs: performance.now() };
 }
 
+// Both fixed-data and SQLite fixtures use the reader's private HTML list seed.
+// Check its consumption independently of the backing store reported in source.
+export function hasInitialCardReads(waterfall, initialListMs, readableMs) {
+  return Number.isFinite(initialListMs) && Number.isFinite(readableMs) && initialListMs <= readableMs &&
+    waterfall.some(row => row.route === 'session' && row.status === 200 && !row.failure &&
+      row.endMs != null && row.endMs <= readableMs) &&
+    !waterfall.some(row => row.route === 'command-list');
+}
+
 async function takeSample(context, settings) {
   const { target, view, selector, count, timeout } = settings;
   const page = await context.newPage();
@@ -101,16 +110,12 @@ async function takeSample(context, settings) {
     const navStart = metrics.find(item => item.name === 'NavigationStart')?.value;
     const waterfall = getWaterfall(navStart, paints.entries ?? []);
     const readableMs = paints.readableMs == null || paints.fcpMs == null ? null : round(Math.max(paints.readableMs, paints.fcpMs));
-    if (!failure && settings.syntheticOwner && view === 'cards') {
-      const completed = waterfall.filter(row => row.status === 200 && row.endMs != null && row.endMs <= readableMs);
-      const owners = completed.some(row => row.route === 'session');
-      const lists = waterfall.filter(row => row.route === 'command-list');
-      if (settings.embedded) {
-        if (!owners || lists.length || paints.initialListMs == null || paints.initialListMs > readableMs) failure = 'fixture-reads-missing';
-      } else if (!owners || !completed.some(row => row.route === 'command-list')) failure = 'fixture-reads-missing';
-    }
+    if (!failure && settings.syntheticOwner && view === 'cards' &&
+        !hasInitialCardReads(waterfall, paints.initialListMs, readableMs)) failure = 'fixture-reads-missing';
     const landed = routeClass(landedURL.href, target.origin, 'Document');
-    const expectedRoute = view === 'custom' ? landed !== 'login' : view === landed;
+    // Legacy /scenarios links now open the grouped panel on /cards.
+    const expectedRoute = view === 'custom' ? landed !== 'login' : view === landed ||
+      (view === 'scenarios' && landed === 'cards' && selector === views.scenarios);
     if (!failure && (readableMs === null || !sameOrigin || !expectedRoute)) failure = 'unexpected-page';
     const sample = { failure, landed, initialListMs: paints.initialListMs ?? null, readableMs: failure ? null : readableMs,
       fcpMs: paints.fcpMs == null ? null : round(paints.fcpMs),

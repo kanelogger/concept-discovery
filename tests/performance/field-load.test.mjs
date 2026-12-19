@@ -3,7 +3,17 @@ import { createServer } from 'node:http';
 import test from 'node:test';
 import { gzipSync } from 'node:zlib';
 import { authHTTPSFixture } from '../service/auth-https-fixture.mjs';
-import { launchMeasurementBrowser, runPairs } from './field-load.mjs';
+import { hasInitialCardReads, launchMeasurementBrowser, runPairs } from './field-load.mjs';
+
+test('the fixture requires both session verification and seed consumption before display without a second list read', () => {
+  const session = { route: 'session', status: 200, endMs: 12 };
+  assert.ok(hasInitialCardReads([session], 14, 16));
+  for (const events of [[], [{ ...session, status: 401 }], [{ ...session, failure: 'canceled' }],
+    [{ ...session, endMs: 17 }], [session, { route: 'command-list' }]]) {
+    assert.equal(hasInitialCardReads(events, 14, 16), false);
+  }
+  for (const mark of [null, undefined, 17]) assert.equal(hasInitialCardReads([session], mark, 16), false);
+});
 
 test('five real cold/warm pairs classify cache, validation, documents and failure without leaking request data', async () => {
   const secret = 'private-data-never-in-report';

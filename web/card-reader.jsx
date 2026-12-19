@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { formatDate } from "./workspace.mjs";
+import { formatDate } from "./lib/card-format.mjs";
 import { TagChip } from "./tag-chip.jsx";
 import { prepareCardBody } from "./card-sections.mjs";
 import { ReaderScenarioLinks } from "./scenario-links.jsx";
@@ -181,7 +181,7 @@ export default function CardReader({ state, workspace, owner, children }) {
       <div className="record-back">
         <Button id="back-to-list" variant="text" onClick={() => void workspace.backFromCard()}>
           <span aria-hidden="true">←</span>
-          {state.graphReturn ? "返回图谱" : state.scenarioReturn ? "返回图鉴" : "返回列表"}
+          {state.graphReturn ? "返回图谱" : state.scenarioReturn ? "返回知识卡" : "返回列表"}
         </Button>
       </div>
       <div className="document-toolbar">

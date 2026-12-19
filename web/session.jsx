@@ -2,7 +2,6 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {takeInitialPage} from "./initial-page.mjs";
 import { createWorkspace } from "./workspace.mjs";
 import { brand, sessionRequest, SessionPage } from "./session-common.jsx";
-import "./session.css";
 
 function loginLocation(expired) {
   const params = new URLSearchParams({ next: location.pathname + location.search });

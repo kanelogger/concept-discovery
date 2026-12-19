@@ -1,4 +1,6 @@
 @import "./themes/paper.css";
+@import "./card-list.css";
+@import "./session.css";
 
 :root {
   color-scheme: light;
@@ -133,39 +135,6 @@ a.brand {
 }
 .paper-notice--error { background: var(--danger-surface); border-color: var(--danger-border); }
 .missing-page { padding: 3rem 1rem; text-align: center; }
-.list-page { max-width: 1240px; margin: 0 auto; padding: 42px 40px 64px; }
-.list-page h1.page-heading { margin: 0 0 30px; font-size: 28px; letter-spacing: -.025em; }
-.list-filters {
-  display: grid;
-  grid-template-columns: minmax(230px, 1fr) minmax(130px, .35fr) 145px auto;
-  align-items: end;
-  gap: 14px;
-  padding: 22px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface);
-}
-.list-filters > * { min-width: 0; margin-bottom: 0; }
-.list-filters .tag-field, .list-filters .keyword-field { min-width: 0; }
-.active-date-range { grid-column: 1 / -1; overflow-wrap: anywhere; }
-.list-meta { color: var(--muted); font-size: 13px; margin: 25px 0 14px; }
-.list-table-wrap { border: 1px solid var(--border); border-radius: 9px; overflow: hidden; }
-.list-alert { margin-top: 14px; }
-.card-title-link { font-weight: 550; overflow-wrap: anywhere; }
-.card-title-link:hover { text-decoration: underline; }
-.updated-cell { white-space: nowrap; font-size: 13px; font-variant-numeric: tabular-nums; }
-[data-tag-tone].tag-chip {
-  max-width: 100%;
-  margin-inline-end: 0;
-  background: var(--tag-bg);
-  color: var(--ink);
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-.pagination { display: flex; justify-content: end; padding-top: 22px; }
-.record-page { max-width: 1280px; margin: 0 auto; padding: 24px 36px 0; }
-.record-back { padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-.document-toolbar { min-height: 58px; }
 .document-message { margin-bottom: 24px; overflow-wrap: anywhere; }
 
 body:has(.app--reading, .list-page) { min-width: 0; }

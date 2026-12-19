@@ -1,3 +1,4 @@
+@import "./tag-chip.css";
 @import "./reader-prose.css";
 @import "./scenario-links.css";
 
@@ -23,7 +24,6 @@
   min-block-size: 39px;
   margin-block-end: 30px;
 }
-.detail-workspace .record-back { padding: 0; border: 0; }
 .detail-workspace .record-back button { padding-inline: 0 8px; color: var(--muted); }
 .detail-workspace .document-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; }
 #document-status { color: var(--muted); }

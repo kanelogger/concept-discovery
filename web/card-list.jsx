@@ -1,9 +1,8 @@
-import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "./components/ui/button.jsx";
-import { formatDate } from "./workspace.mjs";
-import { pageSize } from "./routes.mjs";
-import { TagChip } from "./tag-chip.jsx";
-import "./card-list.css";
+import { ScenarioAtlas } from "./scenario-atlas.jsx";
+import { lazyRoute } from "./components/lazy-route.jsx";
+import { emptyFilters, hasFilters, hasScenes } from "./routes.mjs";
 
 function KeywordSearch({ query, workspace }) {
   const composing = useRef(false);
@@ -12,7 +11,7 @@ function KeywordSearch({ query, workspace }) {
     event.preventDefault();
     if (!composing.current) void workspace.setQuery(event.currentTarget.elements.keyword.value, { immediate: true });
   }}>
-    <label htmlFor="search-input">关键词</label>
+    <label className="visually-hidden" htmlFor="search-input">关键词</label>
     <div className="keyword-control">
       <input id="search-input" name="keyword" type="search" placeholder="搜索标题、正文和补充阅读" maxLength={1000}
         value={composing.current ? draft : query}
@@ -43,7 +42,6 @@ function TagFilter({ state, workspace }) {
   const [open, setOpen] = useState(false);
   const field = useRef(null);
   const trigger = useRef(null);
-  const tags = state.tag && !state.tags.includes(state.tag) ? [state.tag, ...state.tags] : state.tags;
   useEffect(() => {
     if (!open) return;
     function dismiss(event) {
@@ -82,64 +80,88 @@ function TagFilter({ state, workspace }) {
   }
   return <div ref={field} className="tag-field" onKeyDown={onKeyDown}
     onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}>
-    <label id="tag-label" htmlFor="tag-filter">标签</label>
+    <label className="visually-hidden" id="tag-label" htmlFor="tag-filter">标签</label>
     <button type="button" id="tag-filter" ref={trigger} className="tag-trigger"
       aria-labelledby="tag-label tag-value" aria-expanded={open} aria-controls="tag-options" onClick={toggle}>
       <span id="tag-value">{state.tag || "全部标签"}</span>
     </button>
     {open && <div id="tag-options" className="tag-options" role="group" aria-labelledby="tag-label">
-      <button type="button" aria-pressed={!state.tag} onClick={() => choose("")}>全部标签</button>
-      {tags.map(tag => <button type="button" key={tag} aria-pressed={tag === state.tag} onClick={() => choose(tag)}>{tag}</button>)}
-      {state.tagsLoading && <p role="status">正在读取标签…</p>}
-      {state.tagsError && <div role="alert">{state.tagsError} <button type="button" onClick={() => {
+      <TagOptions state={state} choose={choose} onRetry={() => {
         trigger.current.focus();
         void workspace.loadListTags();
-      }}>重试标签</button></div>}
-      {!tags.length && !state.tagsLoading && !state.tagsError && <p>暂无标签</p>}
+      }} />
     </div>}
   </div>;
 }
 
-function PageNavigation({ page, total, loading, changePage }) {
-  const last = Math.max(1, Math.ceil(total / pageSize));
-  const firstNumber = Math.max(1, Math.min(page - 2, last - 4));
-  const numbers = [1, ...Array.from({ length: Math.min(last, 5) }, (_, i) => firstNumber + i), last];
-  const visible = [...new Set(numbers)];
-  return <nav className="pagination" aria-label="列表分页">
-    <button type="button" aria-label="上一页" disabled={loading || page <= 1}
-      onClick={() => changePage(page - 1)}>‹</button>
-    {visible.map((number, i) => <Fragment key={number}>
-      {number - visible[i - 1] > 1 && <span aria-hidden="true">…</span>}
-      <button type="button" aria-current={number === page ? "page" : undefined} aria-label={`第 ${number} 页`}
-        disabled={loading} onClick={() => { if (number !== page) changePage(number); }}>{number}</button>
-    </Fragment>)}
-    <button type="button" aria-label="下一页" disabled={loading || page >= last}
-      onClick={() => changePage(page + 1)}>›</button>
-  </nav>;
+const loadTimeline = () => import("./card-timeline.jsx");
+const Timeline = lazyRoute(loadTimeline);
+const TagOptions = lazyRoute(loadTimeline, "TagOptions", <p role="status">正在读取标签…</p>);
+const labels = { disciplines: "按学科", scenes: "按问题场景", updated: "按更新时间" };
+
+function IndexTabs({ state, workspace, view }) {
+  const [scenesAvailable, setScenesAvailable] = useState(false);
+  const data = state.scenarioRelationsData;
+  // A direct link to the timeline can bypass the grouped index entirely.
+  useEffect(() => {
+    if (data || view !== "updated") return;
+    const controller = new AbortController();
+    void workspace.readAtlasRelations(controller.signal).then(result => {
+      if (!controller.signal.aborted) setScenesAvailable(hasScenes(result));
+    }).catch(() => { /* Timeline navigation still works offline. */ });
+    return () => controller.abort();
+  }, [data, view, workspace]);
+  const showScenes = view === "scenes" || (data ? hasScenes(data) : scenesAvailable);
+  const views = Object.keys(labels).filter(key => key !== "scenes" || showScenes);
+
+  function switchTo(next) {
+    if (next === view) return;
+    if (next === "updated") void workspace.listPage({ nextFilters: emptyFilters });
+    else if (view === "updated") void workspace.scenarioPage({ position: { view: next } });
+    else workspace.setScenarioPosition({ view: next, categoryId: "", top: 0, focusId: undefined });
+    document.getElementById("workspace")?.scrollTo(0, 0);
+  }
+
+  function onKeyDown(event) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const index = views.indexOf(view);
+    const next = {
+      ArrowLeft: views.at(index - 1), ArrowRight: views[(index + 1) % views.length],
+      Home: views[0], End: views.at(-1),
+    }[event.key];
+    if (!next) return;
+    event.preventDefault();
+    switchTo(next);
+    document.getElementById("index-tab-" + next)?.focus();
+  }
+  return <div className="index-tabs" role="tablist" aria-label="知识卡浏览方式" onKeyDown={onKeyDown}>
+    {views.map(key => <button key={key} type="button" role="tab" id={"index-tab-" + key}
+      aria-selected={view === key} aria-controls="index-panel" tabIndex={view === key ? 0 : -1}
+      onClick={() => switchTo(key)}>{labels[key]}</button>)}
+  </div>;
 }
 
 export default function CardList({ state, workspace, children }) {
-  const list = useRef(null);
-  const pendingPage = useRef(null);
-  useLayoutEffect(() => {
-    workspace.routeContentReady("list");
-    if (pendingPage.current === null || state.listLoading) return;
-    const active = document.activeElement;
-    if (pendingPage.current === state.page && (active === document.body || active.closest(".pagination")))
-      list.current.querySelector(".card-title-link, #retry-list")?.focus();
-    pendingPage.current = null;
-  }, [workspace, state.items, state.listLoading, state.listError, state.page]);
-
   const { updatedFrom, updatedTo } = state;
   const hasDateRange = updatedFrom !== updatedTo;
-  return <section id="list-page" className="list-page" ref={list}>
-    <h1 className="page-heading">知识卡</h1>
+  const grouped = state.route === "scenarios";
+  const filtered = !grouped && hasFilters(state);
+  const view = grouped ? state.scenarioPosition.view : "updated";
+  const count = grouped ? state.libraryTotal : state.total;
+  return <section id="list-page" className="list-page">
+    <header className="index-heading">
+      <h1 className="page-heading" id="atlas-heading" tabIndex={-1}>知识卡</h1>
+      <span className="list-meta" role="status">
+        {state.listLoading ? "正在读取…" : count != null && !state.listError &&
+          `${filtered ? "匹配" : "共"} ${count} 张知识卡${state.listRefreshing ? " · 正在更新…" : ""}`}
+      </span>
+    </header>
     {children}
     <search id="search-form" className="list-filters">
       <KeywordSearch query={state.query} workspace={workspace} />
       <TagFilter state={state} workspace={workspace} />
       <div className="date-field">
-        <label htmlFor="updated-date">更新日期</label>
+        <label className="visually-hidden" htmlFor="updated-date">更新日期</label>
         <div className="date-control">
           <input id="updated-date" type="date" value={hasDateRange ? "" : updatedFrom}
             aria-describedby={hasDateRange ? "active-date-range" : undefined}
@@ -147,7 +169,7 @@ export default function CardList({ state, workspace, children }) {
               const day = event.currentTarget.value;
               void workspace.applyFilters({ updatedFrom: day, updatedTo: day });
             }} />
-          {(hasDateRange || !updatedFrom) && <span aria-hidden="true">请选择日期</span>}
+          {(hasDateRange || !updatedFrom) && <span aria-hidden="true">更新日期</span>}
         </div>
       </div>
       <Button id="clear-search" variant="text"
@@ -156,36 +178,12 @@ export default function CardList({ state, workspace, children }) {
         当前按更新日期范围筛选（{updatedFrom || "不限"} 至 {updatedTo || "不限"}）。
       </span>}
     </search>
-    <div className="list-meta" role="status">
-      {state.listLoading ? "正在读取…" : `共 ${state.total} 张知识卡${state.listRefreshing ? " · 正在更新…" : ""}`}
+    {!filtered && <IndexTabs state={state} workspace={workspace} view={view} />}
+    <div id="index-panel" role={filtered ? undefined : "tabpanel"} aria-labelledby={filtered ? undefined : "index-tab-" + view}>
+      {grouped ? <ScenarioAtlas data={state.scenarioData} loading={state.scenarioLoading} error={state.scenarioError}
+        onContentReady={workspace.routeContentReady} position={state.scenarioPosition} onPosition={workspace.setScenarioPosition}
+        onRetry={workspace.loadScenarios} cardHref={id => workspace.href("detail", id)} onCrossJump={workspace.jumpToAtlas}
+        onBack={workspace.backFromAtlasJump} /> : <Timeline state={state} workspace={workspace} />}
     </div>
-    <div className="list-table-wrap">
-      <table id="card-list" aria-label="知识卡列表" aria-busy={state.listLoading}>
-        <colgroup><col className="title-column" /><col className="tags-column" /><col className="date-column" /><col /></colgroup>
-        <thead><tr>
-          <th scope="col">标题</th><th scope="col">标签</th><th scope="col">更新时间</th>
-          <th scope="col"><span className="visually-hidden">操作</span></th>
-        </tr></thead>
-        <tbody>{state.items.map(item => {
-          const href = workspace.href("detail", item.id);
-          return <tr key={item.id}>
-            <td><a className="card-title-link" href={href} data-card-id={item.id}>{item.title || "未命名卡片"}</a></td>
-            <td>{item.tags?.length
-              ? <div className="row-tags">{item.tags.map(tag => <TagChip key={tag} tag={tag} />)}</div>
-              : <span className="list-secondary">未设置</span>}</td>
-            <td className="updated-cell">{formatDate(item.updated)}</td>
-            <td><a href={href}>查看</a></td>
-          </tr>;
-        })}</tbody>
-      </table>
-      {!state.items.length && !state.listLoading && !state.listError && <p id="list-message" className="list-empty">{state.listMessage}</p>}
-    </div>
-    {state.listError && <div id="list-message" className="list-alert" role="alert">{state.listMessage}
-      <Button id="retry-list" size="small" onClick={() => void workspace.loadList()}>重新读取</Button>
-    </div>}
-    <PageNavigation page={state.page} total={state.total} loading={state.listLoading} changePage={page => {
-      pendingPage.current = page;
-      void workspace.applyFilters({ page });
-    }} />
   </section>;
 }

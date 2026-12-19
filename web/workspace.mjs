@@ -1,5 +1,5 @@
 import { listPageInput, takeInitialPage } from "./initial-page.mjs";
-import { readRoute, routeHref, pageSize } from "./routes.mjs";
+import { emptyFilters, hasFilters, hasScenes, readRoute, routeHref, pageSize } from "./routes.mjs";
 import { scrollWorkspaceTo } from "./lib/utils.mjs";
 const scenarioPreferenceKey = "cd.atlas.position.v1";
 const scenarioViews = ["scenes", "disciplines"];
@@ -22,6 +22,9 @@ function readScenarioPreference(browser) {
 
 function alignScenarioPosition(position, data) {
   if (!data.catalog || !Array.isArray(data.disciplines)) return position;
+  if (position.view === "scenes" && !hasScenes(data)) {
+    position = { view: "disciplines", categoryId: "", returnIndex: position.returnIndex };
+  }
   const groups = data.catalog.groups ?? [];
   const entries = { scenes: groups.flatMap(group => group.entries), disciplines: data.disciplines };
   const open = { ...position.open };
@@ -50,12 +53,6 @@ function errorText(error, fallback = "操作未完成，请稍后重试。") {
   if (error.code === "transport_unknown") return "暂时无法连接知识库，请检查服务后重试。";
   return fallback;
 }
-export function formatDate(value) {
-  if (!value) return "";
-  const compact = String(value).match(/^(\d{4})(\d{2})(\d{2})/);
-  const date = compact ? new Date(`${compact[1]}-${compact[2]}-${compact[3]}T12:00:00`) : new Date(value);
-  return Number.isNaN(date.valueOf()) ? "" : new Intl.DateTimeFormat("zh-CN", { year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
-}
 
 export function createWorkspace({ fetch: fetcher = globalThis.fetch, browser = globalThis.window,
   sessionId, onUnauthorized, initialRead, setTitle = title => { browser.document.title = title; } } = {}) {
@@ -67,10 +64,10 @@ export function createWorkspace({ fetch: fetcher = globalThis.fetch, browser = g
   }
   const scenarioPreference = () => sessionId ? {} : readScenarioPreference(browser);
   const initialRoute = readRoute(browser.location.href);
-  let state = { route: initialRoute.kind, ...initialRoute.filters, total: 0, tags: [], current: null,
+  let state = { route: initialRoute.scenario ? "scenarios" : initialRoute.kind, ...initialRoute.filters, total: 0, tags: [], current: null,
     navigating: false, items: [], listLoading: false, listRefreshing: false, tagsLoading: false, tagsError: "", listMessage: "", listError: false, message: null,
     scenarioData: null, scenarioLoading: false, scenarioError: "",
-    scenarioPosition: initialRoute.scenario ?? { view: "scenes" }, scenarioReturn: false,
+    scenarioPosition: initialRoute.scenario ?? { view: "disciplines" }, scenarioReturn: false,
     scenarioSourceView: null, scenarioRelationsData: null,
     graphData: null, graphView: {}, graphLoading: false, graphError: "", graphReturn: false, graphCanGoBack: false };
   const listeners = new Set();
@@ -89,6 +86,7 @@ export function createWorkspace({ fetch: fetcher = globalThis.fetch, browser = g
   const scenarioHistoryScroll = new Map();
   let cardRequest;
   let queryTimer;
+  let typingOrigin;
   let currentUrl = browser.location.href;
   const initialHistory = sessionHistory(browser.history.state);
   let historyIndex = initialHistory?.cd_index ?? 0;
@@ -97,6 +95,7 @@ export function createWorkspace({ fetch: fetcher = globalThis.fetch, browser = g
   function beginNavigation() {
     cardRequest?.controller.abort();
     cardRequest = undefined;
+    typingOrigin = undefined;
     return ++documentRequest;
   }
   const update = (patch) => {
@@ -112,10 +111,11 @@ export function createWorkspace({ fetch: fetcher = globalThis.fetch, browser = g
   async function request(path, { method = "POST", body, signal } = {}) {
     signal = signal ? AbortSignal.any([signal, lifetime.signal]) : lifetime.signal;
     signal.throwIfAborted();
-    if (firstRead) {
+    // The index can fetch its categories before the seeded command runs.
+    if (firstRead && method === "POST") {
       const saved = firstRead;
       firstRead = null;
-      if (method === "POST" && path === "/api/v1/commands/" + saved.command &&
+      if (path === "/api/v1/commands/" + saved.command &&
           JSON.stringify(body) === JSON.stringify(saved.input)) {
         browser.performance?.mark?.("cd-initial-" + saved.command);
         return saved.data;
@@ -143,12 +143,13 @@ export function createWorkspace({ fetch: fetcher = globalThis.fetch, browser = g
   function commitLocation(kind,id,{replace=false,hash='',listPosition=kind==='detail'?browser.history.state?.cd_list_position:undefined,
     scenarioOrigin = kind === 'detail' ? browser.history.state?.cd_atlas_origin : undefined,
     graphOrigin = kind === 'detail' ? browser.history.state?.cd_graph_origin : undefined,
-    graphBase, routeFilters = filters() }={}) {
+    graphBase, routeFilters = filters(), filterOrigin = browser.history.state?.cd_filter_origin }={}) {
     if(!replace)historyIndex++;
     browser.history[replace?'replaceState':'pushState']({
       ...(replace && browser.history.state),
       ...(sessionId && { cd_auth: sessionId }),
       id: kind === "graph" ? undefined : id, cd_index:historyIndex, cd_list_position:listPosition,
+      cd_filter_origin: (kind === "list" || kind === "detail") && hasFilters(routeFilters) ? filterOrigin : undefined,
       cd_graph_origin: graphOrigin, cd_graph_view: kind === "graph" ? id : undefined,
       cd_graph_base: kind === "graph" ? graphBase ?? historyIndex : undefined,
       cd_atlas_origin: scenarioOrigin, cd_atlas_position: kind === 'scenarios' ? id : undefined,
@@ -316,7 +317,7 @@ export function createWorkspace({ fetch: fetcher = globalThis.fetch, browser = g
   }
   function ownsScenarioEntry() {
     return state.route === 'scenarios' && browser.location.href === currentUrl &&
-      browser.history.state?.cd_index === historyIndex && new URL(currentUrl).pathname === '/scenarios';
+      browser.history.state?.cd_index === historyIndex && Boolean(readRoute(currentUrl).scenario);
   }
   const scenarioEntryKey = () => `${historyIndex}\n${currentUrl}`;
   function recordScenarioPosition(position) {
@@ -351,13 +352,22 @@ export function createWorkspace({ fetch: fetcher = globalThis.fetch, browser = g
     if (!ownsScenarioEntry()) return;
     const pane = browser.document.getElementById("workspace");
     const current = state.scenarioPosition;
-    const changedLocation = (patch.view && patch.view !== current.view) ||
+    const switching = patch.view && patch.view !== current.view;
+    if (switching) {
+      clearTimeout(queryTimer);
+      stopListReads();
+      beginNavigation();
+      facets = undefined;
+    }
+    const changedLocation = switching ||
       (patch.categoryId !== undefined && patch.categoryId !== current.categoryId) ||
       (patch.open && patch.open[current.view] !== current.open?.[current.view]);
     const position = { ...current, ...(changedLocation && { jumpEntry: undefined }),
       ...(pane && { top: pane.scrollTop }), ...patch };
     recordScenarioPosition(position);
-    update({ scenarioPosition: position });
+    update({ scenarioPosition: position, ...(switching && {
+      ...emptyFilters, tags: [], tagsError: "", tagsLoading: false, navigating: false, message: null,
+    }) });
   }
   function rememberScenarioPosition(focusId) {
     const pane = browser.document.getElementById("workspace");
@@ -372,6 +382,14 @@ export function createWorkspace({ fetch: fetcher = globalThis.fetch, browser = g
     const controller = new AbortController();
     scenarioRequest = controller;
     update({ scenarioLoading: true, scenarioError: "" });
+    // The catalogue can omit cards or list them in several disciplines. Consume
+    // the unfiltered HTML seed first, or read just the inventory count on entry.
+    if (state.libraryTotal == null) {
+      const input = firstRead ? listPageInput(emptyFilters) : { limit: 1, includeTags: false };
+      void request("/api/v1/commands/list", { body: input, signal: controller.signal }).then(data => {
+        if (!controller.signal.aborted && ownsScenarioEntry()) update({ libraryTotal: data.total });
+      }).catch(() => { /* The index and search remain usable without a count. */ });
+    }
     try {
       const data = await request("/api/scenarios", { method: "GET", signal: controller.signal });
       if (controller.signal.aborted || !ownsScenarioEntry()) return;
@@ -387,7 +405,7 @@ export function createWorkspace({ fetch: fetcher = globalThis.fetch, browser = g
       recordScenarioPosition(position);
       afterContent("scenarios", () => {
         if (controller.signal.aborted || !ownsScenarioEntry()) return;
-        if (!browser.document.getElementById("atlas-heading")) return false;
+        if (!browser.document.getElementById("atlas-content") || browser.document.getElementById("deck-loading")) return false;
         const { top, focusId, categoryId, jumpEntry } = state.scenarioPosition;
         const document = browser.document;
         const pane = document.getElementById("workspace");
@@ -410,15 +428,18 @@ export function createWorkspace({ fetch: fetcher = globalThis.fetch, browser = g
         update({ scenarioLoading: false, scenarioError: "暂时无法读取场景图鉴，请稍后重试。" });
     }
   }
-  async function scenarioPage({ replace = false, fromHistory = false, position = { view: "scenes", ...scenarioPreference() } } = {}) {
+  async function scenarioPage({ replace = false, fromHistory = false, position = { view: "disciplines" } } = {}) {
+    if (!fromHistory) saveScenarioScroll();
     clearTimeout(queryTimer);
     stopListReads();
     beginNavigation();
-    update({ route: 'scenarios', navigating: false,
+    facets = undefined;
+    update({ route: 'scenarios', navigating: false, ...emptyFilters, tags: [], tagsError: "", tagsLoading: false,
+      listLoading: false, listRefreshing: false, listError: false,
       message: null, scenarioPosition: position, scenarioData: null, scenarioError: "", scenarioLoading: true, scenarioReturn: false });
     if (!fromHistory) commitLocation('scenarios', position, { replace });
     currentUrl = browser.location.href;
-    setTitle("场景图鉴 · Concept Discovery");
+    setTitle("知识卡 · Concept Discovery");
     const loading = loadScenarios();
     if (!fromHistory) await loading;
     return true;
@@ -430,7 +451,9 @@ export function createWorkspace({ fetch: fetcher = globalThis.fetch, browser = g
       return true;
     }
     const position = browser.history.state?.cd_atlas_origin;
-    return position ? scenarioPage({ position }) : listPage({ restore: true });
+    if (position) return scenarioPage({ position });
+    if (!browser.history.state?.cd_list_position && !hasFilters(state) && state.page === 1) return scenarioPage();
+    return listPage({ restore: true });
   }
   async function jumpToAtlas(target, cardId, focusId) {
     const { view, categoryId, entryId } = target;
@@ -513,7 +536,7 @@ export function createWorkspace({ fetch: fetcher = globalThis.fetch, browser = g
       ? "没有找到匹配的卡片。调整筛选条件后重试。" : "还没有知识卡。";
   }
   async function loadListTags() {
-    if (state.route !== "list" || state.navigating || tagsRequest) return;
+    if (!["list", "scenarios"].includes(state.route) || state.navigating || tagsRequest) return;
     const scope = facetFilters();
     const key = JSON.stringify(scope);
     if (facets?.key === key) return;
@@ -581,7 +604,8 @@ export function createWorkspace({ fetch: fetcher = globalThis.fetch, browser = g
       const signature = JSON.stringify(data.items);
       const items = cached?.signature === signature ? cached.items : data.items;
       listCache = { key, signature, items, total: data.total };
-      update({ items, total: data.total, listMessage: listMessage(data, selected), listLoading: false, listRefreshing: false });
+      update({ items, total: data.total, ...(!hasFilters(selected) && { libraryTotal: data.total }),
+        listMessage: listMessage(data, selected), listLoading: false, listRefreshing: false });
       restoreListPosition();
     } catch (error) {
       if (!controller.signal.aborted) {
@@ -594,32 +618,52 @@ export function createWorkspace({ fetch: fetcher = globalThis.fetch, browser = g
       if (listRequest === controller) listRequest = undefined;
     }
   }
-  async function listPage({ replace = false, fromHistory = false, restore = fromHistory, hash = "", nextFilters = filters(), inputFacetKey } = {}) {
+  async function listPage({ replace = false, fromHistory = false, restore = fromHistory, hash = "", nextFilters = filters(), inputFacetKey, filterOrigin } = {}) {
     if (!fromHistory) saveScenarioScroll();
     clearTimeout(queryTimer);
     stopScenarioRead();
     const position = restore ? browser.history.state?.cd_list_position : undefined;
     const requestId = beginNavigation();
     listReturn = position?.path === listKey(nextFilters) ? { position, requestId, focus: browser.document.activeElement } : undefined;
-    if (!fromHistory) commitLocation("list", null, { replace, listPosition: position, hash, routeFilters: nextFilters });
+    if (!fromHistory) commitLocation("list", null, { replace, listPosition: position, hash, routeFilters: nextFilters, filterOrigin });
+    if (!restore) browser.document.getElementById("workspace")?.scrollTo?.(0, 0);
     setTitle("知识卡 · Concept Discovery");
     await loadList({ ...nextFilters, route: "list", navigating: false, message: null }, inputFacetKey);
     return true;
   }
-  async function applyFilters(patch) {
+  function beforeFiltering() {
+    if (typingOrigin) return typingOrigin;
+    const top = browser.document.getElementById("workspace")?.scrollTop ?? 0;
+    if (state.route === "scenarios") return { atlas: { ...state.scenarioPosition, top, focusId: undefined } };
+    if (hasFilters(readRoute(currentUrl).filters)) return browser.history.state?.cd_filter_origin ?? {};
+    return { page: state.page, top };
+  }
+  async function applyFilters(patch, inputFacetKey) {
     clearTimeout(queryTimer);
-    await listPage({ nextFilters: { ...filters(), ...patch, page: patch.page || 1 } });
+    const nextFilters = { ...filters(), ...patch, page: patch.page || 1 };
+    const origin = beforeFiltering();
+    if (hasFilters(nextFilters) || patch.page) {
+      return listPage({ nextFilters, inputFacetKey, filterOrigin: origin });
+    }
+    if (!origin.page) return scenarioPage({ position: origin.atlas });
+    const loading = listPage({ nextFilters: { ...emptyFilters, page: origin.page } });
+    const requestId = documentRequest;
+    await loading;
+    if (requestId === documentRequest && origin.top) afterContent("list", () => {
+      browser.document.getElementById("workspace")?.scrollTo(0, origin.top);
+    });
   }
   function setQuery(value, { immediate = false } = {}) {
     clearTimeout(queryTimer);
     stopListReads();
+    const origin = beforeFiltering();
     beginNavigation();
+    typingOrigin = origin;
     listReturn = undefined;
     facets = undefined;
     update({ query: value, navigating: false, tags: [], tagsError: "", tagsLoading: false,
-      listRefreshing: false, ...(value !== state.query && { items: [], total: 0, listLoading: true, listError: false }) });
-    const nextFilters = { ...filters(), page: 1 };
-    const submit = () => listPage({ nextFilters, inputFacetKey: JSON.stringify(facetFilters(nextFilters)) });
+      listRefreshing: false, ...(state.route === "list" && value !== state.query && { items: [], total: 0, listLoading: true, listError: false }) });
+    const submit = () => applyFilters({ query: value }, JSON.stringify(facetFilters()));
     if (immediate) return submit();
     queryTimer = setTimeout(submit, 250);
   }
@@ -691,14 +735,14 @@ export function createWorkspace({ fetch: fetcher = globalThis.fetch, browser = g
     }
     clearTimeout(queryTimer);
     if (route.kind !== "graph") graphRequest?.abort();
-    if (route.kind === 'list') return listPage({ replace, fromHistory: !replace, hash: route.hash, restore: true, nextFilters: route.filters });
+    if (route.kind === 'list' && !route.scenario) return listPage({ replace, fromHistory: !replace, hash: route.hash, restore: true, nextFilters: route.filters });
     stopListReads();
     update({ ...route.filters, listLoading: false });
     if(route.kind==='wiki')return wikiPage({replace,fromHistory:!replace,sourceId:new URL(browser.location.href).searchParams.get('source')});
     if (route.kind === "graph") return graphPage({ replace, fromHistory: !replace, withinGraph });
-    if (route.kind === 'scenarios') {
+    if (route.scenario) {
       const saved = browser.history.state?.cd_atlas_position;
-      const explicitView = new URL(browser.location.href).searchParams.has("view") || route.scenario.categoryId || route.scenario.jumpEntry;
+      const explicitView = route.kind === "list" || new URL(browser.location.href).searchParams.has("view") || route.scenario.categoryId || route.scenario.jumpEntry;
       const pendingTop = saved ? scenarioHistoryScroll.get(scenarioEntryKey()) : undefined;
       const position = saved || explicitView ? { ...saved, ...route.scenario,
         ...(saved?.open && route.scenario.open && { open: { ...saved.open, ...route.scenario.open } }),

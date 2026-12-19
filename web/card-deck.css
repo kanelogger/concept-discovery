@@ -1,0 +1,130 @@
+@import "./scenario-links.css";
+
+.atlas-controls { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.atlas-controls button:disabled { opacity: .5; cursor: default; }
+.atlas-deck {
+  display: grid;
+  grid-template-columns: minmax(9rem, .55fr) minmax(0, 1fr);
+  gap: .85rem 1.75rem;
+  align-items: start;
+  padding: 1.05rem .7rem 1.2rem;
+}
+.atlas-deck--solo { grid-template-columns: minmax(0, 1fr); }
+.atlas-deck--solo .atlas-deck-main { max-width: 42rem; }
+.atlas-deck-intro { padding: .45rem 0; min-width: 0; }
+.atlas-deck-intro p,
+.atlas-card-excerpt {
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.atlas-deck-intro .atlas-gesture-hint { color: var(--atlas-green); }
+.atlas-deck-intro p + .atlas-gesture-hint { margin-top: .65rem; }
+.atlas-card-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  list-style: none;
+  margin: .75rem 0 0;
+  padding: 4px;
+  max-height: 22rem;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.atlas-card-picker li { max-inline-size: 100%; }
+.atlas-card-picker button {
+  min-block-size: 2rem;
+  max-inline-size: 100%;
+  padding: .25rem .48rem;
+  border: 1px solid var(--border);
+  border-radius: .36rem;
+  background: transparent;
+  color: var(--link);
+  font: inherit;
+  font-size: .85rem;
+  text-align: start;
+  text-underline-offset: .2em;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.atlas-card-picker button:hover { background: var(--hover); text-decoration: underline; }
+.atlas-card-picker button[aria-current="true"] {
+  border-color: var(--atlas-green);
+  background: var(--swatch-sage);
+  color: var(--atlas-green);
+  text-decoration: underline;
+}
+.atlas-deck-main { min-width: 0; }
+.atlas-stage {
+  position: relative;
+  display: grid;
+  padding: .4rem .8rem .95rem;
+  overflow: clip;
+}
+.atlas-stage > * { grid-area: 1 / 1; min-width: 0; }
+.atlas-card-back {
+  pointer-events: none;
+  border-radius: .75rem;
+  border: 1px solid var(--border);
+  background: var(--swatch-apricot);
+  transform-origin: center 75%;
+  transform: translateY(7px) rotate(1.8deg);
+}
+.atlas-card-back + .atlas-card-back { background: var(--surface); transform: translateY(4px) rotate(-1.65deg); }
+.atlas-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .72rem;
+  justify-content: center;
+  min-height: 11.6rem;
+  padding: 1.45rem clamp(1.05rem, 4vw, 2rem);
+  border-radius: .75rem;
+  background: var(--paper);
+  box-shadow: 0 2px 13px var(--shadow);
+  transform: translateX(var(--atlas-drag, 0px)) rotate(var(--atlas-tilt, 0deg));
+  scroll-margin-block-start: var(--atlas-offset);
+}
+.atlas-card[data-gestures] { touch-action: pan-y pinch-zoom; user-select: none; cursor: grab; }
+.atlas-card[data-dragging] { cursor: grabbing; }
+.atlas-card:focus-visible { outline-offset: -3px; }
+.atlas-card-preview {
+  position: absolute;
+  inset: .4rem .8rem .95rem;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translateY(5px) scale(.976);
+}
+.atlas-card-note { font-size: .88rem; color: var(--atlas-green); font-weight: 650; overflow-wrap: anywhere; }
+.atlas-cross-context { font-size: .82rem; color: var(--muted); overflow-wrap: anywhere; }
+.atlas-card h3 {
+  font: 700 clamp(1.55rem, 3vw, 2.08rem)/1.35 var(--atlas-serif);
+  overflow-wrap: anywhere;
+}
+.atlas-card-title-link { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.atlas-card-excerpt { max-width: 48ch; }
+.atlas-card-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 2.75rem;
+  color: var(--link);
+  font-size: .88rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+.atlas-card-link:hover { color: var(--atlas-green); }
+@media (max-width: 48rem) {
+  .atlas-deck { grid-template-columns: minmax(0, 1fr); gap: .45rem; }
+  .atlas-deck-intro { padding-top: 0; }
+  .atlas-card-picker { flex-wrap: nowrap; margin-top: .4rem; }
+  .atlas-card-picker li { flex: none; }
+  .atlas-deck-intro p + .atlas-gesture-hint { margin-top: .15rem; }
+}
+
+@media (max-width: 25rem) {
+  .atlas-stage { padding-inline: .5rem; }
+  .atlas-card-preview { inset-inline: .5rem; }
+}

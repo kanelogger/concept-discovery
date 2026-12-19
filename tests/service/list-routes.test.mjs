@@ -1,7 +1,26 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { documentTags, listOptions } from '../../lib/card-list.mjs';
-import { readRoute, routeHref } from '../../web/routes.mjs';
+import { atlasTargetHref, readRoute, routeHref } from '../../web/routes.mjs';
+
+test('index URLs distinguish discipline browsing, filtered results, the timeline and legacy deck links', () => {
+  for (const url of ['/', '/cards']) assert.equal(readRoute(url).scenario.view, 'disciplines');
+  for (const url of ['/cards?page=1', '/cards?tag=数学', '/cards?from=2026-11-01', '/cards?q=关键词']) {
+    assert.equal(readRoute(url).scenario, undefined);
+  }
+  assert.equal(routeHref('list', null, { page: 1 }), '/cards?view=updated');
+  assert.equal(readRoute('/cards?view=updated').scenario, undefined);
+  for (const view of ['disciplines', 'scenes']) {
+    const target = { view, categoryId: 'category', entryId: 'entry' };
+    const url = atlasTargetHref(target, 'new');
+    const legacy = '/scenarios?' + (view === 'disciplines' ? 'view=discipline&' : '') + 'entry=entry&card=new#category';
+    const position = readRoute(legacy).scenario;
+    assert.equal(position.view, view);
+    assert.equal(position.cards.entry, 'new');
+    assert.deepEqual(readRoute(url).scenario, position);
+    assert.equal(routeHref('scenarios', position), url);
+  }
+});
 
 test('wiki source links survive direct navigation and refresh without carrying card search state', () => {
   const href = routeHref('wiki', 'src_abcd', { query: '旧搜索' }, '', 'ask');

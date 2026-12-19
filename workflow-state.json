@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "task_id": "0088-production-release",
-  "task_file": "tasks/0088-production-release.md",
+  "task_id": "0089-unified-card-index",
+  "task_file": "tasks/0089-unified-card-index.md",
   "phase": "complete",
-  "updated_at": "2026-12-14",
-  "summary": "e4cfe0d 已部署腾讯云正式站第 10 代，259 张卡精确匹配，新增卡搜索与公网登录入口通过。"
+  "updated_at": "2026-12-19",
+  "summary": "知识卡首页已合并场景图鉴，默认按学科展示并保留卡堆和时间列表。验证和复核通过，本地预览保留在 http://127.0.0.1:6806/cards 。"
 }

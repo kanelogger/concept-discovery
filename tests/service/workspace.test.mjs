@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createWorkspace } from "../../web/workspace.mjs";
-import { tagTone } from "../../web/lib/utils.mjs";
+import { tagTone } from "../../web/lib/card-format.mjs";
 
 test("tag tones cover eight swatches and are stable for equivalent labels", () => {
   assert.deepEqual("ABCDEFGH".split("").map(tagTone), [1, 2, 3, 4, 5, 6, 7, 0]);
@@ -156,13 +156,13 @@ test("scenario links restore position and the read-only request is discarded aft
 
 test("atlas cross-links keep the same card and return to the position in either atlas or detail", async () => {
   const data = {
-    catalog: { groups: [{ id: "group-one", entries: [{ id: "scene-one", items: [{ cardId: "same-card" }] }] }] },
+    catalog: { status: "ready", groups: [{ id: "group-one", entries: [{ id: "scene-one", items: [{ cardId: "same-card" }] }] }] },
     disciplines: [{ id: "discipline-one", items: [{ cardId: "same-card" }] }],
   };
   const h = harness((path, body) => path === "/api/scenarios" ? ok(data)
     : path.endsWith("/get-document") ? ok(card(body.id)) : ok({}));
   const pane = { scrollTop: 0, scrollTo(_, top) { this.scrollTop = top; } };
-  h.browser.document.getElementById = id => ({ workspace: pane, reader: {}, "atlas-heading": { focus() {} } })[id];
+  h.browser.document.getElementById = id => ({ workspace: pane, reader: {}, "atlas-content": {}, "atlas-heading": { focus() {} } })[id];
   const m = h.workspace;
   const discipline = { view: "disciplines", categoryId: "discipline-one", entryId: "discipline-one" };
   try {
@@ -226,17 +226,17 @@ test("leaving atlas through browser history cannot rewrite the destination or lo
   const h = harness(path => path === "/api/scenarios" ? ok({ catalog: { groups: [] }, disciplines: [] })
     : ok({ items: [], total: 0 }));
   const pane = { scrollTop: 0, scrollTo(_, top) { this.scrollTop = top; } };
-  h.browser.document.getElementById = id => ({ workspace: pane, reader: {}, "atlas-heading": { focus() {} } })[id];
+  h.browser.document.getElementById = id => ({ workspace: pane, reader: {}, "atlas-content": {}, "atlas-heading": { focus() {} } })[id];
   const m = h.workspace;
   try {
-    await m.start();
+    await m.listPage({ replace: true });
     await m.scenarioPage();
     pane.scrollTop = 173;
     m.trackScenarioScroll();
     h.browser.history.go(-1);
     await tick();
     assert.equal(m.getSnapshot().route, "list");
-    assert.equal(h.browser.location.href, "http://localhost/cards");
+    assert.equal(h.browser.location.href, "http://localhost/cards?view=updated");
     assert.equal(h.visits[0].state.cd_atlas_position, undefined);
     h.browser.history.go(1);
     await tick();
@@ -247,10 +247,10 @@ test("leaving atlas through browser history cannot rewrite the destination or lo
 
 test("native navigation to a new atlas fragment does not carry an outgoing scroll", async () => {
   const h = harness(path => path === "/api/scenarios" ? ok({
-    catalog: { groups: [{ id: "group-later", entries: [] }] }, disciplines: [],
+    catalog: { status: "ready", groups: [{ id: "group-later", entries: [{id: "q", items: [{cardId:"doc"}]}] }] }, disciplines: [],
   }) : ok({}));
   const pane = { scrollTop: 0, scrollTo(_, top) { this.scrollTop = top; } };
-  h.browser.document.getElementById = id => ({ workspace: pane, reader: {}, "atlas-heading": { focus() {} } })[id];
+  h.browser.document.getElementById = id => ({ workspace: pane, reader: {}, "atlas-content": {}, "atlas-heading": { focus() {} } })[id];
   const m = h.workspace;
   try {
     await m.scenarioPage();
@@ -396,13 +396,96 @@ test("late atlas selection cannot overwrite a card history entry while Forward l
   }
 });
 
-test("startup reads cards with same-origin credentials and no model capability request", async t => {
-  const h = harness(() => ok({ items: [card("direct")], total: 1 }));
+test("startup reads the discipline index with a separate library total and same-origin credentials", async t => {
+  const atlas = { catalog: { status: "missing", groups: [] }, disciplines: [], cards: [] };
+  const h = harness(path => path === "/api/scenarios" ? ok(atlas) : ok({ items: [card("direct")], total: 17 }));
   t.after(() => h.workspace.destroy());
   await h.workspace.start();
-  assert.equal(h.workspace.getSnapshot().items[0].id, "direct");
-  assert.deepEqual(h.requests.map(request => request.url), ["/api/v1/commands/list"]);
-  assert.equal(h.requests[0].options.credentials, "same-origin");
+  await tick();
+  const state = h.workspace.getSnapshot();
+  assert.equal(state.scenarioPosition.view, "disciplines");
+  assert.equal(state.scenarioData, atlas);
+  assert.equal(state.libraryTotal, 17);
+  assert.equal(h.browser.location.href, "http://localhost/cards");
+  assert.deepEqual(h.requests.map(request => request.url), ["/api/v1/commands/list", "/api/scenarios"]);
+  for (const request of h.requests) assert.equal(request.options.credentials, "same-origin");
+});
+
+test("empty questions fall back to disciplines and a late search cannot replace the restored index", async t => {
+  const data = { catalog: { status: "ready", groups: [{ id: "g", entries: [{ id: "q", items: [] }] }] }, disciplines: [] };
+  const late = Promise.withResolvers();
+  const h = harness((path, body) => path === "/api/scenarios" ? ok(data) : body.query === "old" ? late.promise
+    : ok({ items: [card("direct")], total: 1 }));
+  t.after(() => h.workspace.destroy());
+  h.browser.history.replaceState({}, "", "/scenarios#dropped");
+  const m = h.workspace;
+  await m.start();
+  assert.equal(m.getSnapshot().scenarioPosition.view, "disciplines");
+  assert.equal(h.browser.location.href, "http://localhost/cards");
+  const read = m.setQuery("old", { immediate: true });
+  const signal = h.requests.at(-1).options.signal;
+  await m.setQuery("", { immediate: true });
+  assert.equal(signal.aborted, true);
+  late.resolve(ok({ total: 50, items: [card("late")] }));
+  await read;
+  assert.equal(m.getSnapshot().route, "scenarios");
+  assert.equal(m.getSnapshot().libraryTotal, 1);
+  assert.equal(h.browser.location.href, "http://localhost/cards");
+});
+
+test("clearing a combined search after navigating and paging restores the original deck", async t => {
+  const data = { catalog: { status: "missing", groups: [] },
+    disciplines: [{ id: "d", items: [{ cardId: "a" }, { cardId: "b" }] }] };
+  const h = harness((path, body) => path === "/api/scenarios" ? ok(data) : path.endsWith("get-document")
+    ? ok(card(body.id)) : ok({ items: [card("b")], tags: ["pick"], total: 23 }));
+  const m = h.workspace;
+  t.after(() => m.destroy());
+  const pane = { scrollTop: 0, scrollTo(_, top) { this.scrollTop = top; } };
+  h.browser.document.getElementById = id => ({ workspace: pane, reader: {}, "atlas-content": {}, "atlas-heading": { focus() {} } })[id];
+  await m.start();
+  await m.loadListTags();
+  assert.deepEqual(m.getSnapshot().tags, ["pick"]);
+  m.setScenarioPosition({ categoryId: "d", open: { disciplines: "d" }, cards: { d: "b" } });
+  pane.scrollTop = 179;
+  m.setQuery("ex");
+  await m.setQuery("exact", { immediate: true });
+  await m.applyFilters({ tag: "pick" });
+  await m.applyFilters({ page: 2 });
+  await m.navigate("b");
+  await m.backFromCard();
+  assert.equal(m.getSnapshot().page, 2);
+  await m.applyFilters({ query: "", tag: "" });
+  assert.equal(m.getSnapshot().scenarioPosition.open.disciplines, "d");
+  assert.equal(m.getSnapshot().scenarioPosition.cards.d, "b");
+  assert.equal(pane.scrollTop, 179);
+  assert.equal(h.browser.location.href, "http://localhost/cards#d");
+});
+
+test("changing the grouped view cancels a previous card request and any pending keyword", async t => {
+  const waiting = Promise.withResolvers();
+  const data = { catalog: { status: "ready", groups: [{ id: "g", entries: [{ id: "q", items: [{ cardId: "doc" }] }] }] },
+    disciplines: [{ id: "d", items: [{ cardId: "doc" }] }] };
+  const h = harness(path => path === "/api/scenarios" ? ok(data)
+    : path.endsWith("get-document") ? waiting.promise : ok({ total: 1, items: [card("doc")] }));
+  const m = h.workspace;
+  t.after(() => { waiting.resolve(ok(card("doc"))); m.destroy(); });
+  await m.start();
+  const opening = m.navigate("doc");
+  const request = h.requests.at(-1);
+  m.setScenarioPosition({ view: "scenes" });
+  waiting.resolve(ok(card("doc")));
+  await opening;
+  assert.equal(request.options.signal.aborted, true);
+  assert.equal(m.getSnapshot().navigating, false);
+  assert.equal(h.browser.location.href, "http://localhost/cards?view=scenes");
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  m.setQuery("pending");
+  m.setScenarioPosition({ view: "disciplines" });
+  t.mock.timers.tick(300);
+  await tick();
+  assert.equal(m.getSnapshot().query, "");
+  assert.equal(m.getSnapshot().route, "scenarios");
+  assert.equal(h.browser.location.href, "http://localhost/cards");
 });
 
 test("source navigation restores the snapshot URL after Back and Forward", async t => {
@@ -604,7 +687,7 @@ test("lists load tagged rows first and read complete facets only when requested 
   });
   const m = h.workspace;
   t.after(() => { stale.resolve(ok({ tags: ["旧标签"] })); m.destroy(); });
-  await m.start();
+  await m.listPage({ replace: true });
   assert.deepEqual(h.requests.map(r => r.body.includeTags), ["page"]);
   assert.deepEqual(m.getSnapshot().items[0].tags, ["行标签"]);
   assert.deepEqual(m.getSnapshot().tags, []);
@@ -644,7 +727,7 @@ test("facet errors have an independent retry and leave table rows and count avai
   });
   const m = h.workspace;
   t.after(() => m.destroy());
-  await m.start();
+  await m.listPage({ replace: true });
   const rows = m.getSnapshot().items;
   await m.loadListTags();
   assert.ok(m.getSnapshot().tagsError);
@@ -670,7 +753,7 @@ test("the exact last list is interactive during revalidation and stale reads can
   });
   const m = h.workspace;
   t.after(() => m.destroy());
-  await m.start();
+  await m.listPage({ replace: true });
   const cached = m.getSnapshot().items;
   await m.navigate("old");
   const returned = m.listPage({ restore: true });
@@ -700,7 +783,7 @@ test("a failed cached list stays available and identical retry rows retain their
   });
   const m = h.workspace;
   t.after(() => m.destroy());
-  await m.start();
+  await m.listPage({ replace: true });
   const rows = m.getSnapshot().items;
   await m.wikiPage();
   unavailable = true;
@@ -806,7 +889,7 @@ test("list and graph restore focus when a route chunk commits after the data and
   const heading = { focus() { document.activeElement = this; } };
   const dom = { workspace: pane, reader: {} };
   document.getElementById = id => dom[id];
-  await m.start();
+  await m.listPage({ replace: true });
   pane.scrollTop = 210;
   await m.navigate("card");
   await m.listPage({ restore: true });
@@ -833,7 +916,7 @@ test("reopening the tag chooser after a page read includes tags added to the lib
   });
   const m = h.workspace;
   t.after(() => m.destroy());
-  await m.start();
+  await m.listPage({ replace: true });
   await m.loadListTags();
   await m.loadListTags();
   assert.equal(lookups, 1);
@@ -851,7 +934,7 @@ test("tags fetched while search is debouncing stay available when its rows arriv
     ok({ items: [{ id: body.query || "home" }], total: 1 }));
   const m = h.workspace;
   t.after(() => m.destroy());
-  await m.start();
+  await m.listPage({ replace: true });
   const committed = Promise.withResolvers();
   m.subscribe(() => { if (m.getSnapshot().items[0]?.id === "新搜索") committed.resolve(); });
   m.setQuery("新搜索");
@@ -870,7 +953,7 @@ test("a page change or route departure discards a facet read from the previous p
     : ++lookups === 1 ? first.promise : second.promise);
   const m = h.workspace;
   t.after(() => m.destroy());
-  await m.start();
+  await m.listPage({ replace: true });
   const lookup = m.loadListTags();
   const request = h.requests.at(-1);
   await m.applyFilters({ page: 2 });
@@ -901,7 +984,7 @@ test("a pending tag chooser follows the selected-tag search through failure and 
   });
   const m = h.workspace;
   t.after(() => m.destroy());
-  await m.start();
+  await m.listPage({ replace: true });
   await m.applyFilters({ tag: "甲" });
   m.setQuery("新词");
   const chooser = m.loadListTags();
@@ -949,7 +1032,7 @@ test("list return still restores a fallback when shrinking the old table clamps 
   });
   refresh.resolve(ok({ items: [], total: 1 }));
   await returning;
-  assert.equal(h.browser.location.href, "http://localhost/cards");
+  assert.equal(h.browser.location.href, "http://localhost/cards?view=updated");
   assert.equal(document.activeElement, search);
 });
 

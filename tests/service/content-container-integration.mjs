@@ -154,6 +154,9 @@ async function browserRead(origin,cert,credentials) {
     await page.getByLabel('密码',{exact:true}).fill(credentials.password);
     await page.getByRole('button',{name:'登录',exact:true}).click();
     await check(page).toHaveURL(origin+'/cards');
+    await check(page.getByRole('tab',{ name:'按学科' })).toHaveAttribute('aria-selected','true');
+    await check(page.locator('.atlas-card-list .card-title-link').first()).toBeVisible();
+    await page.getByRole('tab',{ name:'按更新时间' }).click();
     const links=page.locator('#card-list .card-title-link');
     await check(links).toHaveCount(20);
     await check(links.first()).toBeVisible();
