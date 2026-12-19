@@ -19,7 +19,8 @@ npm start
 
 - **知识卡**默认按学科列出卡片，点击「卡堆阅读」可以逐张翻阅。有策展内容时也可按问题场景浏览。可在同页搜索正文、按标签和更新日期筛选。有自测问题的卡片可以先试着回想，再展开参考正文。
 - **图谱**展示卡片之间的实际引用，可直接打开引用原句。
-- **资料**可查阅原文快照和历史整理提案。
+
+卡片中的原文链接仍可打开对应快照。已有资料书签也可继续使用。
 
 在 `raw/` 编辑 Markdown 和附件，新卡可从模板开始。运行 `npm run raw -- check` 检查相互引用和材料，再运行 `npm start`，即可用网页或 CLI 读回。需要单独导出内容包时，运行 `npm run build:raw -- --raw-root raw --out .local/export-1`，每次指定新目录。[原稿格式](raw/README.md) · [知识卡模板](templates/wiki/article.md) · [Agent 技能](skills/concept-discovery/SKILL.md)
 

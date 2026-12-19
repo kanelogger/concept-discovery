@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "task_id": "0089-unified-card-index",
-  "task_file": "tasks/0089-unified-card-index.md",
+  "task_id": "0090-remove-wiki-nav",
+  "task_file": "tasks/0090-remove-wiki-nav.md",
   "phase": "complete",
   "updated_at": "2026-12-19",
-  "summary": "知识卡首页已合并场景图鉴，默认按学科展示并保留卡堆和时间列表。验证和复核通过，本地预览保留在 http://127.0.0.1:6806/cards 。"
+  "summary": "已移除资料导航，保留原文阅读和旧链接。已核验并保留本地预览。"
 }

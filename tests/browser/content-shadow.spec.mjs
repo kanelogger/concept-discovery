@@ -88,7 +88,7 @@ test("SQLite list searches card bodies and distinguishes the new bookmark from t
   await expect(page.getByRole("tab", { name: "按学科" })).toHaveAttribute("aria-selected", "true");
   await expect(page.locator(".atlas-card-list .card-title-link")).toHaveCount(3);
   await expect(page.locator(".atlas-card-list")).toContainText(keyword);
-  await expect(page.locator(".app-nav")).toHaveText("知识卡图谱资料");
+  await expect(page.getByRole("navigation", { name: "主导航" }).locator("button, a")).toHaveText(["知识卡", "图谱"]);
   const cards = page.locator("#card-list .card-title-link");
   await page.locator("#search-input").fill(keyword);
   await expect(cards).toHaveCount(1);

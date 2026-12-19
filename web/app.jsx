@@ -76,8 +76,6 @@ function Workspace({ workspace, onLogout }) {
               event.preventDefault();
               if (!isGraph) void workspace.graphPage();
             }}>图谱</a>
-          <Button id="wiki-nav" variant="text" size="small" aria-current={state.route === "wiki" ? "page" : undefined}
-            onClick={() => void workspace.wikiPage()}>资料</Button>
           {onLogout && <Button className="session-logout" variant="text" size="small" onClick={onLogout}>退出登录</Button>}
         </nav>
       </header>
