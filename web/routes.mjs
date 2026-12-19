@@ -11,7 +11,15 @@ function atlasPosition(url, legacy) {
   const view = params.get("view") === "scenes" || (legacy && params.get("view") !== "discipline") ? "scenes" : "disciplines";
   const entryId = params.get("entry"), cardId = params.get("card");
   const selection = entryId && cardId ? { jumpEntry: entryId, open: { [view]: entryId }, cards: { [entryId]: cardId } } : {};
-  return { view, categoryId, ...selection };
+  const mode=params.get("view");
+  return { view, categoryId, ...selection,
+    ...(view==="scenes" && params.has("topic") && {entryId:params.get("topic")}),
+    ...(["bin","saved"].includes(mode) && {collection:mode}),
+    ...(mode==="saved" && ["title","updated"].includes(params.get("sort")) && {sort:params.get("sort")}),
+    ...(mode==="stacks" && {gallery:true}),
+    ...(mode==="title" && {sort:"title"}),
+    ...(mode==="deck" && !entryId && {deck:{id:cardId,key:"direct"}}),
+  };
 }
 
 export function readRoute(value) {
@@ -47,11 +55,18 @@ export function routeHref(kind, id, filters = {}, hash = '') {
   if (kind === 'graph') return '/graph';
   if(kind==='wiki')return '/wiki'+(id?'?source='+encodeURIComponent(id):'');
   if (kind === 'scenarios') {
+    if(id?.deck) {
+      const {id:cardId,entryId}=id.deck;
+      if(entryId && cardId)return atlasTargetHref({view:id.view,entryId,categoryId:id.categoryId},cardId);
+      return "/cards?view=deck"+(cardId?"&card="+encodeURIComponent(cardId):"");
+    }
+    if(id?.gallery)return "/cards?view=stacks";
+    if(id?.collection)return "/cards?view="+id.collection+(id.sort?"&sort="+encodeURIComponent(id.sort):"");
     const entryId = id?.jumpEntry;
     if (entryId && id.open?.[id.view] === entryId && id.cards?.[entryId]) {
       return atlasTargetHref({ view: id.view, categoryId: id.categoryId, entryId }, id.cards[entryId]);
     }
-    return '/cards' + (id?.view === 'scenes' ? '?view=scenes' : '') +
+    return '/cards' + (id?.view === 'scenes' ? '?view=scenes'+(id.entryId?'&topic='+encodeURIComponent(id.entryId):'') : id?.sort==='title' ? '?view=title' : '') +
       (id?.categoryId ? '#' + encodeURIComponent(id.categoryId) : '');
   }
   const reserved = kind === 'detail' && id === 'new';

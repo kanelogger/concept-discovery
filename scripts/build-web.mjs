@@ -34,6 +34,8 @@ async function buildBundle(directory) {
     plugins: [routeStyles],
     publicPath: '/ui',
     charset: 'utf8',
+    // Keep the React component API while shipping the smaller browser renderer.
+    alias: { 'react-dom': 'preact/compat', react: 'preact/compat' },
     jsx: 'automatic',
     splitting: true,
     metafile: true,
@@ -43,7 +45,7 @@ async function buildBundle(directory) {
     minify: true,
     legalComments: 'eof',
     define: { 'process.env.NODE_ENV': '"production"' },
-    loader: { '.woff2': 'file', '.woff': 'file', '.ttf': 'file' },
+    loader: { '.webp': 'file', '.woff2': 'file', '.woff': 'file', '.ttf': 'file' },
     logLevel: 'info',
   });
   const generated = file => relative(directory, resolve(root, file)).split('\\').join('/');

@@ -38,16 +38,17 @@
 .card-share-sample img { grid-column: 2; grid-row: 1 / span 2; border-radius: 4px; object-fit: cover; }
 .card-share-panel :is(.card-share-error, [role="status"]:not(:empty)) { margin-block: 8px 0; }
 .card-share-panel .card-share-error { color: var(--danger); }
-.shared-card { min-block-size: 100vh; min-block-size: 100dvh; background: #fcfaf7; }
+.shared-card { min-block-size: 100dvh; background: var(--paper); }
 .shared-card-brand {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-block-size: 60px;
+  min-block-size: var(--header);
   padding-inline: clamp(16px, 4vw, 32px);
-  background: var(--header);
+  background: var(--paper);
   border-block-end: 1px solid var(--border);
-  font-weight: 600;
+  font: 600 24px/1.2 var(--book);
+  letter-spacing: -.025em;
 }
 .shared-card-main {
   inline-size: min(42.75rem, 100% - 2rem);

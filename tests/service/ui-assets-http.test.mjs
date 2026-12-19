@@ -112,6 +112,20 @@ test('UI entries and compressed bytes follow the loaded manifest, client weights
   assert.equal(blocked.headers['cache-control'], 'no-store');
 });
 
+test('only listed fingerprinted WebP illustrations use immutable program caching',async t=>{
+  const art='assets/plate-a-ABCDEFG2.webp', bytes=Buffer.from('RIFF-fixture-WEBP');
+  const root=release(t,2,{js,css:[]},{[js]:body,[art]:bytes});
+  const get=await serve(t,{uiAssetRoot:root});
+  const image=await get('/ui/'+art,{'Accept-Encoding':'identity'});
+  assert.equal(image.status,200);
+  assert.equal(image.headers['content-type'],'image/webp');
+  assert.equal(image.headers['cache-control'],immutable);
+  assert.deepEqual(image.bytes,bytes);
+  assert.equal((await get('/ui/assets/plate-a.webp')).status,404);
+  assert.equal((await get('/ui/assets/plate-b-ABCDEFG2.webp')).status,404);
+  assert.equal((await get('/assets/'+art)).status,401);
+});
+
 test('old tabs load listed schema 1 chunks; current names win and broken optional encodings fall back', async t => {
   const oldChunk = 'chunks/reader-ABCDEFG5.js';
   const previousRoot = release(t, 1, {js:'app.js',css:['theme.css']}, {

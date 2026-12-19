@@ -60,6 +60,8 @@ printf '%s\n' '{"query":"瓶颈","limit":5}' | node bin/concept-discovery.mjs se
 
 ## 应用启动与状态
 
+`npm run build:web` 使用 esbuild 将现有 React 组件打包到 Preact 兼容层，版本由锁文件固定。构建清单包括有指纹的 JS、CSS、WebP。公开的美术素材来自 `web/art/`，知识库附件仍由受保护的内容服务提供。重新运行 `npm start` 刷新本机程序和内容。
+
 `npm start` 在后台监听 `127.0.0.1:6806`。设置 `CONCEPT_LOCAL_PORT` 可选用其他回环端口。网页读取本机当前版本，`GET /api/status` 返回 `{"ok":true,"data":{"readOnly":true}}`。运行 `npm stop` 关闭服务。
 
 ### 网页加载耗时

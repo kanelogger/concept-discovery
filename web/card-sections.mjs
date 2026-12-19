@@ -21,6 +21,13 @@ function spanStart(nodes, index) {
   return index;
 }
 
+function locateHeadings(nodes) {
+  return nodes.flatMap((node, index) => {
+    const level = headingLevel(node);
+    return level ? [{ node, level, index, start: spanStart(nodes, index) }] : [];
+  });
+}
+
 function inlineText(node, allowParagraphs = false) {
   return [...node.querySelectorAll("*")].every(child =>
     /^(EM|STRONG|CODE|S)$/.test(child.tagName) || emptyAnchor(child) || (allowParagraphs && child.tagName === "P"));
@@ -47,16 +54,64 @@ function anchorIds(nodes) {
     .filter(Boolean);
 }
 
+// Keep the original anchors and links on the page, including in folded sources.
+// The summary contains the original heading, so a directory jump can open it.
+const foldable = new Set(["作品全文", "参考资料", "参考链接", "相关模型", "相关卡片", "出处与延伸阅读", "摘要"]);
+
+function indexChapters(fragment, sections) {
+  const nodes = [...fragment.content.childNodes];
+  const headings = locateHeadings(nodes);
+  let parent, until = 0;
+  for (const [i, { node, level, index, start }] of headings.entries()) {
+    if (!node.id) continue;
+    const label = normalizeText(node.textContent).replace(/\s+/g, " ");
+    if (i >= until) parent = undefined;
+    sections.push({ id: node.id, label, parent });
+    if (parent || level > 2 || !foldable.has(label) || node.querySelector("a, img")) continue;
+    until = i + 1;
+    while (until < headings.length && headings[until].level > level) until++;
+    const contents = nodes.slice(index + 1, headings[until]?.start ?? nodes.length);
+    if (!contents.some(child => child.nodeType === 1 || child.textContent.trim())) continue;
+    const disclosure = document.createElement("details");
+    parent = "reader-chapter-" + node.id;
+    disclosure.id = parent;
+    const summary = document.createElement("summary");
+    node.before(disclosure);
+    // Legacy bookmark spans preceding a heading also need to reveal this fold.
+    node.prepend(...nodes.slice(start, index).filter(emptyAnchor));
+    summary.append(node);
+    disclosure.append(summary, ...contents);
+  }
+}
+
+function prepareOpening(fragment) {
+  const paragraph = fragment?.content.querySelector("p");
+  const text = paragraph?.textContent ?? "";
+  const answer = text.trim();
+  if (!answer) return "";
+  const heading = fragment.content.querySelector("h1,h2,h3,h4,h5,h6");
+  if (!heading.querySelector("a, img")) heading.classList.add("reader-lead-heading");
+  // Emphasise the first sentence only when this can be done without rewriting
+  // any authored inline markup, including anchors for old paragraph links.
+  const sentence = /^.{1,48}?[。？！](?=.{8})/u.exec(text)?.[0];
+  if (sentence && !paragraph.children.length) {
+    const lead = document.createElement("span");
+    lead.className = "reader-lead";
+    lead.textContent = sentence;
+    paragraph.replaceChildren(lead, text.slice(sentence.length));
+  } else if (answer.length <= 100) {
+    paragraph.classList.add("reader-lead");
+  }
+  return answer;
+}
+
 export function prepareCardBody(card) {
   // Reorder the sanitized view alone. Assign synthetic heading IDs before
   // moving sections so previously bookmarked IDs keep pointing to the same text.
   const template = document.createElement("template");
   template.innerHTML = card?.html || "<p>这张卡片暂无正文。</p>";
   const nodes = [...template.content.childNodes];
-  const headings = nodes.flatMap((node, index) => {
-    const level = headingLevel(node);
-    return level ? [{ node, index, level, start: spanStart(nodes, index) }] : [];
-  });
+  const headings = locateHeadings(nodes);
   const ids = new Set(anchorIds(nodes));
   let nextId = 1;
   for (const { node } of headings) {
@@ -110,21 +165,24 @@ export function prepareCardBody(card) {
     index = next - 1;
   }
 
+  const answer = prepareOpening(promoted.understanding);
   const sections = [];
-  for (const [kind, fragment] of [...Object.entries(promoted), ["body", template]]) {
-    if (!fragment || kind === "aliases") continue;
+  for (const fragment of [promoted.understanding, promoted.situation]) {
+    if (!fragment) continue;
     for (const node of fragment.content.children) {
       if (headingLevel(node) && node.id && normalizeText(node.textContent)) {
-        sections.push({ id: node.id, label: normalizeText(node.textContent).replace(/\s+/g, " "), overview: kind !== "body" });
+        sections.push({ id: node.id, label: normalizeText(node.textContent).replace(/\s+/g, " "), overview: true });
       }
     }
   }
+  indexChapters(template, sections);
   return {
     html: template.innerHTML.trim(),
     aliases: promoted.aliases?.innerHTML ?? "",
     understanding: promoted.understanding?.innerHTML ?? "",
     situation: promoted.situation?.innerHTML ?? "",
     metadata,
-    sections: sections.length >= 3 ? sections : [],
+    answer,
+    sections,
   };
 }

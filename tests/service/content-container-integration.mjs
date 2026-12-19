@@ -154,14 +154,15 @@ async function browserRead(origin,cert,credentials) {
     await page.getByLabel('密码',{exact:true}).fill(credentials.password);
     await page.getByRole('button',{name:'登录',exact:true}).click();
     await check(page).toHaveURL(origin+'/cards');
-    await check(page.getByRole('tab',{ name:'按学科' })).toHaveAttribute('aria-selected','true');
+    await check(page.getByRole('button',{name:'按学科'})).toBeVisible();
     await check(page.locator('.atlas-card-list .card-title-link').first()).toBeVisible();
-    await page.getByRole('tab',{ name:'按更新时间' }).click();
+    await page.getByRole('button',{name:'按学科'}).click();
+    await page.getByRole('button',{name:'按更新时间'}).click();
     const links=page.locator('#card-list .card-title-link');
     await check(links).toHaveCount(20);
     await check(links.first()).toBeVisible();
     await page.locator('#search-input').fill('合成');
-    await check(links).toHaveText(['合成 card-c']);
+    await check(links.locator('h3')).toHaveText(['合成 card-c']);
     await links.click();
     await check(page.locator('#document-title')).toHaveText('合成 card-c');
     await page.reload();

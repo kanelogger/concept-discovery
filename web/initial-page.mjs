@@ -2,7 +2,7 @@ import { pageSize } from './routes.mjs';
 
 export function listPageInput({query, updatedFrom, updatedTo, tag, page}) {
   return {query:query.trim(), updatedFrom, updatedTo, offset:(page-1)*pageSize,
-    limit:pageSize, tag, includeTags:tag ? true : 'page'};
+    limit:pageSize, tag, includeTags:tag ? true : 'page', preview:true};
 }
 
 // A seed belongs only to the navigation and session that received this no-store HTML.

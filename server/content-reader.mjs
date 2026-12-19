@@ -1,8 +1,10 @@
+import { brotliCompressSync, constants as zlib } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { lstatSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { inventoryDigest, openContentStore } from '../lib/content-reader-store.mjs';
+import { readingIndex } from '../lib/reading-index.mjs';
 import { createContentCommands } from '../lib/content-commands.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -51,12 +53,16 @@ export function openContentReader({directory,libraryId,origin,manifestSha256}) {
     if (assets.length!==files.size-1 || assets.some(row=>files.get('assets/'+row.filename)!==row.hash)) {
       throw new Error('数据库附件与发布清单不符');
     }
-    const dispatch = createContentCommands(store,{origin});
+    const indexVersion = files.get('knowledge.sqlite').slice(0,24);
+    const dispatch = createContentCommands(store,{origin,indexVersion});
     const views = new Map();
-    for (const name of ['graph','scenarios']) {
-      const body=Buffer.from(JSON.stringify({ok:true,data:store.view(name)}));
+    const graph=store.view('graph');
+    const scenarios={...readingIndex(store,libraryId,graph,store.view('scenarios')),indexVersion};
+    for (const [name,data] of Object.entries({graph,scenarios})) {
+      const body=Buffer.from(JSON.stringify({ok:true,data}));
       const etag='"'+hash(Buffer.concat([Buffer.from(files.get('knowledge.sqlite')+'\0'+name+'\0'),body]))+'"';
-      views.set(name,{body,etag});
+      const packed=brotliCompressSync(body,{params:{[zlib.BROTLI_PARAM_QUALITY]:4}});
+      views.set(name,{body,etag,packed,packedTag:'"'+hash(Buffer.concat([Buffer.from(etag),packed]))+'"'});
     }
     async function readAssetBytes(path,signal) {
       signal?.throwIfAborted();

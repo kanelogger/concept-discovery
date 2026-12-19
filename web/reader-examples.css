@@ -1,0 +1,29 @@
+.reader .sample {
+  --water: #c5ddd7;
+  margin: 23px 0 0;
+  padding: 20px 23px;
+  background: var(--surface);
+  border: 1px solid var(--fine);
+  border-radius: 12px;
+  font: 14px/1.55 var(--sans);
+}
+.night .reader .sample { --water: #3c5d58; }
+.sample figcaption, .odds-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sample output { color: var(--jade); font-variant-numeric: tabular-nums; font-weight: 600; }
+.sample input { margin: 18px 0; width: 100%; accent-color: var(--jade); cursor: pointer; }
+.sample .bar { height: 10px; border-radius: 6px; overflow: hidden; background: var(--wash); }
+.sample .bar i { display: block; height: 100%; border-radius: 6px; background: var(--jade); transition: width .15s ease-out; }
+.odds .bar { background: #cb8b64; margin-top: 12px; }
+.sample .measure { margin-top: 16px; display: grid; align-items: center; grid-template-columns: 70px 1fr 62px; gap: 12px; }
+.measure:first-of-type .bar i { background: var(--bronze); }
+.measure b { text-align: right; font-variant-numeric: tabular-nums; font-weight: 550; }
+.route-mode { display: flex; background: var(--wash); border-radius: 8px; padding: 3px; }
+.route-mode button { border-radius: 6px; padding: 6px 16px; font-size: 14px; }
+.route-mode [aria-pressed=true] { background: var(--surface); box-shadow: 0 1px 5px #1e362514; color: var(--jade); }
+.route-drawing { width: 100%; margin-top: 16px; background: var(--wash); border-radius: 6px; }
+.route-drawing .streets { fill: none; stroke: var(--surface); stroke-width: 9px; }
+.route-drawing .walking { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .66s var(--ease); }
+.route-drawing .subway { transition: opacity .3s; }
+.walk .walking { stroke-dashoffset: 0; }
+.walk .subway { opacity: .14; }
+.walk output { color: var(--bronze); }

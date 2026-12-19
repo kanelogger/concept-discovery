@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildGraphLayout, categoryColor, clusterOutline, createGraphSimulation, lineEndpoints } from '../../web/graph-layout.mjs';
+import { buildGraphLayout, categoryColor, clusterOutline, createGraphSimulation, lineEndpoints, localGraph,
+  placeGraphPins } from '../../web/graph-layout.mjs';
 
 const card = (id, ...categories) => ({ id, title: id, categories });
 const ref = (source, target, count = 1) => ({
@@ -38,6 +39,60 @@ test('empty and isolated libraries have finite node sizes without qualifying as 
   assert.equal(popular.labelThreshold, 4);
   assert.equal(popular.byId.get('0').big, true);
   assert.ok(isolated.nodes.every(n => !n.big));
+});
+
+test('local view keeps both directions and every occurrence without inventing links to hidden or isolated cards', () => {
+  const nodes = ['a', 'b', 'c', 'hidden', 'isolated', 'third'].map(id => card(id, '共同学科'));
+  const edges = [ref('a', 'b', 4), ref('b', 'a', 2), ref('c', 'b'), ref('a', 'hidden'), ref('third', 'c')];
+  const layout = buildGraphLayout({ nodes, edges });
+  const visible = new Set(nodes.filter(node => node.id !== 'hidden').map(node => node.id));
+  const model = localGraph(layout, layout.byId.get('a'), visible);
+  assert.deepEqual(model.nearby.map(n => n.id), ['b']);
+  assert.deepEqual(model.outside.map(n => n.id), ['c']);
+  assert.deepEqual(model.related.map(item => [item.node.id, item.count]), [['b', 6]]);
+  assert.deepEqual(model.related[0].edges, edges.slice(0, 2));
+  assert.deepEqual(model.edges, edges.slice(0, 3));
+  assert.equal(model.related[0].edges[1].occurrences[1].anchor, 'b1');
+  const isolated = localGraph(layout, layout.byId.get('isolated'), visible);
+  assert.equal(isolated.edges.length + isolated.nearby.length + isolated.outside.length, 0);
+});
+
+test('the illustrated map stays bounded for a busy hub but selecting any citation reveals both endpoints', () => {
+  const nodes = Array.from({ length: 259 }, (_, i) => card(String(i), '学科' + (i % 14)));
+  const edges = nodes.slice(1).map(node => ref(node.id, '0'));
+  const layout = buildGraphLayout({ nodes, edges });
+  const visible = new Set(layout.byId.keys());
+  const model = localGraph(layout, layout.byId.get('0'), visible);
+  assert.equal(model.related.length, 258);
+  assert.equal(model.nearby.length, 8);
+  assert.equal(model.outside.length, 15);
+  assert.equal(model.edges.length, 23);
+  assert.equal(model.edges.includes(edges.at(-1)), false);
+  const selected = localGraph(layout, layout.byId.get('0'), visible, edges.at(-1));
+  assert.ok(selected.edges.includes(edges.at(-1)));
+  assert.ok(selected.outside.some(node => node.id === '258'));
+  assert.equal(new Set([selected.center, ...selected.nearby, ...selected.outside]).size, 24);
+  assert.equal(selected.related.length, 258);
+  assert.equal(layout.edges.length, edges.length);
+});
+
+test('sparse and busy maps leave the center title clear on short desktop windows', () => {
+  for (const [width, height] of [[650, 419], [980, 547], [1094, 773]]) {
+    for (let count = 1; count <= 23; count++) {
+      const others = Array.from({ length: count }, (_, index) => card(String(index)));
+      const pins = placeGraphPins({ center: card('focus'), nearby: others.slice(0, 8), outside: others.slice(8) }, width, height);
+      const center = pins.get('focus');
+      assert.equal(pins.size, count + 1);
+      for (const pin of pins.values()) {
+        assert.ok(pin.x - pin.r > 0 && pin.x + pin.r < width);
+        assert.ok(pin.y - pin.r > 0 && pin.y + pin.r < height);
+        if (pin === center) continue;
+        // Reserve a six-character line below the centered illustration.
+        assert.ok(Math.abs(pin.x - center.x) > 64 + pin.r || pin.y + pin.r < center.y + center.r ||
+          pin.y - pin.r > center.y + center.r + 40, 'a neighboring pin covers the title');
+      }
+    }
+  }
 });
 
 test('an overview with 62 cards, 74 citations and four sources at most retains two readable title sizes', () => {

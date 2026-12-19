@@ -1,97 +1,94 @@
 // Graph inspector adapted from yibie/claude-best-practices-zh, mindmap/graph.html (MIT).
 import { useLayoutEffect, useRef } from 'react';
+import { Bookmark, Drawing, Icon, Tool } from './reading-ui.jsx';
 
-function relatedCards(layout, node) {
-  return (layout.adjacent.get(node.id) || []).map(edge => {
-    const outgoing = edge.source === node.id;
-    const other = layout.byId.get(outgoing ? edge.target : edge.source);
-    return { edge, other, direction: outgoing ? '引用 →' : '← 引用' };
-  }).sort((a, b) => b.edge.occurrences.length - a.edge.occurrences.length);
-}
-
-export function SidebarDetails({ node, layout, duplicateTitles, onPickEdge, onPick, onRead, popup }) {
-  const related = relatedCards(layout, node);
-  return <>
-    <h2>{node.title}</h2>
-    <div className="graph-sub">{duplicateTitles.has(node.title) && <>{node.id} · </>}{node.category} · 被 {node.count} 张卡引用</div>
-    {node.summary && <p className="graph-definition">{node.summary}</p>}
-    <div className="graph-side-relations">
-      {related.slice(0, 12).map(({ edge, other, direction }) =>
-        <button key={edge.source + '/' + edge.target} onClick={() => onPickEdge(edge, node.id)}>
-          <span>{direction}</span> {other.title}{duplicateTitles.has(other.title) && <small> {other.id}</small>}
-        </button>)}
+function Citation({ edge, layout, index, setIndex, onPick, onSource, title }) {
+  const active = edge.occurrences[index];
+  return <div className="graph-evidence">
+    <div className="graph-endpoints">
+      <button onClick={() => onPick(edge.source)}>{title(layout.byId.get(edge.source))}</button>
+      <span>引用 <Icon name="arrow" size={15} /></span>
+      <button onClick={() => onPick(edge.target)}>{title(layout.byId.get(edge.target))}</button>
     </div>
-    <div className="graph-side-actions">
-      <button className="graph-detail-link" id={popup ? undefined : 'graph-open-card'} onClick={() => onRead(node)}>打开知识卡 →</button>
-      <button className="graph-detail-link" onClick={() => onPick(node.id)}>查看关联（{related.length}）</button>
-    </div>
-  </>;
-}
-
-export function GraphPanel({ panelRef, node, layout, edge, index, setIndex, onPick, onPickEdge, onSource, onRead,
-  onClose, duplicateTitles, onBack, canGoBack }) {
-  const active = edge?.occurrences[index];
-  const related = edge ? [] : relatedCards(layout, node);
-  const header = useRef(null);
-  const previousLayout = useRef(layout);
-  useLayoutEffect(() => {
-    const panel = panelRef.current;
-    panel.show();
-    return () => panel.close();
-  }, [panelRef]);
-  useLayoutEffect(() => {
-    // A fresh graph may remove the inspected edge and leave this panel showing
-    // its source node. Keep the reader's focus and scroll during reconciliation.
-    const refreshed = layout !== previousLayout.current;
-    previousLayout.current = layout;
-    if (refreshed) return;
-    panelRef.current.scrollTop = 0;
-    header.current?.focus({ preventScroll: true });
-  }, [layout, node.id, edge?.source, edge?.target, panelRef]);
-  const title = item => <>{item.title}{duplicateTitles.has(item.title) && <small className="graph-card-id">{item.id}</small>}</>;
-  return <dialog className={'graph-card' + (edge ? ' graph-evidence' : '')} ref={panelRef} aria-labelledby="graph-selected-title">
-    <div className="graph-card-head">
-      <h2 id="graph-selected-title" ref={header} tabIndex={-1}>{edge ? '引用依据' : title(node)}</h2>
-      <button className="graph-close" title="关闭" aria-label="关闭浮卡" onClick={onClose}>×</button>
-    </div>
-    {edge ? <>
-      <div className="graph-sub">正文引用</div>
-      <div className="graph-endpoints">
-        <button onClick={() => onPick(edge.source)}>{title(layout.byId.get(edge.source))}</button>
-        <span> 引用 → </span>
-        <button onClick={() => onPick(edge.target)}>{title(layout.byId.get(edge.target))}</button>
-      </div>
-      {active && <div className="graph-relation">
-        <blockquote>{active.excerpt}</blockquote>
-        {edge.occurrences.length > 1 && <div className="graph-citations">
-          <button disabled={index === 0} aria-label="上一处引用" onClick={() => setIndex(index - 1)}>‹</button>
-          <span aria-live="polite">{index + 1} / {edge.occurrences.length}</span>
-          <button disabled={index === edge.occurrences.length - 1} aria-label="下一处引用" onClick={() => setIndex(index + 1)}>›</button>
-        </div>}
-        <div className="graph-relation-source">出处 · <button id="graph-open-source" onClick={() => onSource(edge, active)}>回到引用原文</button></div>
+    {active && <>
+      <blockquote>{active.excerpt}</blockquote>
+      {edge.occurrences.length > 1 && <div className="graph-citations">
+        <Tool icon="prev" disabled={index === 0} label="上一处引用" onClick={() => setIndex(index - 1)} />
+        <span aria-live="polite">{index + 1} / {edge.occurrences.length}</span>
+        <Tool icon="next" disabled={index === edge.occurrences.length - 1} label="下一处引用" onClick={() => setIndex(index + 1)} />
       </div>}
-    </> : <>
-      <div className="graph-sub">{node.category} · 被 {node.count} 张卡引用 · {related.length} 条关联</div>
-      {node.summary && <p className="graph-definition">{node.summary}</p>}
-      <h3 className="graph-relations-heading">关系<span>{related.length}</span></h3>
-      {related.map(({ edge: item, other, direction }) =>
-        <div className="graph-relation" key={item.source + '/' + item.target}>
-          <div className="graph-relation-line">
-            <button className="graph-direction" title="查看引用依据" aria-label={'查看引用依据：' + layout.byId.get(item.source).title + ' → ' + layout.byId.get(item.target).title}
-              onClick={() => onPickEdge(item, node.id)}>{direction}</button>
-            <button className="graph-related-name" onClick={() => onPick(other.id)}>{title(other)}</button>
-          </div>
-          <blockquote>{item.occurrences[0]?.excerpt}</blockquote>
-          <div className="graph-relation-source">出处 · <button onClick={() => onSource(item, item.occurrences[0])}>
-            《{layout.byId.get(item.source).title}》</button>
-            {item.occurrences.length > 1 && <> · <button onClick={() => onPickEdge(item, node.id)}>查看 {item.occurrences.length} 处引用</button></>}
-          </div>
-        </div>)}
-      {!related.length && <div className="graph-relation graph-sub">这张卡暂无已查到的卡间引用</div>}
+      <button className="read-it" id="graph-open-source" onClick={() => onSource(edge, active)}>
+        回到引用原文 <Icon name="arrow" size={17} />
+      </button>
     </>}
-    <div className="graph-foot">
-      <button id="graph-open-card" onClick={() => onRead(node)}>打开知识卡 →</button>
-      {canGoBack && <button onClick={onBack}>上一步</button>}
+  </div>;
+}
+
+export function GraphPanel({ room, node, layout, visible, related, edge, index, setIndex, onPick, onPickEdge, onSource,
+  onRead, onLeave, onClose, duplicateTitles }) {
+  const panel = useRef(null);
+  const header = useRef(null);
+  const previous = useRef(null);
+  const fromPanel = useRef(false);
+  const previousScroll = useRef(0);
+  const card = room.byId.get(node?.id);
+  const title = item => <>{item.title}{duplicateTitles.has(item.title) && <small>{item.id}</small>}</>;
+  const picture = item => <Drawing card={room.byId.get(item.id) ?? item} />;
+  const pick = id => {
+    fromPanel.current = true;
+    onPick(id);
+  };
+  useLayoutEffect(() => {
+    const old = previous.current;
+    previous.current = { id: node?.id };
+    if (old?.id !== node?.id) previousScroll.current = 0;
+    panel.current.scrollTop = old && old.id === node?.id && !edge && !fromPanel.current ? previousScroll.current : 0;
+    if (old && (edge || fromPanel.current)) header.current?.focus({ preventScroll: true });
+    fromPanel.current = false;
+  }, [node?.id, edge?.source, edge?.target]);
+  const heading = edge ? '引用依据' : node ? title(node) : '知识图谱';
+  const popular = node ? [] : layout.nodes.filter(item => visible.has(item.id) && item.count)
+    .sort((a, b) => b.count - a.count).slice(0, 8);
+  return <aside className="graph-inspector" ref={panel} aria-labelledby="graph-selected-title"
+    onScroll={event => { if (!edge) previousScroll.current = event.currentTarget.scrollTop; }}>
+    <div className="graph-inspector-title">
+      {edge ? <Tool icon="back" label="返回卡片" onClick={onClose} /> : <Tool icon="back" label="返回" onClick={onLeave} />}
+      {card && <Bookmark card={card} room={room} />}
     </div>
-  </dialog>;
+    <div key={node?.id} className="graph-inspector-content">
+      {node && !edge && picture(node)}
+      <h1 id="graph-selected-title" ref={header} tabIndex={-1}>{heading}</h1>
+      {edge ? <Citation {...{ edge, layout, index, setIndex, onSource, title }} onPick={pick} /> : node ? <>
+        {card?.aliases?.length > 0 && <em title={card.aliases.join(' · ')}>{card.aliases[0]}</em>}
+        {(card?.excerpt || node.summary) && <p className="graph-definition">{card?.excerpt || node.summary}</p>}
+        <button className="read-it" id="graph-open-card" onClick={() => onRead(node.id)}>
+          开始阅读 <Icon name="arrow" size={17} />
+        </button>
+        <h2>相关知识卡 <span>{related.length}</span></h2>
+        {related.map(({ node: other, edges }) =>
+          <div key={other.id} className="graph-row">
+            <button className="nearby" onClick={() => pick(other.id)}>
+              {picture(other)}<span>{title(other)}</span><Icon name="next" size={15} />
+            </button>
+            <div className="graph-directions">
+              {edges.map(item => {
+                const label = '查看引用依据 ' + layout.byId.get(item.source).title + ' → ' + layout.byId.get(item.target).title;
+                return <button key={item.source} aria-label={label} title={label} onClick={() => onPickEdge(item)}>
+                  {item.source === node.id ? '引用' : '被引'} {item.occurrences.length}
+                </button>;
+              })}
+            </div>
+          </div>)}
+        {!related.length && <p className="graph-hint">{visible.size < layout.nodes.length
+          ? '当前筛选下没有相关知识卡' : '这张卡暂时没有卡间引用'}</p>}
+      </> : <>
+        <p className="graph-count">{layout.nodes.length} 张知识卡 · {layout.edges.length} 条引用</p>
+        <p className="graph-hint">引用这张卡的卡片越多，节点越大。单击节点查看关联，双击打开知识卡。点连线可查看引用原文。</p>
+        {popular.length > 0 && <h2>被引用最多</h2>}
+        {popular.map(item => <button key={item.id} className="nearby" onClick={() => pick(item.id)}>
+          {picture(item)}<span>{title(item)}</span><small>{item.count}</small><Icon name="next" size={15} />
+        </button>)}
+      </>}
+    </div>
+  </aside>;
 }

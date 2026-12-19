@@ -21,7 +21,7 @@ scriptTaskMsAtProbe is Chromium's cumulative ScriptDuration as sampled after the
 LCP is the last candidate in a fixed 500 ms observation window after the readable probe. Public summary omits raw addresses and response content.`;
 const views = {
   login: '#login-password', cards: '.card-title-link', card: '#document-body .prose',
-  graph: '.graph-node', scenarios: '.atlas-entries, .atlas-empty', wiki: '.wiki-source-choice, .wiki-empty',
+  graph: '.graph-node', scenarios: '.atlas-card-list .card-title-link, .list-empty', wiki: '.wiki-source-choice, .wiki-empty',
   custom: null,
 };
 const round = value => Math.round(value * 10) / 10;

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
+import { brotliCompressSync } from 'node:zlib';
 import { readFileSync } from 'node:fs';
 import { createReaderApp } from '../../server/reader-http.mjs';
 import { cardShareStore } from '../../server/card-share-store.mjs';
@@ -40,7 +41,9 @@ async function fixture(t) {
     },
     async readView(name) {
       await state.beforeView?.();
-      return {body:Buffer.from(JSON.stringify({ok:true,data:{name,version:state.version}})), etag:'"' + name + ',' + state.version + '"'};
+      const body=Buffer.from(JSON.stringify({ok:true,data:{name,version:state.version}}));
+      const tag=name+','+state.version;
+      return {body,etag:'"'+tag+'"',packed:brotliCompressSync(body),packedTag:'"br-'+tag+'"'};
     },
     readAsset(path, signal) {
       signal.throwIfAborted();
@@ -141,6 +144,28 @@ test('candidate private conditional GET checks authorization, availability and r
   state.beforeView = () => {state.session = false;};
   noStore(await get(graph,'*'),401);
   noStore(await get(image,'*'),401);
+});
+
+test('compressed catalogues use a private representation tag and recheck the owner before 304', async t=>{
+  const {state,request}=await fixture(t);
+  const get=(encoding,condition)=>request('/api/scenarios',{headers:{...owner,
+    'Accept-Encoding':encoding,'If-None-Match':condition}});
+  const response=await get('br','"scenarios,1"');
+  assert.equal(response.headers.get('content-encoding'),'br');
+  assert.equal(response.headers.get('cache-control'),'private, no-cache');
+  assert.deepEqual(await data(response),{name:'scenarios',version:1});
+  const tag=response.headers.get('etag');
+  assert.equal(tag,'"br-scenarios,1"');
+  const cached=await get('br',tag);
+  assert.equal(cached.status,304);
+  assert.match(cached.headers.get('vary'),/Accept-Encoding/i);
+  const plain=await get('identity',tag);
+  assert.equal(plain.headers.get('content-encoding'),null);
+  assert.equal(plain.headers.get('etag'),'"scenarios,1"');
+  assert.deepEqual(await data(plain),{name:'scenarios',version:1});
+  noStore(await get('*;q=0',tag),406);
+  state.beforeView=()=>{state.session=false;};
+  noStore(await get('br',tag),401);
 });
 
 test('private list responses recheck an owner session revoked while the query was running',async t=>{

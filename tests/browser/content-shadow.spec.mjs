@@ -29,7 +29,7 @@ function buildFixture(root) {
   const { markdown: sourceMarkdown, ...sourceMeta } = source;
   const articles = [
     ["new", title, `记录${keyword}的颜色。\n\n[查阅观察手记](assets/source.md)`, "sources: [assets/source.md]\n"],
-    ["guide", "观察指南", "参阅 [[new]]，整理每次记录。", ""],
+    ["guide", "观察指南", "参阅 [[new]]，整理每次记录。\n\n## 适用情境\n\n需要核实观察的时候。\n\n## 作品全文\n\n### 深读笔记\n\n记录更多细节。", "aliases: [Field Notes]\n"],
     ["atlas", "场景图鉴", `按问题查找卡片。\n\n## 观察方法\n\n### ${question}\n\n- [整理笔记](../new/article.md)`, ""],
   ];
   const documents = {};
@@ -85,7 +85,7 @@ const test = base.extend({
 
 test("SQLite list searches card bodies and distinguishes the new bookmark from the card slug", async ({ page, shadowUrl }) => {
   await page.goto(shadowUrl + "/cards");
-  await expect(page.getByRole("tab", { name: "按学科" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator(".order")).toHaveText("按学科");
   await expect(page.locator(".atlas-card-list .card-title-link")).toHaveCount(3);
   await expect(page.locator(".atlas-card-list")).toContainText(keyword);
   await expect(page.getByRole("navigation", { name: "主导航" }).locator("button, a")).toHaveText(["知识卡", "图谱"]);
@@ -94,7 +94,7 @@ test("SQLite list searches card bodies and distinguishes the new bookmark from t
   await expect(cards).toHaveCount(1);
   const filters = new URLSearchParams({ q: keyword });
   const detail = shadowUrl + "/?id=new&" + filters;
-  await expect(cards).toHaveText(title);
+  await expect(cards.locator("h3")).toHaveText(title);
   await expect(cards).toHaveAttribute("href", "/?id=new&" + filters);
   await cards.click();
   await expect(page).toHaveURL(detail);
@@ -113,129 +113,220 @@ test("SQLite list searches card bodies and distinguishes the new bookmark from t
   await page.goto(shadowUrl + "/cards/new?" + filters);
   await expect(page).toHaveURL(shadowUrl + "/cards?" + filters);
   await expect(page.locator("#search-input")).toHaveValue(keyword);
-  await expect(cards).toHaveText([title]);
+  await expect(cards.locator("h3")).toHaveText([title]);
 });
 
-test("discipline deck survives a global search, reset, opening the card and going back", async ({ page, shadowUrl }) => {
+test("Chinese composition waits for a committed term, and keyboard search opens the first hit", async ({page,shadowUrl})=>{
+  await page.goto(shadowUrl+"/cards");
+  const input=page.getByRole("searchbox");
+  await expect(page.locator(".row")).toHaveCount(3);
+  await page.keyboard.press("Control+k");
+  await expect(input).toBeFocused();
+  await input.dispatchEvent("compositionstart");
+  await input.fill("chuang");
+  await input.press("Enter");
+  await expect(input).toHaveValue("chuang");
+  await expect(page.locator(".row")).toHaveCount(3);
+  await input.fill(keyword);
+  await input.dispatchEvent("compositionend",{data:keyword});
+  await expect(page.locator("#card-list h3")).toHaveText(title);
+  await input.press("Enter");
+  await expect(page.locator("#document-title")).toHaveText(title);
+  await page.keyboard.press("Control+k");
+  await expect(input).toBeFocused();
+  await expect(page.locator(".row")).toHaveCount(3);
+  await input.press("ArrowDown");
+  await expect(page.locator(".open-row").first()).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.locator(".open-row").nth(1)).toBeFocused();
+  await page.keyboard.press("ArrowUp");
+  await page.keyboard.press("ArrowUp");
+  await expect(input).toBeFocused();
+});
+
+test("a failed directory cannot broaden a filtered collection to unrelated cards",async({page,shadowUrl})=>{
+  await page.goto(shadowUrl+"/cards");
+  await page.locator('.row[data-card="new"] .save-card').click();
+  await page.locator('.rail-items [data-do="saved"]').click();
+  await page.getByRole("searchbox").fill("观察");
+  await expect(page.locator("#card-list h3")).toHaveText(title);
+  await page.route("**/api/scenarios",route=>route.abort(),{times:1});
+  await page.reload();
+  await expect(page.getByRole("alert")).toContainText("索引未载入");
+  await expect(page.locator(".row")).toHaveCount(0);
+  await page.getByRole("button",{name:"重新读取"}).click();
+  await expect(page.locator("#card-list h3")).toHaveText(title);
+});
+
+test("saved cards and theme sync between tabs without storing titles or prose",async({page,shadowUrl})=>{
+  await page.goto(shadowUrl+"/cards");
+  const second=await page.context().newPage();
+  await second.goto(shadowUrl+"/cards?view=saved");
+  await expect(second.locator(".empty")).toBeVisible();
+  await page.locator('.row[data-card="new"] .save-card').click();
+  await expect(second.locator(".row h3")).toHaveText(title);
+  await second.locator(".order").click();
+  await second.getByRole("button",{name:"按更新时间"}).click();
+  await expect(second).toHaveURL(shadowUrl+"/cards?view=saved&sort=updated");
+  await second.reload();
+  await expect(second.locator(".order")).toHaveText("按更新时间");
+  await expect(second.locator(".row h3")).toHaveText(title);
+  await second.locator('[data-do="theme"]').click();
+  await expect(page.locator("html")).toHaveClass(/night/);
+  const stored=await second.evaluate(()=>JSON.stringify(localStorage));
+  expect(stored).not.toContain(title);
+  expect(stored).not.toContain(keyword);
+  await second.locator(".row .save-card").click();
+  await expect(page.locator(".row .save-card.marked")).toHaveCount(0);
+  await second.close();
+});
+
+test("desktop subject, search and deck retain the card, side, focus and deep link", async ({ page, shadowUrl }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(shadowUrl + "/");
-  const deck = page.locator(".atlas-card");
-  const category = page.getByRole("navigation", { name: "学科类目" }).getByRole("link");
-  await category.click();
+  await page.getByRole("link", {name:"研究方法",exact:true}).click();
   const categoryUrl = page.url();
-  await expect(deck).toHaveCount(0);
-  const order = await page.locator(".atlas-card-list a").allTextContents();
-  await page.getByRole("button", { name: "卡堆阅读" }).click();
-  await deck.press("ArrowRight");
-  await expect(deck.getByRole("heading")).toHaveText(order[1]);
+  const order = await page.locator(".atlas-card-list h3").allTextContents();
   const search = page.getByRole("searchbox");
   await search.fill(keyword);
-  await expect(page.locator("#card-list .card-title-link")).toHaveText(title);
+  await expect(page.locator("#card-list h3")).toHaveText(title);
   await expect(search).toBeFocused();
   await page.getByRole("button", { name: "重置" }).click();
   await expect(page).toHaveURL(categoryUrl);
-  await expect(deck.getByRole("heading")).toHaveText(order[1]);
-  const open = deck.getByRole("link", { name: "打开知识卡" });
+  await page.getByRole("button", { name: "卡堆阅读" }).click();
+  await page.locator(".pile").click();
+  const deck=page.locator(".flash");
+  await deck.press("ArrowRight");
+  await expect(page.locator(".front h1")).toHaveText(order[1]);
+  await deck.click();
+  await expect(deck).toHaveAttribute("aria-pressed","true");
+  const open=page.getByRole("button",{name:"阅读详情"});
   await open.click();
   await expect(page.locator("#document-title")).toHaveText(order[1]);
   await page.goBack();
   await expect(open).toBeFocused();
-  await expect(deck.getByRole("heading")).toHaveText(order[1]);
+  await expect(deck).toHaveAttribute("aria-pressed","true");
+  await expect(page.locator(".front h1")).toHaveText(order[1]);
+  await page.getByRole("button", { name: "返回卡堆" }).click();
   await page.getByRole("button", { name: "返回列表" }).click();
-  await expect(page.locator(".atlas-card-list a")).toHaveText(order);
+  await expect(page.locator(".atlas-card-list h3")).toHaveText(order);
   await page.goto(categoryUrl.replace("/cards#", "/scenarios?view=discipline#"));
   await expect(page).toHaveURL(categoryUrl);
-  await expect(page.locator(".atlas-card-list a")).toHaveText(order);
+  await expect(page.locator(".atlas-card-list h3")).toHaveText(order);
 });
 
-test("a failed catalogue leaves search and the timeline available, and retry restores the index", async ({ page, shadowUrl }) => {
+test("a failed catalogue still offers retry and the timeline; ordering survives reload", async ({ page, shadowUrl }) => {
   await page.route("**/api/scenarios", route => route.abort(), { times: 1 });
   await page.goto(shadowUrl + "/cards");
   await expect(page.getByRole("alert")).toContainText("无法读取分类");
-  await expect(page.getByRole("tab", { name: "按更新时间" })).toBeEnabled();
+  await expect(page.getByRole("button",{name:"按更新时间"})).toBeEnabled();
   await expect(page.getByRole("searchbox")).toBeEnabled();
-  await page.getByRole("button", { name: "重新读取" }).click();
+  await page.getByRole("button",{name:"重新读取"}).click();
   await expect(page.locator(".atlas-card-list a")).toHaveCount(3);
-  await page.getByRole("tab", { name: "按学科" }).press("ArrowRight");
-  await expect(page.getByRole("tab", { name: "按问题场景" })).toBeFocused();
-  await expect(page.getByRole("heading", { name: new RegExp(question) })).toBeVisible();
-  await page.getByRole("tab", { name: "按问题场景" }).press("End");
-  await expect(page.locator("#card-list .card-title-link")).toHaveCount(3);
+  await page.locator(".order").press("Enter");
+  await page.getByRole("button",{name:"按更新时间"}).click();
+  await expect(page).toHaveURL(shadowUrl+"/cards?view=updated");
   await page.reload();
-  await expect(page.getByRole("tab", { name: "按更新时间" })).toHaveAttribute("aria-selected", "true");
-  await expect(page.getByRole("tab", { name: "按问题场景" })).toBeVisible();
+  await expect(page.locator(".order")).toHaveText("按更新时间");
+  await expect(page.locator("#card-list h3")).toHaveCount(3);
 });
 
-test.describe("phone card list", () => {
-  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+test("a 1024px desktop keeps date, tag and keyword filters through a card and reset", async ({page,shadowUrl})=>{
+  await page.setViewportSize({width:1024,height:768});
+  await page.goto(shadowUrl+"/cards?view=updated");
+  await expect(page.locator("#card-list h3")).toHaveCount(3);
+  expect(await page.locator("#workspace").evaluate(el=>el.scrollWidth)).toBeLessThanOrEqual(1024);
+  const filters=page.getByRole("button",{name:"筛选",exact:true});
+  await filters.click();
+  await page.locator("#tag-options button").nth(1).click();
+  await filters.click();
+  await page.locator("#updated-date").fill("2026-11-26");
+  await page.locator("#search-input").fill(keyword);
+  await expect(page.locator("#card-list h3")).toHaveText(title);
+  await page.locator("#card-list a").click();
+  await page.locator("#back-to-list").click();
+  await expect(page.locator(".active-filters")).toContainText("2026-11-26");
+  await expect(page.locator(".active-filters")).toContainText("研究方法");
+  await expect(page.locator("#search-input")).toHaveValue(keyword);
+  await page.locator("#clear-search").click();
+  await expect(page.locator(".order")).toHaveText("按更新时间");
+  await expect(page.locator("#card-list h3")).toHaveCount(3);
+});
 
-  test("a sticky search from a later discipline restores its exact scroll and deck, including a cold category link", async ({ page, shadowUrl }) => {
-    // Reuse the same three cards in several disciplines to make a long index.
-    await page.route("**/api/scenarios", async route => {
-      const response = await route.fetch();
-      const json = await response.json();
-      const [group] = json.data.disciplines;
-      json.data.disciplines = Array.from({ length: 10 }, (_, i) => ({ ...group, id: "d-" + i, title: "学科 " + i }));
-      await route.fulfill({ response, json });
-    });
-    await page.goto(shadowUrl + "/cards#d-5");
-    const section = page.locator("#d-5");
-    const pane = page.locator("#workspace");
-    const scroll = () => pane.evaluate(node => node.scrollTop);
-    await expect(section.getByRole("heading")).toBeInViewport();
-    await expect(page.locator(".list-meta")).toHaveText("共 3 张知识卡");
-    await section.getByRole("button", { name: "卡堆阅读" }).click();
-    await section.getByRole("button", { name: title }).click();
-    await expect(section.locator(".atlas-card h3")).toHaveText(title);
-    const top = await scroll();
-    expect(top).toBeGreaterThan(844);
-    const search = page.getByRole("searchbox");
-    await expect(search).toBeInViewport({ ratio: 1 });
-    await search.fill(keyword);
-    await expect(page.locator("#card-list .card-title-link")).toHaveText(title);
-    await search.fill("");
-    await expect(section.locator(".atlas-card h3")).toHaveText(title);
-    await expect.poll(scroll).toBe(top);
-  });
+test("a single search hit keeps its flipped side and scope across reader, reload and recovery", async ({page,shadowUrl})=>{
+  await page.goto(shadowUrl+"/cards");
+  await page.getByRole("searchbox").fill(keyword);
+  await expect(page.locator("#card-list h3")).toHaveText(title);
+  await page.locator("#library-deck").click();
+  await expect(page.locator(".turn").first()).toBeHidden();
+  await page.locator(".flash").click();
+  await page.locator("#deck-read").click();
+  await expect(page.locator("#document-title")).toHaveText(title);
+  await page.goBack();
+  await page.reload();
+  await expect(page.locator(".flash")).toHaveAttribute("aria-pressed","true");
+  await expect(page.locator(".meter")).toContainText("1 / 1");
+  await page.locator("#deck-read").click();
+  await page.locator("#reader-bin").click();
+  await page.goBack();
+  await expect(page.locator(".empty-pack")).toBeVisible();
+  await page.locator(".study-top [data-do=bin]").click();
+  await expect(page.locator(".row h3")).toHaveText(title);
+  await page.locator(".restore-card").click();
+  await expect(page.locator(".empty")).toBeVisible();
+  await page.goBack();
+  await expect(page.locator(".front h1")).toHaveText(title);
+});
 
-  test("fits the viewport while filtering, opening a card and returning", async ({ page, shadowUrl }) => {
-    await page.goto(shadowUrl + "/cards");
-    await expect(page.locator(".atlas-card-list .card-title-link")).toHaveCount(3);
-    await page.getByRole("button", { name: "卡堆阅读" }).click();
-    await expect(page.locator(".atlas-card")).toBeVisible();
-    expect(await page.locator("#workspace").evaluate(node => node.scrollWidth)).toBeLessThanOrEqual(390);
-    await page.getByRole("tab", { name: "按更新时间" }).click();
-    await expect(page).toHaveURL(shadowUrl + "/cards?view=updated");
-    const table = page.getByRole("table", { name: "知识卡列表" });
-    await expect(table.getByRole("row")).toHaveCount(4);
-    const widths = await page.evaluate(() => [
-      document.documentElement.scrollWidth,
-      document.getElementById("workspace").scrollWidth,
-    ]);
-    expect(Math.max(...widths)).toBeLessThanOrEqual(390);
-    const date = page.getByLabel("更新日期");
-    const tag = page.getByRole("button", { name: "标签 全部标签" });
-    for (const control of [date, tag, page.getByRole("button", { name: "重置" }), table.getByRole("columnheader", { name: "更新时间" })]) {
-      await expect(control).toBeInViewport({ ratio: 1 });
-    }
-    await tag.click();
-    await page.locator("#tag-options button").nth(1).click();
-    await date.fill("2026-11-26");
-    await page.getByRole("searchbox", { name: "关键词" }).fill(keyword);
-    const card = table.getByRole("link", { name: title, exact: true });
-    await expect(page.locator("#card-list .card-title-link")).toHaveCount(1);
-    await card.click();
-    await expect(page.locator("#document-title")).toHaveText(title);
-    await page.getByRole("button", { name: "返回列表" }).click();
-    await expect(date).toHaveValue("2026-11-26");
-    await expect(page.getByRole("searchbox")).toHaveValue(keyword);
-    await expect(card).toBeVisible();
-    await page.getByRole("button", { name: "重置" }).click();
-    await expect(table.getByRole("row")).toHaveCount(4);
-    const currentPage = page.getByRole("button", { name: "第 1 页" });
-    await currentPage.scrollIntoViewIfNeeded();
-    await expect(currentPage).toBeInViewport({ ratio: 1 });
-  });
+test("real sheets respond to pointer draws; favourites survive reload and only the reader archives",async({page,shadowUrl})=>{
+  await page.goto(shadowUrl+"/cards");
+  await page.locator("#library-deck").click();
+  await page.locator(".pile").click();
+  const card=page.locator(".flash");
+  await expect(card).toBeVisible();
+  await page.locator(".pack").evaluate(el=>Promise.all(el.getAnimations({subtree:true}).map(a=>a.finished)));
+  const original=await page.locator(".front h1").innerText();
+  const {x,y,width,height}=await card.boundingBox();
+  async function drag(dx,dy){
+    await page.mouse.move(x+width/2,y+height/2);
+    await page.mouse.down();
+    await page.mouse.move(x+width/2+dx,y+height/2+dy,{steps:8});
+    await expect(page.locator(".pack")).toHaveClass(/ready/);
+    await page.mouse.up();
+  }
+  await drag(0,-145);
+  await expect(page.locator(".front h1")).not.toHaveText(original);
+  await drag(165,0);
+  await expect(page.locator(".front h1")).toHaveText(original);
+  await expect(page.locator(".live .save-card")).toHaveAttribute("aria-pressed","true");
+  await page.keyboard.press("Delete");
+  await expect(page.locator(".swipe-strip,#reader-bin")).toHaveCount(0);
+  await expect(page.locator("[data-count=bin]")).toHaveText("0");
+  await page.locator(".study-top [data-do=saved]").click();
+  await expect(page.locator(".row h3")).toHaveText(original);
+  await page.reload();
+  await expect(page.locator(".row h3")).toHaveText(original);
+  await page.locator(".row .save-card").click();
+  await expect(page.locator(".empty")).toBeVisible();
+});
+
+test("prose disclosures, recall, text size, focus mode and graph continue from the reader", async({page,shadowUrl})=>{
+  await page.goto(shadowUrl+"/cards/guide");
+  const chapters=page.locator(".reader-chapters details");
+  await expect(chapters.first()).toBeVisible();
+  await chapters.first().locator("summary").click();
+  await expect(page.getByText("记录更多细节。",{exact:true})).toBeVisible();
+  await page.locator("#reader-size").click();
+  await page.getByRole("button",{name:"放大字号"}).click();
+  await page.keyboard.press("Escape");
+  await page.getByRole("button",{name:"专注阅读"}).click();
+  await page.keyboard.press("Escape");
+  await page.locator("#reader-answer summary").click();
+  await page.locator("#reader-graph").click();
+  await expect(page.locator("#graph-selected-title")).toHaveText("观察指南");
+  await page.goBack();
+  await expect(page.locator("#reader-answer")).toHaveJSProperty("open",true);
+  await expect(chapters.first()).toHaveJSProperty("open",true);
 });
 
 test("SQLite graph opens its linked slug in a new tab and the atlas restores its selected card", async ({ page, shadowUrl }) => {
@@ -253,20 +344,18 @@ test("SQLite graph opens its linked slug in a new tab and the atlas restores its
   }
   await expect(page).toHaveURL(shadowUrl + "/graph");
   await page.getByRole("button", { name: "知识卡", exact: true }).click();
-  await page.getByRole("tab", { name: "按问题场景" }).click();
+  await page.locator(".order").click();
+  await page.getByRole("button",{name:"按问题场景"}).click();
   await expect(page.getByRole("heading", { name: new RegExp(question) })).toBeVisible();
-  const toggle = page.getByRole("button", { name: "卡堆阅读" });
-  await toggle.click();
-  const card = page.locator(".atlas-entry").getByRole("link", { name: title, exact: true });
-  await expect(card).toHaveAttribute("href", "/?id=new");
-  await card.click();
+  await expect(page.locator(".card-title-link")).toHaveAttribute("href","/?id=new");
+  await page.locator("#library-deck").click();
+  await expect(page.locator(".front h1")).toHaveText(title);
+  await page.locator("#deck-read").click();
   await expect(page).toHaveURL(shadowUrl + "/?id=new");
   await expect(page.locator("#document-title")).toHaveText(title);
-  await page.getByRole("button", { name: "返回知识卡", exact: true }).click();
-  await expect(page.locator(".atlas-entry-toggle")).toHaveAttribute("aria-expanded", "true");
-  await expect(card).toBeVisible();
+  await page.locator("#back-to-list").click();
+  await expect(page.locator(".front h1")).toHaveText(title);
 });
-
 
 test("the index reads the catalogue once, defers secondary views and uses the list and detail seeds", async ({page,shadowUrl})=>{
   const commands=[], paths=[];
@@ -283,7 +372,8 @@ test("the index reads the catalogue once, defers secondary views and uses the li
   for (const target of ["/cards?view=updated", "/cards?page=1"]) {
     await page.goto(shadowUrl + target);
     await expect(page.locator("#card-list .card-title-link")).toHaveCount(3);
-    await expect(page.getByRole("tab", { name: "按问题场景" })).toBeVisible();
+    await page.locator(".order").click();
+    await expect(page.getByRole("button", { name: "按问题场景" })).toBeVisible();
     expect(commands).not.toContain("/api/v1/commands/list");
   }
   await page.goto(shadowUrl+"/?id=new");
@@ -336,8 +426,10 @@ test("owner rechecks the current session before revealing the SQLite seed, inclu
       await current.locator('#login-password').fill(owner.password);
       await current.locator('.session-form button[type=submit]').click();
       await expect(current.locator('.card-title-link')).toHaveCount(20);
-      await expect(current.getByRole("tab", { name: "按问题场景" })).toHaveCount(0);
-      await expect(current.getByRole("navigation", { name: "学科类目" }).getByRole("link")).toHaveCount(5);
+      await current.locator(".order").click();
+      await expect(current.getByRole("button", { name: "按问题场景" })).toHaveCount(0);
+      await current.keyboard.press("Escape");
+      await expect(current.getByRole("navigation", { name: "学科类目" }).locator("a[data-do=category]")).toHaveCount(5);
       expect(requests).toContain('/api/session');
       expect(requests).not.toContain('/api/v1/commands/list');
       const delayed=await context.newPage();

@@ -1,55 +1,9 @@
-@import "./tag-chip.css";
-.tag-options button {
-  display: block;
-  width: 100%;
-  padding: 5px 9px;
-  border: 0;
-  border-radius: 4px;
-  background: transparent;
-  text-align: start;
-  overflow-wrap: anywhere;
-  cursor: pointer;
-}
-.tag-options button:hover { background: var(--hover); }
-.tag-options button:focus-visible { outline-offset: -2px; }
-.tag-options button[aria-pressed="true"] { background: var(--selected); font-weight: 600; }
-.tag-options :is(p, [role="alert"]) { margin: 6px 9px; color: var(--muted); }
-.tag-options [role="alert"] button { color: var(--link); text-decoration: underline; }
-.list-table-wrap { border: 1px solid var(--border); border-radius: 9px; overflow: hidden; }
-.list-alert { margin-top: 14px; }
-.updated-cell { white-space: nowrap; font-size: 13px; font-variant-numeric: tabular-nums; }
-.pagination { display: flex; justify-content: end; padding-top: 22px; }
-.index-timeline { padding-top: 16px; }
-#card-list {
-  width: 100%;
-  table-layout: fixed;
-  border-collapse: collapse;
-  background: var(--paper);
-}
-#card-list .title-column { width: 50%; }
-#card-list .tags-column { width: 23%; }
-#card-list .date-column { width: 19%; }
-#card-list :is(th, td) { padding: 16px; text-align: start; }
-#card-list th {
-  position: relative;
-  background: var(--surface);
-  color: var(--muted);
-  font-weight: 600;
-}
-#card-list th:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  inset: 16px 0 16px auto;
-  width: 1px;
-  background: var(--border);
-}
-#card-list td { border-top: 1px solid var(--border); }
-#card-list tr:hover td { background: var(--hover); }
-#card-list a { color: var(--link); text-decoration: none; }
-#card-list a:hover { text-decoration: underline; }
-.row-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.list-empty { margin: 0; padding: 40px 16px; border-top: 1px solid var(--border); background: var(--paper); text-align: center; }
-.list-alert { display: flex; gap: 12px; justify-content: space-between; align-items: center; border: 1px solid var(--danger-border); border-radius: 7px; padding: 8px 12px; background: var(--danger-surface); color: var(--danger); }
+.filters {width:265px;padding:10px;line-height:1.5}
+.filters label {display:block;font-weight:550;font-size:14px;margin-bottom:5px}
+.filters input {width:100%;padding:8px 10px;background:var(--paper);border:1px solid var(--rule);border-radius:7px;margin-bottom:14px}
+.filters #tag-options {max-height:min(29vh,305px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.filters button {overflow-wrap:anywhere}
+.pagination {display:flex;justify-content:flex-end;padding-top:22px}
 .pagination { align-items: center; gap: 8px; }
 .pagination button {
   min-width: 36px;
@@ -63,17 +17,3 @@
 .pagination button:hover:enabled { background: var(--hover); }
 .pagination button[aria-current="page"] { font-weight: 600; background: var(--paper); border-color: var(--accent); }
 .pagination button:disabled { opacity: .4; cursor: default; }
-
-@media (max-width: 48rem) {
-  .pagination { flex-wrap: wrap; justify-content: center; gap: 4px; }
-  .pagination button { min-height: 40px; }
-}
-
-@media (max-width: 36rem) {
-  /* The title already links to the card. Give the remaining columns room to wrap. */
-  #card-list colgroup, #card-list tr > :last-child { display: none; }
-  #card-list th:first-child { width: 36%; }
-  #card-list th:nth-child(3) { width: 5.8rem; }
-  #card-list :is(th, td) { padding: 10px 8px; }
-  .row-tags { gap: 4px; }
-}

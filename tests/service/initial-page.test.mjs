@@ -37,7 +37,7 @@ test('only a private current reading page embeds its scoped initial read after c
   assert.ok(!html.includes('owner-cookie-secret')&&!html.includes(label));
   const payload=extract(html);
   assert.deepEqual(payload.session,{publicId:session.publicId});
-  assert.deepEqual(payload.read.input,{query:'probe',updatedFrom:'',updatedTo:'',offset:20,limit:20,tag:'type',includeTags:true});
+  assert.deepEqual(payload.read.input,{query:'probe',updatedFrom:'',updatedTo:'',offset:20,limit:20,tag:'type',includeTags:true,preview:true});
   assert.deepEqual(payload.read.data.items,rows);
   const detail=extract(await (await request('/?id=new')).text()).read;
   assert.equal(detail.command,'get-document');

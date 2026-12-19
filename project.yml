@@ -65,7 +65,7 @@ environment:
       implementation_sources: [scripts/build-web.mjs]
       prerequisites: [Node.js 24, 锁文件依赖已安装]
       side_effects: [覆盖被忽略的 web/generated 构建产物]
-      verification_scope: 核对前端资产与构建清单，浏览器交互另验
+      verification_scope: 核对 Preact 兼容构建、插画资源与构建清单，浏览器交互另验
       failure_handling: 修复构建错误后重跑；不手改生成文件
     start_shadow:
       run: npm run start:shadow

@@ -24,8 +24,12 @@ test('UI publication fingerprints dependencies, preserves the CSS order and keep
     for (const path of [manifest.entry.js, ...manifest.entry.css]) assert.ok(paths.has(path), path);
     for (const { path, sha256, encodings } of manifest.assets) {
       const bytes = asset(path);
-      assert.match(path, /-[A-Z2-7]{8}\.(js|css)$/);
+      assert.match(path, /-[A-Z2-7]{8}\.(js|css|webp)$/);
       assert.equal(createHash('sha256').update(bytes).digest('hex'), sha256);
+      if(path.endsWith('.webp')){
+        assert.equal(encodings,undefined);
+        continue;
+      }
       assert.deepEqual(encodings, ['br', 'gzip']);
       assert.deepEqual(brotliDecompressSync(asset(path + '.br')), bytes);
       assert.deepEqual(gunzipSync(asset(path + '.gz')), bytes);
@@ -33,7 +37,8 @@ test('UI publication fingerprints dependencies, preserves the CSS order and keep
     return manifest;
   };
   source('app.jsx', 'import "./page.css"; globalThis.openView = () => import("./view.js");');
-  source('style.css', 'body { color: navy }');
+  source('style.css', 'body { color: navy; background-image: url("./river.webp") }');
+  source('river.webp', 'webp-fixture');
   source('page.css', 'body { color: tomato }');
   source('view.js', 'export { default as stylesheet } from "./view.css?route"; export default 1');
   source('view.css', '@import "./reader-type.css";');
@@ -51,6 +56,9 @@ test('UI publication fingerprints dependencies, preserves the CSS order and keep
 
   assert.equal(initial.entry.css.length, 2);
   assert.match(asset(initial.entry.css[0]).toString(), /navy/);
+  const painting=initial.assets.find(({path})=>path.endsWith('.webp'));
+  assert.ok(asset(initial.entry.css[0]).includes('/ui/'+painting.path));
+  assert.equal(asset(painting.path).toString(),'webp-fixture');
   assert.match(asset(initial.entry.css[1]).toString(), /tomato/);
   const chunk = initial.assets.find(({ path }) => path.startsWith('chunks/'));
   assert.ok(asset(initial.entry.js).includes(chunk.path));

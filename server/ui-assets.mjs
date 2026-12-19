@@ -5,8 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { brotliDecompressSync, gunzipSync } from 'node:zlib';
 
 const defaultRoot = fileURLToPath(new URL('../web/generated/', import.meta.url));
-const types = { '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf' };
-const programPath = /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\.(?:js|css|woff2?|ttf)$/;
+const types = { '.webp': 'image/webp', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf' };
+const programPath = /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\.(?:js|css|woff2?|ttf|webp)$/;
 const hashSuffix = /-[A-Z2-7]{8}\.[a-z0-9]+$/;
 const variants = [
   { coding: 'br', suffix: '.br', decode: brotliDecompressSync },
@@ -63,7 +63,7 @@ function loadRelease(root, allowMissingManifest = false) {
   return { files, legacyStyleNonce: staticStyles !== true, entryHTML: tags.join('\n    ') };
 }
 
-function chooseEncoding(bodies, header) {
+export function chooseEncoding(bodies, header) {
   const weights = new Map();
   for (const field of (header ?? '').toLowerCase().split(',')) {
     const [name, ...parameters] = field.trim().split(/\s*;\s*/);

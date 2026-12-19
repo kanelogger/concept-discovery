@@ -5,7 +5,7 @@ import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fail } from '../lib/read-contract.mjs';
 import { assertReadCommand, readOnlyReason } from '../lib/read-commands.mjs';
-import { loadUIAssets } from './ui-assets.mjs';
+import { chooseEncoding, loadUIAssets } from './ui-assets.mjs';
 import { authenticationMode } from './auth-config.mjs';
 import { isReadingPage, safeReadingTarget, loginLocation, readSession, sessionEndpoint } from './auth-http.mjs';
 import { cardShareRoutes, isSharePage, isShareResource } from './card-share-http.mjs';
@@ -208,12 +208,17 @@ export function createReaderApp({agentToken,publicUrl,authMode='required',authSt
       if((path==='/api/scenarios'||path==='/api/graph')&&req.method==='GET'){
         if(res.destroyed)return;
         const graph=path==='/api/graph';
-        const { body, etag } = await contentReader.readView(graph ? 'graph' : 'scenarios');
+        const { body, etag, packed, packedTag } = await contentReader.readView(graph ? 'graph' : 'scenarios');
         if (authRequired && !readSession(req,authStore)) fail('unauthorized','请登录后继续。');
         checkContentVisibility();
-        if (!revalidate(req, res, etag)) {
+        const encoding=packed && chooseEncoding(new Set(['br','identity']),req.headers['accept-encoding']);
+        if (packed) res.appendHeader('Vary','Accept-Encoding');
+        if (packed && !encoding) { res.writeHead(406).end(); return; }
+        const br=encoding==='br';
+        if (!revalidate(req, res, br ? packedTag : etag)) {
           res.setHeader('Content-Type', 'application/json; charset=utf-8');
-          res.end(body);
+          if (br) res.setHeader('Content-Encoding','br');
+          res.end(br ? packed : body);
         }
         return;
       }

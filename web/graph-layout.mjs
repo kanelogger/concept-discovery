@@ -81,7 +81,7 @@ export function categoryColor(category, categories) {
   return categoryInk[Math.max(0, categories.indexOf(category)) % categoryInk.length];
 }
 
-export function buildGraphLayout(data) {
+export function buildGraphLayout(data, color = categoryColor) {
   const nodes = (data?.nodes || []).map(n => ({ ...n, category: n.categories?.[0] || '未分类', count: 0 }));
   const byId = new Map(nodes.map(n => [n.id, n]));
   const adjacent = new Map(nodes.map(n => [n.id, []]));
@@ -108,8 +108,73 @@ export function buildGraphLayout(data) {
     node.big = node.count >= bigThreshold;
   }
   const categories = [...new Set(nodes.map(n => n.category))].sort(collator.compare);
+  const colors = new Map(categories.map(category => [category, color(category, categories)]));
   const hasEdge = (source, target) => incomingSources.get(target)?.has(source) ?? false;
-  return { nodes, edges, byId, adjacent, hasEdge, categories, coreThreshold, labelThreshold };
+  return { nodes, edges, byId, adjacent, hasEdge, categories, colors, coreThreshold, labelThreshold };
+}
+
+// The sidebar lists each card once, but keeps its two possible citation directions
+// separate. Never infer a relationship from a common subject or a shared tag.
+export function relatedCards(layout, id, visible) {
+  const cards = new Map();
+  for (const edge of layout.adjacent.get(id) ?? []) {
+    const other = edge.source === id ? edge.target : edge.source;
+    if (!visible.has(other)) continue;
+    if (!cards.has(other)) cards.set(other, { node: layout.byId.get(other), edges: [], count: 0 });
+    const item = cards.get(other);
+    item.edges.push(edge);
+    item.count += edge.occurrences.length;
+  }
+  return [...cards.values()].sort((a, b) => b.count - a.count);
+}
+
+// Bound only the illustrated view. Even the most cited card retains its entire
+// neighborhood in the inspector, and selecting a citation brings both ends in.
+const innerSize = 8, outerSize = 15;
+export function localGraph(layout, center, visible, selectedEdge) {
+  const related = relatedCards(layout, center.id, visible);
+  const direct = related.slice(0, innerSize + outerSize).map(item => item.node);
+  const selected = related.find(item => item.edges.includes(selectedEdge));
+  if (selected && !direct.includes(selected.node)) direct[direct.length - 1] = selected.node;
+  const included = new Set([center.id, ...direct.map(node => node.id)]);
+  const nearby = direct.slice(0, innerSize);
+  const outside = direct.slice(innerSize);
+  // Share the outer ring across branches, so one busy neighbor cannot crowd out the others.
+  const branches = nearby.map(node => relatedCards(layout, node.id, visible));
+  for (let depth = 0; outside.length < outerSize && branches.some(branch => branch[depth]); depth++) {
+    for (const branch of branches) {
+      const candidate = branch[depth]?.node;
+      if (!candidate || included.has(candidate.id)) continue;
+      included.add(candidate.id);
+      outside.push(candidate);
+      if (outside.length === outerSize) break;
+    }
+  }
+  const edges = layout.edges.filter(e => included.has(e.source) && included.has(e.target));
+  return { center, nearby, outside, related, edges };
+}
+
+export function placeGraphPins({ center, nearby, outside }, width, height) {
+  const unit = Math.min(width / 1060, height / 720);
+  const radius = Math.max(21, Math.min(37, Math.round(unit * 31)));
+  const pins = new Map();
+  function add(node, x, y, r, kind) {
+    pins.set(node.id, { node, x: width / 2 + x, y: height / 2 - 10 + y, r, kind });
+  }
+  add(center, 0, 0, Math.round(radius * 1.56), 'center');
+  const others = [...nearby, ...outside];
+  // Keep the slots straddling the center caption even when a ring is sparse.
+  // The minimum vertical spacing leaves room for the discs and their captions.
+  others.forEach((node, index) => {
+    const inner = index < innerSize;
+    const slot = Math.round(index * innerSize / Math.min(innerSize, others.length));
+    const turn = inner ? (slot + .5) / innerSize : (index - innerSize) / (others.length - innerSize) - .013;
+    const x = Math.cos(turn * Math.PI * 2) * (inner ? width * .206 : width * .405);
+    const y = Math.sin(turn * Math.PI * 2) * (inner ? Math.max(height * .206, 110) : Math.max(height * .415, 185));
+    if (index < nearby.length) add(node, x, y, radius, 'near');
+    else add(node, x, y, 9, 'far');
+  });
+  return pins;
 }
 
 // D3 mutates its inputs. The reader and browser history keep stable string endpoints.
@@ -122,7 +187,7 @@ export function createGraphSimulation(layout, width, height) {
   const groups = new Map(layout.categories.map((category, index) => {
     const angle = index / layout.categories.length * Math.PI * 2 - Math.PI / 2;
     return [category, { category, x: Math.cos(angle), y: Math.sin(angle), members: [],
-      color: categoryColor(category, layout.categories) }];
+      color: layout.colors.get(category) }];
   }));
   for (const node of nodes) groups.get(node.category).members.push(node);
   const anchorStrength = d => d.count >= 12 ? 0.30 : 0.22;

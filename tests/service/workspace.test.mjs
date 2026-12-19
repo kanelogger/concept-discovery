@@ -23,6 +23,87 @@ const ok = (data) => ({ ok: true, data });
 const card = (id) => ({ id, title: id, markdown: "原文", html: "<p>原文</p>", revision: "rev-1", editable: true });
 const tick = () => new Promise((resolve) => setImmediate(resolve));
 
+test("locally shifted search hits request only their normal public result page",async t=>{
+  const items=Array.from({length:27},(_,i)=>({...card(String(i)),summary:"摘要"+i}));
+  const h=harness((path,body)=>ok({matchIds:items.map(item=>item.id),total:27,
+    items:items.slice(body.offset,body.offset+body.limit),indexVersion:"one"}));
+  t.after(()=>h.workspace.destroy());
+  h.browser.history.replaceState({},"","/cards?q=abc");
+  await h.workspace.start();
+  const result=await h.workspace.readPreviews(["20","23"],new AbortController().signal);
+  assert.equal(result.get("20"),"摘要20");
+  assert.equal(result.get("23"),"摘要23");
+  assert.deepEqual(h.requests.map(r=>r.body.offset),[0,20]);
+  assert.equal(h.requests[1].body.query,"abc");
+});
+
+test("a new directory never reuses a previous release's search summary, even during an outage",async t=>{
+  let version="one";
+  const pending=Promise.withResolvers();
+  const h=harness((path,body)=>{
+    if(path.endsWith("/list") && body.query && version==="two") return pending.promise;
+    if(path.endsWith("/list")) return ok({indexVersion:version,items:[{id:"a",summary:"old"}],matchIds:["a"],total:1});
+    return ok({indexVersion:version,cards:[{id:"a",title:version}],disciplines:[]});
+  });
+  const m=h.workspace;
+  t.after(()=>m.destroy());
+  await m.start();
+  await m.applyFilters({query:"abc"});
+  assert.equal(m.getSnapshot().items[0].summary,"old");
+  version="two";
+  await m.scenarioPage();
+  assert.equal(m.getSnapshot().scenarioRelationsData.cards[0].title,"two");
+  const loading=m.applyFilters({query:"abc"});
+  assert.deepEqual(m.getSnapshot().items,[]);
+  pending.resolve({ok:false,status:503,error:{code:"transport_unknown"}});
+  await loading;
+  assert.equal(m.getSnapshot().listError,true);
+  assert.deepEqual(m.getSnapshot().items,[]);
+});
+
+test("a new discipline or collection cancels a pending document in the same view",async t=>{
+  const waiting=Promise.withResolvers();
+  const h=harness(path=>path.endsWith("/get-document")?waiting.promise:ok({cards:[],disciplines:[]}));
+  const m=h.workspace;
+  t.after(()=>m.destroy());
+  await m.start();
+  m.setScenarioPosition({view:"disciplines",categoryId:"A"});
+  const loading=m.navigate("a");
+  const {signal}=h.requests.at(-1).options;
+  m.setScenarioPosition({view:"disciplines",categoryId:"B"});
+  assert.equal(signal.aborted,true);
+  assert.equal(m.getSnapshot().navigating,false);
+  waiting.resolve(ok(card("a")));
+  await loading;
+  assert.equal(h.browser.location.href,"http://localhost/cards#B");
+  assert.equal(m.getSnapshot().route,"scenarios");
+});
+
+test("an open timeline refreshes the shared directory across releases and remembers a locally shifted row",async t=>{
+  let version="a";
+  const h=harness((path,body)=>{
+    if(path.endsWith("/list"))return ok({indexVersion:version,items:[card(version)],total:2});
+    if(path.endsWith("/get-document"))return ok(card(body.id));
+    return ok({indexVersion:version,cards:[card(version),card("shifted")],disciplines:[]});
+  });
+  const m=h.workspace;
+  t.after(()=>m.destroy());
+  h.browser.history.replaceState({},"","/cards?view=updated");
+  h.browser.document.getElementById=id=>id==="workspace"?{scrollTop:122,scrollTo(){}}:null;
+  await m.start();
+  await m.readAtlasRelations();
+  assert.equal(m.getSnapshot().scenarioRelationsData.cards[0].id,"a");
+  version="b";
+  await m.loadList();
+  assert.equal(m.getSnapshot().scenarioRelationsData,null);
+  await m.readAtlasRelations();
+  assert.equal(m.getSnapshot().scenarioRelationsData.cards[0].id,"b");
+  await m.navigate("shifted");
+  assert.equal(h.browser.history.state.cd_list_position.id,"shifted");
+  await m.backFromCard();
+  assert.equal(h.browser.location.href,"http://localhost/cards?view=updated");
+});
+
 test("graph traversal restores source, occurrence and camera without refetching for graph-only history", async () => {
   const data = { nodes: [{ id: "one", title: "原文" }, { id: "two", title: "邻卡" }],
     edges: [{ source: "one", target: "two", occurrences: [{ anchor: "cd-ref-a" }, { anchor: "cd-ref-b" }] }], complete: true };

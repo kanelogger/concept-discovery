@@ -3,7 +3,6 @@ import React, { forwardRef, useId, useImperativeHandle, useLayoutEffect, useRef 
 import { drag, select, zoom, zoomIdentity, zoomTransform } from 'd3';
 import { clusterOutline, createGraphSimulation, lineEndpoints } from './graph-layout.mjs';
 
-const home = { x: 0, y: 0, k: 1 };
 const sameCamera = (a, b) => a.k === b.k && Math.abs(a.x - b.x) < 1e-6 && Math.abs(a.y - b.y) < 1e-6;
 const validCamera = c => c && Number.isFinite(c.x) && Number.isFinite(c.y) && Number.isFinite(c.k) && c.k > 0;
 const sameEdge = (a, b) => a === b || Boolean(a && b && a.source === b.source && a.target === b.target);
@@ -13,6 +12,8 @@ function createCanvas(element, tooltip, markerId, layout, positions, props) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let width = element.clientWidth, height = element.clientHeight;
   const { sim, nodes, links, groups, byId, resize, snapshot, restore } = createGraphSimulation(layout, width, height);
+  const dense = nodes.length > 80;
+  let home = { x: 0, y: 0, k: 1 };
   const clusters = [...groups.values()];
   const ink = d => groups.get(d.category).color;
   const world = svg.append('g').attr('class', 'graph-world');
@@ -37,7 +38,7 @@ function createCanvas(element, tooltip, markerId, layout, positions, props) {
   regionLabel.each(function (group) { group.labelWidth = this.getComputedTextLength(); });
 
   const edge = edgeLayer.selectAll('g').data(links).join('g')
-    .attr('class', 'graph-edge').attr('tabindex', 0).attr('role', 'button').attr('cursor', 'pointer')
+    .attr('class', 'graph-edge').attr('role', 'button').attr('cursor', 'pointer')
     .attr('data-source', d => d.source.id).attr('data-target', d => d.target.id)
     .attr('aria-label', d => d.source.title + ' 引用 ' + d.target.title);
   const edgeHit = edge.append('line').attr('class', 'graph-edge-hit').attr('stroke', 'transparent')
@@ -64,15 +65,8 @@ function createCanvas(element, tooltip, markerId, layout, positions, props) {
     .attr('paint-order', 'stroke').attr('stroke', 'var(--graph-paper, #fcfaf7)')
     .attr('stroke-width', 2.6).attr('stroke-linejoin', 'round').text(d => d.title);
 
-  function selectedPoint() {
-    const anchor = byId.get(view.nodeId);
-    const source = byId.get(view.edge?.source), target = byId.get(view.edge?.target);
-    const at = source && target ? [(source.x + target.x) / 2, (source.y + target.y) / 2]
-      : anchor ? [anchor.x, anchor.y] : null;
-    if (!at) return;
-    const [x, y] = zoomTransform(element).apply(at);
-    props.current.onPoint?.({ x, y });
-  }
+  const ranked = [...nodes].sort((a, b) => b.count - a.count);
+  if (dense) label.each(function (d) { d.labelWidth = this.getComputedTextLength(); });
   function drawRegions(outlines = region, captions = regionLabel) {
     outlines.attr('d', group => clusterOutline(group.visible));
     captions.each(function (g) {
@@ -108,12 +102,24 @@ function createCanvas(element, tooltip, markerId, layout, positions, props) {
       const camera = cameraForNode(following);
       if (!sameCamera(camera, readCamera())) moveCamera(camera);
     }
-    selectedPoint();
   }
 
   let neighbors = new Set();
   function scaleLabels(k) {
-    label.attr('opacity', d => k < 1.15 && d.count < layout.labelThreshold && !neighbors.has(d.id) ? 0
+    if (dense) {
+      // At overview scale keep labels readable and give the active title first choice of space.
+      const occupied = [], shown = new Set(), active = byId.get(hovered || view.nodeId);
+      const size = 1 / Math.max(.5, Math.min(1, k));
+      for (const d of active ? [active, ...ranked] : ranked) {
+        if (!visible(d) || (neighbors.size && !neighbors.has(d.id)) ||
+          (k < 1.15 && !neighbors.size && d.count < layout.labelThreshold)) continue;
+        const y = d.y - d.radius - 6, rx = size * (d.labelWidth / 2 + 4);
+        if (occupied.some(box => Math.abs(box.x - d.x) < box.rx + rx && Math.abs(box.y - y) < 17 * size)) continue;
+        occupied.push({ x: d.x, y, rx });
+        shown.add(d.id);
+      }
+      label.attr('font-size', d => (d.big ? 13 : 11) * size).attr('opacity', d => shown.has(d.id) ? 1 : 0);
+    } else label.attr('opacity', d => k < 1.15 && d.count < layout.labelThreshold && !neighbors.has(d.id) ? 0
       : neighbors.size && !neighbors.has(d.id) ? 0.13 : 1);
     regionLabel.attr('opacity', k < 0.55 ? 0.4 : 0.9);
   }
@@ -138,6 +144,7 @@ function createCanvas(element, tooltip, markerId, layout, positions, props) {
       .classed('dim', muted).attr('opacity', d => muted(d) ? 0.13 : 1);
     disc.attr('stroke-width', d => d.id === view.nodeId ? 2.6 : 1.2);
     edge.classed('hot', hot).classed('pick', l => sameEdge(l.edge, view.edge))
+      .attr('tabindex', l => !dense || hot(l) ? 0 : -1)
       .classed('dim', l => neighbors.size > 0 && !hot(l)).attr('aria-pressed', l => !!sameEdge(l.edge, view.edge))
       .attr('opacity', l => neighbors.size && !hot(l) ? 0.13 : 1);
     edgeLine.attr('stroke', l => hot(l) ? 'var(--graph-hot, #286653)' : l.sameCategory ? ink(l.source) : 'var(--graph-link-cross, #a49c91)')
@@ -184,7 +191,6 @@ function createCanvas(element, tooltip, markerId, layout, positions, props) {
       world.attr('transform', e.transform);
       if (previousScale !== e.transform.k) scaleLabels(e.transform.k);
       previousScale = e.transform.k;
-      selectedPoint();
     })
     .on('end', e => {
       if (!disposed && e.sourceEvent) props.current.onCamera?.(readCamera());
@@ -218,13 +224,11 @@ function createCanvas(element, tooltip, markerId, layout, positions, props) {
     tooltip.hidden = true;
     if (hovered === null) return;
     hovered = null;
-    props.current.onHover?.(null);
     focus();
   }
   function hover(event, n) {
     if (event.type === 'focus' && returningFocus) return;
     hovered = n.id;
-    props.current.onHover?.(n.id);
     focus();
     if (event.type === 'focus') return;
     const tip = select(tooltip);
@@ -298,30 +302,46 @@ function createCanvas(element, tooltip, markerId, layout, positions, props) {
       props.current.onCamera?.(readCamera());
     });
 
+  function setHome() {
+    if (!dense) return;
+    const bounds = nodes.reduce((box, node) => ({
+      x: Math.max(box.x, Math.abs(node.x) + node.radius + 50),
+      y: Math.max(box.y, Math.abs(node.y) + node.radius + 42),
+    }), { x: 1, y: 1 });
+    home = { x: 0, y: 0, k: Math.max(.35, Math.min(1, width / (2 * bounds.x), height / (2 * bounds.y))) };
+  }
   function startLayout(alpha) {
     sim.alpha(alpha);
-    // With reduced motion expose a stable map immediately. Bound startup work on large libraries.
-    if (reducedMotion.matches) {
+    // Avoid animating thousands of paths every frame while a large library settles.
+    if (dense || reducedMotion.matches) {
       sim.stop().tick(nodes.length > 300 ? 30 : 120);
+      setHome();
       tick();
+      scaleLabels(readCamera().k);
     } else sim.restart();
   }
   const resumed = (view.nodeId || validCamera(view.camera)) && restore(positions.snapshot);
   filter();
   svg.attr('viewBox', '0 0 ' + width + ' ' + height);
+  if (dense) {
+    if (!resumed) sim.alpha(.9).tick(nodes.length > 300 ? 30 : 120);
+    setHome();
+  }
   moveCamera(following ? cameraForNode(following) : validCamera(view.camera) ? view.camera : home);
   focus();
   sim.on('tick', tick).on('end', () => {
     if (!flight && following) props.current.onCamera?.({ ...readCamera(), focusId: following });
+    if (dense) scaleLabels(readCamera().k);
   });
   // Reduced motion draws once after synchronous settling, before the first paint.
-  if (resumed || !reducedMotion.matches) tick();
-  if (!resumed) startLayout(0.9);
-  else if (!reducedMotion.matches && sim.alpha() > sim.alphaMin()) sim.restart();
+  if (dense || resumed || !reducedMotion.matches) tick();
+  if (!dense && !resumed) startLayout(0.9);
+  else if (!dense && !reducedMotion.matches && sim.alpha() > sim.alphaMin()) sim.restart();
   const observer = new ResizeObserver(() => {
     const w = element.clientWidth, h = element.clientHeight;
     if (!w || !h || w === width && h === height) return;
     const camera = flight || readCamera();
+    const atHome = sameCamera(camera, home);
     const interrupted = !!flight;
     width = w; height = h;
     svg.attr('viewBox', '0 0 ' + w + ' ' + h);
@@ -329,6 +349,7 @@ function createCanvas(element, tooltip, markerId, layout, positions, props) {
     moveCamera(camera);
     if (interrupted) props.current.onCamera?.(following ? { ...readCamera(), focusId: following } : readCamera());
     startLayout(0.2);
+    if (dense && atHome) moveCamera(home);
   });
   observer.observe(element);
   function restoreHistory() {
@@ -373,6 +394,11 @@ function createCanvas(element, tooltip, markerId, layout, positions, props) {
       // Forward navigation can return to this entry even before its animation finishes.
       if (flight) props.current.onCamera?.({ ...camera, focusId: id });
     },
+    zoomBy(scale) {
+      stopForInput();
+      svg.call(behavior.scaleBy, scale);
+      props.current.onCamera?.(readCamera());
+    },
     reset() {
       clearHover();
       following = null;
@@ -394,6 +420,7 @@ function createCanvas(element, tooltip, markerId, layout, positions, props) {
       if (coreChanged || categoriesChanged) {
         filter(true);
         if (hovered && !visible(byId.get(hovered))) clearHover();
+        if (dense) scaleLabels(readCamera().k);
       }
       if (old.nodeId !== next.nodeId || !sameEdge(old.edge, next.edge) || old.showLabels !== next.showLabels) focus();
       const camera = validCamera(next.camera) ? next.camera : home;
@@ -403,7 +430,6 @@ function createCanvas(element, tooltip, markerId, layout, positions, props) {
         if (flight || !sameCamera(destination, readCamera())) moveCamera(destination);
       }
       restoring = false;
-      selectedPoint();
     },
     destroy() {
       disposed = true;
@@ -428,6 +454,7 @@ export const GraphCanvas = forwardRef(function GraphCanvas(props, ref) {
     getCamera: () => controller.current?.getCamera(),
     dismissFocus: (id, edge) => controller.current?.dismissFocus(id, edge),
     focusNode: id => controller.current?.focusNode(id),
+    zoomBy: scale => controller.current?.zoomBy(scale),
     reset: () => controller.current?.reset(),
   }), []);
   useLayoutEffect(() => {

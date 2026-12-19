@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "task_id": "0093-pc-deck-controls",
-  "task_file": "tasks/0093-pc-deck-controls.md",
+  "task_id": "0094-pc-reader",
+  "task_file": "tasks/0094-pc-reader.md",
   "phase": "complete",
   "updated_at": "2026-12-19",
-  "summary": "PC Demo 已移除卡堆底部按钮组，仅详情页可移入回收站，六项交互测试通过。"
+  "summary": "PC 阅读站接入 259 张真实卡和 14 个学科，独立复核与本机回归通过。预览位于 127.0.0.1:6806/cards，未发布。"
 }
