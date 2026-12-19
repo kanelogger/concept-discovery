@@ -219,7 +219,7 @@ test('the panorama zooms from its centre, piles lift, and the next real card is 
   await expect(page.locator('.flash')).toHaveAttribute('aria-pressed','false');
 });
 
-test('up saves once, right bins a card, undo and restore keep favourites across reloads', async t=>{
+test('deck navigation cannot discard a card and only the reader can move it to the bin', async t=>{
   const page=await session(t);
   const card=page.locator('.front h1');
   const badge=key=>page.locator('.study-top [data-count="'+key+'"]');
@@ -236,11 +236,13 @@ test('up saves once, right bins a card, undo and restore keep favourites across 
   await dragTop(page,0,-150);
   await expect(card).toHaveText('逆向思考');
   await count('saved',4);
-  await dragTop(page,140,5);
-  await expect(card).toHaveText('二阶思维');
-  await count('bin',1);
-  await page.locator('#toast [data-do="undo"]').click();
-  await expect(card).toHaveText('逆向思考');
+  await expect(page.locator('.swipe-strip, [data-do="swipe"], [data-do="archive"]')).toHaveCount(0);
+  await dragTop(page,140,5,true);
+  await expect(page.locator('.depth-1')).toHaveAttribute('data-card','1');
+  await page.mouse.up();
+  await expect(card).toHaveText('奥卡姆剃刀');
+  await page.keyboard.press('Delete');
+  await expect(card).toHaveText('奥卡姆剃刀');
   await count('bin',0);
   await page.locator('.study-top [data-do="saved"]').click();
   await expect(rail('saved')).toHaveAttribute('aria-pressed','true');
@@ -252,6 +254,12 @@ test('up saves once, right bins a card, undo and restore keep favourites across 
   await dragTop(page,12,-188);
   await count('saved',4);
   await dragTop(page,164,2);
+  await expect(card).toHaveText('第一性原理');
+  await count('bin',0);
+  await page.locator('.read-detail').click();
+  await page.getByRole('button',{name:'移入回收站'}).click();
+  await expect(page.getByRole('button',{name:'恢复卡片'})).toBeVisible();
+  await page.goBack();
   await expect(page.locator('.empty-pack')).toBeVisible();
   await count('bin',1);
   await count('saved',3);
@@ -293,7 +301,9 @@ test('sorting keeps the favourites collection, and undo belongs to one stack eve
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('.front h1')).toHaveText('蝴蝶效应');
   const victim=await page.locator('.live').getAttribute('data-card');
-  await dragTop(page,160,0);
+  await page.locator('.read-detail').click();
+  await page.getByRole('button',{name:'移入回收站'}).click();
+  await page.goBack();
   await page.goBack();
   await page.goBack();
   await expect(page.locator('.front h1')).toHaveText('奥卡姆剃刀');

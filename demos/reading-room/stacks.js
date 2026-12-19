@@ -70,7 +70,7 @@ function openDeck(ids,cat,trigger) {
   if(!source||motion.matches||!pack)return;
   pack.animate([{transform:fit(source,pack.getBoundingClientRect())+' rotate(-3deg)'},{transform:'none'}],
     {duration:490,easing:'cubic-bezier(.18,.8,.18,1)'});
-  for(const node of $$('.study-top,.swipe-strip,.turn,.live .flash>*')) {
+  for(const node of $$('.study-top,.turn,.live .flash>*')) {
     node.animate([{opacity:0},{opacity:1}],{duration:280,delay:120,fill:'backwards'});
   }
 }
@@ -89,12 +89,7 @@ function forgetUndo(id) {
 function undoMove() {
   const last=currentUndo().pop();
   if(!last)return;
-  if(last.action==='bin') {
-    bin.delete(last.id);
-    store.put('bin',[...bin]);
-  } else {
-    setSaved(last.id,false);
-  }
+  setSaved(last.id,false);
   if(deckIds().includes(last.id)) {
     state.id=last.id;
     state.flipped=last.flipped;
@@ -129,10 +124,6 @@ function packMarkup(ids) {
   const at=step=>cards[ids[(index+step)%ids.length]];
   return (ids.length>2?underCard(at(2),2):'')+(ids.length>1?underCard(at(1),1):'')+sheet(at(0));
 }
-function gesture(action,arrow,symbol,label) {
-  return '<button class="gesture '+action+'" data-do="swipe" data-value="'+action+'" aria-label="'+label+'" data-hint="'+label+'">'+
-    icon(arrow,15)+icon(symbol,20)+'</button>';
-}
 function deckMarkup() {
   const ids=deckIds();
   if(!ids.includes(state.id)) {
@@ -151,9 +142,7 @@ function deckMarkup() {
     '<h1>这叠卡已空</h1><div>'+button('back','grid','返回挑选')+counter('bin','bin','查看回收站')+'</div></div></div>';
   return heading+'<div class="desk"><div class="study-zone">'+
     button('move','prev','上一张',-1,'turn',26)+'<div class="pack">'+packMarkup(ids)+'</div>'+
-    button('move','next','下一张',1,'turn',26)+'</div>'+
-    '<div class="swipe-strip">'+(ids.length>1?gesture('next','back','stack','左滑 · 下一张'):'')+
-    gesture('save','up','star','上滑 · 收藏')+gesture('bin','arrow','bin','右滑 · 移入回收站')+'</div></div>';
+    button('move','next','下一张',1,'turn',26)+'</div></div>';
 }
 function flip() {
   const top=$('.live');
@@ -186,10 +175,16 @@ function lift(pack,amount) {
 function indicate(pack,action,armed) {
   if(pack.dataset.direction!==action){
     pack.dataset.direction=action;
-    $('.decision',pack).innerHTML=action?icon({save:'star',bin:'bin',next:'stack'}[action],35):'';
+    $('.decision',pack).innerHTML=action==='save'?icon('star',35):'';
+    const under=$('.depth-1',pack);
+    if (under) {
+      const ids=deckIds();
+      const step=action==='previous'?-1:1;
+      const id=ids[(ids.indexOf(state.id)+step+ids.length)%ids.length];
+      if(Number(under.dataset.card)!==id) under.outerHTML=underCard(cards[id],1);
+    }
   }
   pack.classList.toggle('ready',armed);
-  $$('.gesture').forEach(el=>el.classList.toggle('armed',armed&&el.dataset.value===action));
 }
 function release(pack) {
   const top=$('.live',pack);
@@ -208,22 +203,16 @@ function advance(action) {
   const previous=action==='previous';
   const next=ids[(ids.indexOf(old)+(previous?-1:1)+ids.length)%ids.length];
   const top=$('.live',pack);
-  let feedback='';
-  if(action==='save'||action==='bin') {
-    const duplicate=action==='save'&&saved.has(old);
+  if(action==='save') {
+    const duplicate=saved.has(old);
     if(!duplicate) {
       const log=currentUndo();
-      log.push({action,id:old,flipped:state.flipped});
+      log.push({id:old,flipped:state.flipped});
       undoByDeck.set(state.deckKey,log);
-      if(action==='bin') {
-        bin.add(old);
-        store.put('bin',[...bin]);
-      } else setSaved(old,true);
+      setSaved(old,true);
     }
-    feedback=action==='bin'?'已移入回收站':duplicate?'已在收藏中':'已收藏';
-    refreshCounts();
     indicate(pack,action,true);
-    toast(feedback,!duplicate);
+    toast(duplicate?'已在收藏中':'已收藏',!duplicate);
   }
   state.id=next;
   state.flipped=false;
@@ -247,9 +236,9 @@ function advance(action) {
     if(hasFocus) $('.flash')?.focus({preventScroll:true});
   };
   if(motion.matches)return finish();
-  pack.classList.remove('dragging');
-  const dx=action==='save'?0:action==='bin'?1:-1;
-  const frames=previous?[
+  const pullPrevious=previous && !pack.classList.contains('dragging');
+  const dx=previous?1:-1;
+  const frames=pullPrevious?[
     {transform:'translate3d(-102%, 5%, 0) rotate(-14deg)',opacity:0},
     {transform:'translate3d(-72%, 1%, 0) rotate(-10deg)',opacity:1,offset:.22},
     {transform:'translate3d(0,0,0) rotate(0deg)',opacity:1}
@@ -260,15 +249,16 @@ function advance(action) {
     {transform:action==='save'?'translate3d(0,-125%,0) rotate(4deg)':
       'translate3d('+dx*123+'%, 4%,0) rotate('+dx*21+'deg)',opacity:0}
   ];
+  pack.classList.remove('dragging');
   let moving=top;
-  if(previous) {
+  if(pullPrevious) {
     pack.insertAdjacentHTML('beforeend',underCard(cards[next],0));
     moving=pack.lastElementChild;
     moving.classList.add('incoming');
     top.style.transform='translateY(9px) rotate(3deg) scale(.98)';
   } else lift(pack,1);
   pack.classList.add('settling');
-  drawingCard=moving.animate(frames,{duration:previous?390:340,fill:'forwards',easing:previous?'cubic-bezier(.17,.8,.26,1)':'cubic-bezier(.37,.05,.36,1)'});
+  drawingCard=moving.animate(frames,{duration:pullPrevious?390:340,fill:'forwards',easing:pullPrevious?'cubic-bezier(.17,.8,.26,1)':'cubic-bezier(.37,.05,.36,1)'});
   drawingCard.finished.then(finish,()=>{});
 }
 function connectPack() {
@@ -294,7 +284,8 @@ function connectPack() {
     flash.dataset.drag='yes';
     pack.classList.add('dragging');
     const vertical=-y>Math.abs(x)*1.08;
-    const action=vertical?'save':Math.abs(x)>Math.abs(y)*1.1?(x>0?'bin':ids.length>1?'next':''):'';
+    const horizontal=ids.length>1 && Math.abs(x)>Math.abs(y)*1.1;
+    const action=vertical?'save':horizontal?(x>0?'previous':'next'):'';
     const distance=action==='save'?-y:Math.abs(x);
     const threshold=vertical?Math.min(100,pack.offsetHeight*.19):Math.min(118,pack.offsetWidth*.18);
     const fraction=action?Math.min(1,distance/threshold):0;

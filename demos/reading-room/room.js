@@ -101,6 +101,15 @@ function refreshCounts() {
     node.classList.toggle('zero',node.textContent==='0');
   });
 }
+function archiveCard(id) {
+  if(state.page!=='read' || state.id!==id || !visibleCard(id)) return;
+  bin.add(id);
+  store.put('bin',[...bin]);
+  forgetUndo(id);
+  state.scroll=scrollY;
+  draw(false);
+  toast('已移入回收站');
+}
 function restoreCard(id) {
   if(!bin.delete(id))return;
   store.put('bin',[...bin]);
@@ -313,7 +322,7 @@ function readScreen(c) {
   const artwork=recommendation?'<img class="folio" alt="" src="art/'+recommendation.art+'.webp">':'';
   return '<div class="reader-top"><div class="wrap"><div class="book-path">'+button('back','back','返回','','',22)+
     '<span>'+subjects[c.subject].title+'</span></div><span class="running-title">'+c.name+'</span><div class="reader-actions">'+
-    (bin.has(c.id)?'':button('graph','network','在图谱中查看',c.id))+bookmark(c.id)+'<i class="divider"></i>'+
+    (bin.has(c.id)?'':button('graph','network','在图谱中查看',c.id)+button('archive','bin','移入回收站',c.id))+bookmark(c.id)+'<i class="divider"></i>'+
     '<button class="tool font-button" data-do="font" aria-label="文字大小" data-hint="文字大小" aria-expanded="false">Aa</button>'+
     button('theme','moon','夜间模式')+button('concentrate',state.focused?'shrink':'focus',state.focused?'退出专注':'专注阅读')+'</div></div>'+
     '<div id="reading-progress" class="progress"></div></div>'+
@@ -462,6 +471,7 @@ function perform(trigger) {
         break;
       }
       goLibrary({[action]:true,fromDeck:['stacks','deck'].includes(state.page)});break;
+    case 'archive':archiveCard(v);break;
     case 'restore':restoreCard(v);break;
     case 'undo':undoMove();break;
     case 'theme': dark=!dark;store.put('dark',dark);theme();break;
@@ -497,7 +507,6 @@ function perform(trigger) {
       else scrollTo({top:0,behavior:motion.matches?'instant':'smooth'});
       break;
     case 'move':advance(v===1?'next':'previous');break;
-    case 'swipe':advance(trigger.dataset.value);break;
     case 'flip':if(!trigger.dataset.drag)flip();break;
     case 'shuffle':shuffleDeck();break;
     case 'answer':
@@ -574,7 +583,7 @@ document.addEventListener('keydown',e=>{
     return;
   }
   if(state.page==='deck') {
-    const move={arrowleft:'previous',arrowright:'next',arrowup:'save',delete:'bin'}[key];
+    const move={arrowleft:'previous',arrowright:'next',arrowup:'save'}[key];
     if(move) {e.preventDefault();if(!e.repeat)advance(move);}
     if((key===' '||key==='enter')&&!e.target.closest('button')) {e.preventDefault();flip();}
   } else if(state.page==='read'){

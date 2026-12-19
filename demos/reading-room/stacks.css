@@ -95,7 +95,7 @@ body[data-page=deck] #surface::before {opacity:.12}
 .meter i {display:block;height:100%;background:var(--jade)}
 .desk {
   height:calc(100dvh - var(--header));display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:clamp(38px,7vh,78px);padding-bottom:clamp(18px,3.3vh,54px);overflow:hidden;
+  padding-bottom:clamp(18px,3.3vh,54px);overflow:hidden;
 }
 .study-zone {display:flex;align-items:center;gap:clamp(44px,6.3vw,106px)}
 .turn {width:53px;height:53px;background:color-mix(in srgb,var(--surface) 78%,transparent);box-shadow:0 5px 17px #31313111}
@@ -150,18 +150,13 @@ body[data-page=deck] #surface::before {opacity:.12}
   border:2px solid currentColor;background:var(--surface);border-radius:50%;display:grid;place-items:center;pointer-events:none;
   opacity:0;transform:scale(.7);transition:opacity .12s,transform .18s var(--ease);
 }
-.pack[data-direction=save] .decision,.gesture.save {color:var(--gold)}
-.pack[data-direction=bin] .decision,.gesture.bin {color:var(--brick)}
-.pack[data-direction=next] .decision,.gesture.next {color:var(--jade)}
-.dragging:not([data-direction=""]) .decision {opacity:.63;transform:scale(.83)}
+.decision:empty {display:none}
+.pack[data-direction=save] .decision {color:var(--gold)}
+.dragging[data-direction=save] .decision {opacity:.63;transform:scale(.83)}
 .pack.ready .decision {opacity:1;transform:scale(1)}
 .pack.ready[data-direction=save] .decision svg {fill:currentColor}
-.swipe-strip {display:flex;align-items:center;justify-content:center;gap:14px}
-.gesture {height:42px;min-width:76px;border-radius:24px;display:flex;align-items:center;justify-content:center;gap:6px;background:color-mix(in srgb,var(--surface) 84%,transparent);box-shadow:0 3px 12px #2121210c;transition:transform .2s var(--ease),background-color .2s,color .2s}
-.gesture.armed,.gesture:hover {transform:translateY(-3px);background:var(--surface)}
-.gesture.armed {outline:1.5px solid currentColor;transform:translateY(-5px) scale(1.08)}
-.gesture.save:hover svg:last-child,.gesture.save.armed svg:last-child {fill:currentColor}
-.gesture:active {transform:scale(.96)}
+.reader-top [data-do=archive]:hover {color:var(--brick)}
+.quiet .reader-top [data-do=archive] {visibility:hidden}
 .empty-pack {display:grid;justify-items:center;gap:21px;text-align:center}
 .empty-pack h1 {font:700 28px var(--serif)}
 .empty-pack>div {display:flex;gap:17px}
@@ -176,7 +171,7 @@ body[data-page=deck] #surface::before {opacity:.12}
   .read-detail {bottom:18px;width:46px;height:46px;left:calc(50% - 23px)}
 }
 @media (max-height:580px) {
-  .desk {gap:26px;padding-bottom:12px}
+  .desk {padding-bottom:12px}
   .pack {height:calc(100dvh - 157px);min-height:304px}
   .paper-face {padding:30px 8% 56px}
   .paper-face .drawing {width:70px;margin-bottom:8px}

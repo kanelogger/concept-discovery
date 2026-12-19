@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "task_id": "0092-reading-room-stacks",
-  "task_file": "tasks/0092-reading-room-stacks.md",
+  "task_id": "0093-pc-deck-controls",
+  "task_file": "tasks/0093-pc-deck-controls.md",
   "phase": "complete",
   "updated_at": "2026-12-19",
-  "summary": "独立 PC Demo 已更新六叠卡、抽卡、收藏与回收站，六项离线交互验证通过。本机入口 http://127.0.0.1:6819/?v=2#stacks"
+  "summary": "PC Demo 已移除卡堆底部按钮组，仅详情页可移入回收站，六项交互测试通过。"
 }
